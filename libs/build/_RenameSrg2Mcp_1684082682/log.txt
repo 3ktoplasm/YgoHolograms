@@ -1,0 +1,15 @@
+Java Launcher: /home/anthony/.gradle/jdks/eclipse_adoptium-17-amd64-linux/jdk-17.0.15+6/bin/java
+Arguments: '--task, SRG_TO_MCP, --input, /home/anthony/Work/java/1.19.2/TestMod/libs/ydm-1.19.2-2.14.5.55.jar, --output, /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/blank/ydm-1.19.2/2.14.5.55_mapped_parchment_2022.11.27-1.19.2/ydm-1.19.2-2.14.5.55_mapped_parchment_2022.11.27-1.19.2.jar, --mcp, /home/anthony/.gradle/caches/parchmentgradle/org/parchmentmc/data/parchment-1.19.2/2022.11.27/parchment-1.19.2-2022.11.27.zip, --strip-signatures'
+Classpath:
+ - /home/anthony/.gradle/caches/forge_gradle/maven_downloader/net/minecraftforge/installertools/1.4.4/installertools-1.4.4-fatjar.jar
+Working directory: /home/anthony/Work/java/1.19.2/TestMod/build/_RenameSrg2Mcp_1684082682
+Main class: net.minecraftforge.installertools.ConsoleTool
+====================================
+Task: SRG_TO_MCP
+Input:  /home/anthony/Work/java/1.19.2/TestMod/libs/ydm-1.19.2-2.14.5.55.jar
+Output: /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/blank/ydm-1.19.2/2.14.5.55_mapped_parchment_2022.11.27-1.19.2/ydm-1.19.2-2.14.5.55_mapped_parchment_2022.11.27-1.19.2.jar
+MCP:    /home/anthony/.gradle/caches/parchmentgradle/org/parchmentmc/data/parchment-1.19.2/2022.11.27/parchment-1.19.2-2022.11.27.zip
+Loading MCP Data
+Processing ZIP file
+Stripped Manifest of sha digests
+Process complete

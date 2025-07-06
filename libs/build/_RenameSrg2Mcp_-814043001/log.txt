@@ -1,0 +1,15 @@
+Java Launcher: /home/anthony/.gradle/jdks/eclipse_adoptium-17-amd64-linux/jdk-17.0.15+6/bin/java
+Arguments: '--task, SRG_TO_MCP, --input, /home/anthony/.gradle/caches/modules-2/files-2.1/software.bernie.geckolib/geckolib-forge-1.19/3.1.40/92a447e19afe1a23a33219f5428b2198a58094f4/geckolib-forge-1.19-3.1.40.jar, --output, /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/software/bernie/geckolib/geckolib-forge-1.19/3.1.40_mapped_parchment_2022.11.27-1.19.2/geckolib-forge-1.19-3.1.40_mapped_parchment_2022.11.27-1.19.2.jar, --mcp, /home/anthony/.gradle/caches/parchmentgradle/org/parchmentmc/data/parchment-1.19.2/2022.11.27/parchment-1.19.2-2022.11.27.zip, --strip-signatures'
+Classpath:
+ - /home/anthony/.gradle/caches/forge_gradle/maven_downloader/net/minecraftforge/installertools/1.4.4/installertools-1.4.4-fatjar.jar
+Working directory: /home/anthony/Work/java/1.19.2/TestMod/build/_RenameSrg2Mcp_-814043001
+Main class: net.minecraftforge.installertools.ConsoleTool
+====================================
+Task: SRG_TO_MCP
+Input:  /home/anthony/.gradle/caches/modules-2/files-2.1/software.bernie.geckolib/geckolib-forge-1.19/3.1.40/92a447e19afe1a23a33219f5428b2198a58094f4/geckolib-forge-1.19-3.1.40.jar
+Output: /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/software/bernie/geckolib/geckolib-forge-1.19/3.1.40_mapped_parchment_2022.11.27-1.19.2/geckolib-forge-1.19-3.1.40_mapped_parchment_2022.11.27-1.19.2.jar
+MCP:    /home/anthony/.gradle/caches/parchmentgradle/org/parchmentmc/data/parchment-1.19.2/2022.11.27/parchment-1.19.2-2022.11.27.zip
+Loading MCP Data
+Processing ZIP file
+Stripped Manifest of sha digests
+Process complete
