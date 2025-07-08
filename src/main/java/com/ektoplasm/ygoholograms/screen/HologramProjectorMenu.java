@@ -14,9 +14,8 @@ import net.minecraftforge.items.SlotItemHandler;
 
 public class HologramProjectorMenu extends AbstractContainerMenu {
 
-    public final HologramProjectorEntity blockEntity;
+    private final HologramProjectorEntity blockEntity;
     private final Level level;
-
 
     public HologramProjectorMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
         this(id, inv, inv.player.level.getBlockEntity(extraData.readBlockPos()));
@@ -34,6 +33,10 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
         this.blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
             this.addSlot(new SlotItemHandler(handler, 0, 80, 32));
         });
+    }
+
+    public HologramProjectorEntity getBlockEntity() {
+        return this.blockEntity;
     }
 
     // CREDIT GOES TO: diesieben07 | https://github.com/diesieben07/SevenCommons

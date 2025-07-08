@@ -1,18 +1,30 @@
 package com.ektoplasm.ygoholograms.screen;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
+import com.ektoplasm.ygoholograms.block.entity.BattlePosition;
+import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraftforge.network.PacketDistributor;
 
 public class HologramProjectorScreen extends AbstractContainerScreen<HologramProjectorMenu> {
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/hologram_projector_gui.png");
+    private static final ResourceLocation UP_DEF_ICON =
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/hp_up_def_icon.png");
+    private static final ResourceLocation UP_ATK_ICON =
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/hp_up_atk_icon.png");
+
+    private ImageButton upDefButton;
+    private ImageButton upAtkButton;
 
     public HologramProjectorScreen(HologramProjectorMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);
@@ -21,6 +33,21 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
     @Override
     protected void init() {
         super.init();
+        upDefButton = new ImageButton(this.leftPos + 88, this.topPos + 21, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, this::onButtonClicked);
+        this.addRenderableWidget(upDefButton);
+        upAtkButton = new ImageButton(this.leftPos + 79, this.topPos + 21, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, this::onButtonClicked);
+        this.addRenderableWidget(upAtkButton);
+    }
+
+    private void onButtonClicked(Button button) {
+        if (button == upDefButton) {
+            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.DEFENSE));
+//            upDefButton.setPosition(this.leftPos + 88, this.topPos + 21);
+        } else if (button == upAtkButton) {
+            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.ATTACK));
+        }
     }
 
     @Override
@@ -32,6 +59,16 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
         int y = (height - imageHeight) / 2;
 
         this.blit(pPoseStack, x, y, 0, 0, imageWidth, imageHeight);
+//        upDefButton.renderButton(pPoseStack, pMouseX, pMouseY, pPartialTick);
+//        this.addRenderableWidget(new ImageButton(x + 88, y + 21, 9, 9, 0, 0, 0,
+//                UP_DEF_ICON, (Button pButton) -> {
+//            this.getMenu().blockEntity.setBattlePosition(BattlePosition.DEFENSE);
+//            System.out.println("YOU CLICKED!");
+//            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+//                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().blockEntity.getBlockPos(), BattlePosition.DEFENSE));
+//            ((ImageButton) pButton).setPosition(x + 88, y + 21);
+//        }));
+
     }
 
     @Override

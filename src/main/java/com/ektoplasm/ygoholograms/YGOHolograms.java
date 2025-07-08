@@ -7,13 +7,16 @@ import com.ektoplasm.ygoholograms.entity.client.monster.BigEyeRenderer;
 import com.ektoplasm.ygoholograms.entity.client.card.NormalMonsterCardRenderer;
 import com.ektoplasm.ygoholograms.entity.client.monster.BlueEyesWhiteDragonRenderer;
 import com.ektoplasm.ygoholograms.entity.client.monster.PetitAngelRenderer;
+import com.ektoplasm.ygoholograms.entity.client.monster.TriHornedDragonRenderer;
 import com.ektoplasm.ygoholograms.item.custom.ModItems;
+import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorScreen;
 import com.ektoplasm.ygoholograms.screen.ModMenuTypes;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -24,6 +27,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
 import org.slf4j.Logger;
 import software.bernie.geckolib3.GeckoLib;
 
@@ -35,6 +40,7 @@ public class YGOHolograms
     public static final String MODID = "ygoholograms";
     // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
+    public static SimpleChannel channel;
 
     public YGOHolograms(FMLJavaModLoadingContext context)
     {
@@ -60,7 +66,14 @@ public class YGOHolograms
 
     private void commonSetup(final FMLCommonSetupEvent event)
     {
-        Config.items.forEach((item) -> LOGGER.info("ITEM >> {}", item.toString()));
+        // Networking initialisation
+        channel = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath("ygoholograms", "main"),
+                () -> "1", "1"::equals, "1"::equals);
+        channel.registerMessage(0, HologramProjectorMessages.ChangeBattlePosition.class,
+                HologramProjectorMessages.ChangeBattlePosition::encode,
+                HologramProjectorMessages.ChangeBattlePosition::decode,
+                HologramProjectorMessages.ChangeBattlePosition::handle);
+//        Config.items.forEach((item) -> LOGGER.info("ITEM >> {}", item.toString()));
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
@@ -85,6 +98,7 @@ public class YGOHolograms
             EntityRenderers.register(ModEntityTypes.PETIT_ANGEL.get(), PetitAngelRenderer::new);
             EntityRenderers.register(ModEntityTypes.BIG_EYE.get(), BigEyeRenderer::new);
             EntityRenderers.register(ModEntityTypes.BLUE_EYES_WHITE_DRAGON.get(), BlueEyesWhiteDragonRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TRI_HORNED_DRAGON.get(), TriHornedDragonRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.NORMAL_MONSTER_CARD.get(), NormalMonsterCardRenderer::new);
 

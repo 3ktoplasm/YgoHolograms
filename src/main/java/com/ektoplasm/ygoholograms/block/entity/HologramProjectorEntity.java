@@ -51,6 +51,7 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     private UUID cardUUID = null;
 //    private Entity summon = null;
 //    private Entity card = null;
+    private BattlePosition battlePosition = BattlePosition.ATTACK;
 
     private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
 
@@ -101,6 +102,8 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
             System.out.println("Saving summonUUID");
             System.out.println("Saving cardUUID");
         }
+        System.out.println("Saving battlePosition");
+        pTag.putInt("battlePosition", battlePosition.ordinal());
         super.saveAdditional(pTag);
     }
 
@@ -117,6 +120,8 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
             System.out.println("Loading summonUUID");
             System.out.println("Loading cardUUID");
         }
+        System.out.println("Loading battlePosition");
+        battlePosition = pTag.getInt("battlePosition") == 0 ? BattlePosition.ATTACK : BattlePosition.DEFENSE;
         super.load(pTag);
     }
 
@@ -166,6 +171,22 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         if (level.isClientSide()) {
             return;
         }
+        float cardYRot = state.getValue(FACING).toYRot() - (blockEntity.getBattlePosition() == BattlePosition.ATTACK ? 0.0f : 90.0f);
+//            Entity card;
+//            if ((card = ((ServerLevel) level).getEntity(blockEntity.cardUUID)) != null) {
+//                card.setYRot(state.getValue(FACING).toYRot());
+//                card.setYHeadRot(card.getYRot());
+//                card.setYBodyRot(card.getYRot());
+//            }
+//        }
+//        if (blockEntity.getBattlePosition() == BattlePosition.DEFENSE) {
+//            Entity card;
+//            if ((card = ((ServerLevel) level).getEntity(blockEntity.cardUUID)) != null) {
+//                card.setYRot(state.getValue(FACING).toYRot() - 90.0f);
+//                card.setYHeadRot(card.getYRot());
+//                card.setYBodyRot(card.getYRot());
+//            }
+//        }
         ItemStack itemstack = blockEntity.itemHandler.getStackInSlot(0);
         if (!blockEntity.isSummoned) {
             Item item = itemstack.getItem();
@@ -173,10 +194,10 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
                 CardHolder holder = ((CardItem) item).getCardHolder(itemstack);
                 if (YGO_MONSTERS.containsKey(holder.card.id)) {
                     BlockPos spawnPos = pos.offset(state.getValue(FACING).getNormal().multiply(3));
-                    float spawnYRot = state.getValue(FACING).toYRot();
-                    blockEntity.cardUUID = spawnAt(NORMAL_MONSTER_CARD.get(), (ServerLevel) level, spawnPos, spawnYRot, 0.0f).getUUID();
+//                    float spawnYRot = state.getValue(FACING).toYRot();
+                    blockEntity.cardUUID = spawnAt(NORMAL_MONSTER_CARD.get(), (ServerLevel) level, spawnPos, cardYRot, 0.0f).getUUID();
                     blockEntity.summonUUID = spawnAt(((RegistryObject<EntityType<?>>) YGO_MONSTERS.get(holder.card.id)).get(),
-                            (ServerLevel) level, spawnPos, spawnYRot, 0.0f).getUUID();
+                            (ServerLevel) level, spawnPos, state.getValue(FACING).toYRot(), 0.0f).getUUID();
                     blockEntity.isSummoned = true;
                     blockEntity.setChanged();
 //                    blockEntity.summon = PETIT_ANGEL.get().spawn((ServerLevel) level, null, null, pos.offset(3, 0, 0),
@@ -203,10 +224,33 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
 //                    blockEntity.summon.setYRot(0.0F);
                 }
             }
-        } else if (itemstack.isEmpty()) {
-            blockEntity.killSummon((ServerLevel) level);
-            blockEntity.isSummoned = false;
-            blockEntity.setChanged();
+        } else {
+//            Entity card;
+//            if ((card = ((ServerLevel) level).getEntity(blockEntity.cardUUID)) != null) {
+//                card.setYRot(cardYRot);
+//            }
+            if (itemstack.isEmpty()) {
+                blockEntity.killSummon((ServerLevel) level);
+                blockEntity.isSummoned = false;
+                blockEntity.setChanged();
+            }
+        }
+    }
+
+    public BattlePosition getBattlePosition() {
+        return battlePosition;
+    }
+
+    public void setBattlePosition(BattlePosition battlePosition) {
+        this.battlePosition = battlePosition;
+        if (!this.level.isClientSide()) {
+            Entity card;
+            if ((card = ((ServerLevel) this.level).getEntity(cardUUID)) != null) {
+                float cardYRot = this.getBlockState().getValue(FACING).toYRot() - (getBattlePosition() == BattlePosition.ATTACK ? 0.0f : 90.0f);
+                card.setYRot(cardYRot);
+                card.setYHeadRot(cardYRot);
+                card.setYBodyRot(cardYRot);
+            }
         }
     }
 }

@@ -7,17 +7,17 @@ import software.bernie.geckolib3.model.AnimatedGeoModel;
 
 public class BigEyeModel extends AnimatedGeoModel<BigEyeEntity> {
     @Override
-    public ResourceLocation getModelResource(BigEyeEntity bigEyeEntity) {
+    public ResourceLocation getModelResource(BigEyeEntity entity) {
         return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "geo/big_eye.geo.json");
     }
 
     @Override
-    public ResourceLocation getTextureResource(BigEyeEntity bigEyeEntity) {
+    public ResourceLocation getTextureResource(BigEyeEntity entity) {
         return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/big_eye_texture.png");
     }
 
     @Override
-    public ResourceLocation getAnimationResource(BigEyeEntity bigEyeEntity) {
+    public ResourceLocation getAnimationResource(BigEyeEntity entity) {
         return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "animations/big_eye.animation.json");
     }
 }

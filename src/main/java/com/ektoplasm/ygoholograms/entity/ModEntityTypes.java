@@ -5,6 +5,7 @@ import com.ektoplasm.ygoholograms.entity.custom.monster.BigEyeEntity;
 import com.ektoplasm.ygoholograms.entity.custom.card.NormalMonsterCardEntity;
 import com.ektoplasm.ygoholograms.entity.custom.monster.BlueEyesWhiteDragonEntity;
 import com.ektoplasm.ygoholograms.entity.custom.monster.PetitAngelEntity;
+import com.ektoplasm.ygoholograms.entity.custom.monster.TriHornedDragonEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -40,6 +41,12 @@ public class ModEntityTypes {
                             .sized(0.8f, 3.0f)
                             .build(fromNamespaceAndPath(YGOHolograms.MODID, "blue_eyes_white_dragon").toString()));
 
+    public static final RegistryObject<EntityType<TriHornedDragonEntity>> TRI_HORNED_DRAGON =
+            ENTITY_TYPES.register("tri_horned_dragon",
+                    () -> EntityType.Builder.of(TriHornedDragonEntity::new, MobCategory.MISC)
+                            .sized(0.8f, 3.0f)
+                            .build(fromNamespaceAndPath(YGOHolograms.MODID, "tri_horned_dragon").toString()));
+
     public static final RegistryObject<EntityType<NormalMonsterCardEntity>> NORMAL_MONSTER_CARD =
             ENTITY_TYPES.register("normal_monster_card",
                     () -> EntityType.Builder.of(NormalMonsterCardEntity::new, MobCategory.MISC)
@@ -52,6 +59,7 @@ public class ModEntityTypes {
         YGO_MONSTERS.put(38142739L, PETIT_ANGEL);
         YGO_MONSTERS.put(16768387L, BIG_EYE);
         YGO_MONSTERS.put(89631139L, BLUE_EYES_WHITE_DRAGON);
+        YGO_MONSTERS.put(39111158L, TRI_HORNED_DRAGON);
         ENTITY_TYPES.register(eventBus);
     }
 }

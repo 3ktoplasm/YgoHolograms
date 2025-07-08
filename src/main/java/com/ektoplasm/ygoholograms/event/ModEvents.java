@@ -19,6 +19,8 @@ public class ModEvents {
             event.put(ModEntityTypes.PETIT_ANGEL.get(), PetitAngelEntity.setAttributes());
             event.put(ModEntityTypes.BIG_EYE.get(), BigEyeEntity.setAttributes());
             event.put(ModEntityTypes.BLUE_EYES_WHITE_DRAGON.get(), BlueEyesWhiteDragonEntity.setAttributes());
+            event.put(ModEntityTypes.TRI_HORNED_DRAGON.get(), BlueEyesWhiteDragonEntity.setAttributes());
+
             event.put(ModEntityTypes.NORMAL_MONSTER_CARD.get(), NormalMonsterCardEntity.setAttributes());
         }
     }
