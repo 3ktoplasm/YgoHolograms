@@ -33,20 +33,21 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
     @Override
     protected void init() {
         super.init();
-        upDefButton = new ImageButton(this.leftPos + 88, this.topPos + 21, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, this::onButtonClicked);
-        this.addRenderableWidget(upDefButton);
-        upAtkButton = new ImageButton(this.leftPos + 79, this.topPos + 21, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, this::onButtonClicked);
+        upAtkButton = new ImageButton(this.leftPos + 79, this.topPos + 31, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, this::onButtonClicked);
         this.addRenderableWidget(upAtkButton);
+        upDefButton = new ImageButton(this.leftPos + 88, this.topPos + 31, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, this::onButtonClicked);
+        this.addRenderableWidget(upDefButton);
     }
 
     private void onButtonClicked(Button button) {
-        if (button == upDefButton) {
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.DEFENSE));
-//            upDefButton.setPosition(this.leftPos + 88, this.topPos + 21);
-        } else if (button == upAtkButton) {
+        if (button == upAtkButton) {
+            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.ATTACK);
             YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
                     new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.ATTACK));
+        } else if (button == upDefButton) {
+            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.DEFENSE);
+            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.DEFENSE));
         }
     }
 
@@ -59,6 +60,10 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
         int y = (height - imageHeight) / 2;
 
         this.blit(pPoseStack, x, y, 0, 0, imageWidth, imageHeight);
+        switch (this.getMenu().getBlockEntity().getBattlePosition()) {
+            case ATTACK -> this.blit(pPoseStack, x + 79, y + 31, 176, 0, 9, 9);
+            case DEFENSE -> this.blit(pPoseStack, x + 88, y + 31, 176, 0, 9, 9);
+        }
 //        upDefButton.renderButton(pPoseStack, pMouseX, pMouseY, pPartialTick);
 //        this.addRenderableWidget(new ImageButton(x + 88, y + 21, 9, 9, 0, 0, 0,
 //                UP_DEF_ICON, (Button pButton) -> {

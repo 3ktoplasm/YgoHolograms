@@ -6,9 +6,9 @@
 				"identifier": "geometry.unknown",
 				"texture_width": 256,
 				"texture_height": 256,
-				"visible_bounds_width": 10,
-				"visible_bounds_height": 6.5,
-				"visible_bounds_offset": [0, 2.75, 0]
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 5.5,
+				"visible_bounds_offset": [0, 2.25, 0]
 			},
 			"bones": [
 				{
@@ -168,7 +168,9 @@
 					"pivot": [0, 62.5, 0],
 					"cubes": [
 						{"origin": [-4, 62.5, -4], "size": [8, 13, 3], "uv": [25, 107]},
-						{"origin": [-4, 62.5, -1], "size": [8, 13, 2], "uv": [109, 26]}
+						{"origin": [-4, 75.5, -1], "size": [8, 0, 2], "uv": [109, 26]},
+						{"origin": [4, 62.5, -1], "size": [0, 13, 2], "uv": [117, 26]},
+						{"origin": [-4, 62.5, -1], "size": [0, 13, 2], "uv": [109, 26]}
 					]
 				},
 				{

@@ -1,31 +1,16 @@
 package com.ektoplasm.ygoholograms.entity.client.monster;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.entity.custom.monster.BigEyeEntity;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib3.renderers.geo.GeoEntityRenderer;
 
-public class BigEyeRenderer extends GeoEntityRenderer<BigEyeEntity> {
+public class BigEyeRenderer extends MonsterHologramRenderer {
+
     public BigEyeRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new BigEyeModel());
     }
 
     @Override
-    public ResourceLocation getTextureLocation(BigEyeEntity instance) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/big_eye_texture.png");
-    }
-
-    @Override
-    public RenderType getRenderType(BigEyeEntity animatable, float partialTick, PoseStack poseStack,
-                                    @Nullable MultiBufferSource bufferSource,
-                                    @Nullable VertexConsumer buffer, int packedLight,
-                                    ResourceLocation texture) {
-        return super.getRenderType(animatable, partialTick, poseStack, bufferSource, buffer, packedLight, texture);
+    protected String getName() {
+        return "big_eye";
     }
 }

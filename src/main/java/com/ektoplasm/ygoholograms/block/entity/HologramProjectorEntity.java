@@ -47,10 +47,9 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     };
 
     private boolean isSummoned = false;
-    private UUID summonUUID = null;
+    private boolean isMonsterSpawned = false;
+    private UUID monsterUUID = null;
     private UUID cardUUID = null;
-//    private Entity summon = null;
-//    private Entity card = null;
     private BattlePosition battlePosition = BattlePosition.ATTACK;
 
     private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
@@ -93,16 +92,14 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     @Override
     protected void saveAdditional(CompoundTag pTag) {
         pTag.put("inventory", itemHandler.serializeNBT());
-        System.out.println("Saving " + pTag.get("inventory"));
         pTag.putBoolean("isSummoned", isSummoned);
-        System.out.println("Saving isSummoned");
-        if (isSummoned) {
-            pTag.putUUID("summon", summonUUID);
-            pTag.putUUID("card", cardUUID);
-            System.out.println("Saving summonUUID");
-            System.out.println("Saving cardUUID");
+        pTag.putBoolean("isMonsterSpawned", isMonsterSpawned);
+        if (isSummoned && cardUUID != null) {
+            pTag.putUUID("cardUUID", cardUUID);
+            if (isMonsterSpawned && monsterUUID != null) {
+                pTag.putUUID("monsterUUID", monsterUUID);
+            }
         }
-        System.out.println("Saving battlePosition");
         pTag.putInt("battlePosition", battlePosition.ordinal());
         super.saveAdditional(pTag);
     }
@@ -111,16 +108,14 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     @Override
     public void load(@NotNull CompoundTag pTag) {
         itemHandler.deserializeNBT(pTag.getCompound("inventory"));
-        System.out.println("Loading " + pTag.get("inventory"));
         isSummoned = pTag.getBoolean("isSummoned");
-        System.out.println("Loading isSummoned");
+        isMonsterSpawned = pTag.getBoolean("isMonsterSpawned");
         if (isSummoned) {
-            summonUUID = pTag.getUUID("summon");
-            cardUUID = pTag.getUUID("card");
-            System.out.println("Loading summonUUID");
-            System.out.println("Loading cardUUID");
+            cardUUID = pTag.getUUID("cardUUID");
+            if (isMonsterSpawned) {
+                monsterUUID = pTag.getUUID("monsterUUID");
+            }
         }
-        System.out.println("Loading battlePosition");
         battlePosition = pTag.getInt("battlePosition") == 0 ? BattlePosition.ATTACK : BattlePosition.DEFENSE;
         super.load(pTag);
     }
@@ -145,9 +140,9 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     }
 
     public void killSummon(ServerLevel level) {
-        Entity summon, card;
-        if ((summon = level.getEntity(summonUUID)) != null) {
-            summon.kill();
+        Entity monster, card;
+        if ((monster = level.getEntity(monsterUUID)) != null) {
+            monster.kill();
         }
         if ((card = level.getEntity(cardUUID)) != null) {
             card.kill();
@@ -167,71 +162,38 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         return entity;
     }
 
+    public float getCardYRot(BlockState state) {
+        return state.getValue(FACING).toYRot() - (getBattlePosition() == BattlePosition.ATTACK ? 0.0f : 90.0f);
+    }
+
+    public float getCardYRot() {
+        return this.getCardYRot(this.getBlockState());
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, HologramProjectorEntity blockEntity) {
         if (level.isClientSide()) {
             return;
         }
-        float cardYRot = state.getValue(FACING).toYRot() - (blockEntity.getBattlePosition() == BattlePosition.ATTACK ? 0.0f : 90.0f);
-//            Entity card;
-//            if ((card = ((ServerLevel) level).getEntity(blockEntity.cardUUID)) != null) {
-//                card.setYRot(state.getValue(FACING).toYRot());
-//                card.setYHeadRot(card.getYRot());
-//                card.setYBodyRot(card.getYRot());
-//            }
-//        }
-//        if (blockEntity.getBattlePosition() == BattlePosition.DEFENSE) {
-//            Entity card;
-//            if ((card = ((ServerLevel) level).getEntity(blockEntity.cardUUID)) != null) {
-//                card.setYRot(state.getValue(FACING).toYRot() - 90.0f);
-//                card.setYHeadRot(card.getYRot());
-//                card.setYBodyRot(card.getYRot());
-//            }
-//        }
         ItemStack itemstack = blockEntity.itemHandler.getStackInSlot(0);
         if (!blockEntity.isSummoned) {
             Item item = itemstack.getItem();
             if (item instanceof CardItem) {
                 CardHolder holder = ((CardItem) item).getCardHolder(itemstack);
+                BlockPos spawnPos = pos.offset(state.getValue(FACING).getNormal().multiply(3));
+                blockEntity.cardUUID = spawnAt(NORMAL_MONSTER_CARD.get(), (ServerLevel) level, spawnPos, blockEntity.getCardYRot(state), 0.0f).getUUID();
                 if (YGO_MONSTERS.containsKey(holder.card.id)) {
-                    BlockPos spawnPos = pos.offset(state.getValue(FACING).getNormal().multiply(3));
-//                    float spawnYRot = state.getValue(FACING).toYRot();
-                    blockEntity.cardUUID = spawnAt(NORMAL_MONSTER_CARD.get(), (ServerLevel) level, spawnPos, cardYRot, 0.0f).getUUID();
-                    blockEntity.summonUUID = spawnAt(((RegistryObject<EntityType<?>>) YGO_MONSTERS.get(holder.card.id)).get(),
+                    blockEntity.monsterUUID = spawnAt(((RegistryObject<EntityType<?>>) YGO_MONSTERS.get(holder.card.id)).get(),
                             (ServerLevel) level, spawnPos, state.getValue(FACING).toYRot(), 0.0f).getUUID();
-                    blockEntity.isSummoned = true;
-                    blockEntity.setChanged();
-//                    blockEntity.summon = PETIT_ANGEL.get().spawn((ServerLevel) level, null, null, pos.offset(3, 0, 0),
-//                            MobSpawnType.SPAWN_EGG, false, false);
-
-//                    EntityType<?> entityType = ((RegistryObject<EntityType<?>>) YGO_MONSTERS.get(holder.card.id)).get();
-//                    blockEntity.summon = entityType.create(level);
-//                    blockEntity.summon.moveTo(pos.offset(state.getValue(FACING).getNormal().multiply(3)),
-//                            state.getValue(FACING).toYRot(), 0.0F);
-//                    Mob mob = (Mob) blockEntity.summon;
-//                    mob.yHeadRot = mob.getYRot();
-//                    mob.yBodyRot = mob.getYRot();
-//                    ((ServerLevel) level).addFreshEntityWithPassengers(blockEntity.summon);
-
-//                    if (!net.minecraftforge.event.ForgeEventFactory.doSpecialSpawn(mob, level,
-//                            (float) mob.getX(), (float) mob.getY(), (float) mob.getZ(), null, MobSpawnType.SPAWN_EGG))
-//                        mob.finalizeSpawn((ServerLevel) level, level.getCurrentDifficultyAt(mob.blockPosition()),
-//                                MobSpawnType.SPAWN_EGG, (SpawnGroupData)null, null);
-//                    blockEntity.summon = ((RegistryObject<EntityType <?>>) YGO_MONSTERS.get(holder.card.id)).get().
-//                            spawn((ServerLevel) level, null, null, pos.offset(3, 0, 0),
-//                            MobSpawnType.SPAWN_EGG, false, false);
-//                    blockEntity.summon.setYBodyRot(0.0F);
-//                    blockEntity.summon.setYHeadRot(0.0F);
-//                    blockEntity.summon.setYRot(0.0F);
+                    blockEntity.isMonsterSpawned = true;
                 }
+                blockEntity.isSummoned = true;
+                blockEntity.setChanged();
             }
         } else {
-//            Entity card;
-//            if ((card = ((ServerLevel) level).getEntity(blockEntity.cardUUID)) != null) {
-//                card.setYRot(cardYRot);
-//            }
             if (itemstack.isEmpty()) {
                 blockEntity.killSummon((ServerLevel) level);
                 blockEntity.isSummoned = false;
+                blockEntity.isMonsterSpawned = false;
                 blockEntity.setChanged();
             }
         }
@@ -246,7 +208,7 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         if (!this.level.isClientSide()) {
             Entity card;
             if ((card = ((ServerLevel) this.level).getEntity(cardUUID)) != null) {
-                float cardYRot = this.getBlockState().getValue(FACING).toYRot() - (getBattlePosition() == BattlePosition.ATTACK ? 0.0f : 90.0f);
+                float cardYRot = this.getCardYRot();
                 card.setYRot(cardYRot);
                 card.setYHeadRot(cardYRot);
                 card.setYBodyRot(cardYRot);

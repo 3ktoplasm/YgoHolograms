@@ -16,7 +16,7 @@ import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.util.GeckoLibUtil;
 
-public class HologramEntity extends Mob implements IAnimatable {
+abstract public class HologramEntity extends Mob implements IAnimatable {
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
 
     public HologramEntity(EntityType<? extends Mob> pEntityType, Level pLevel) {
@@ -30,10 +30,9 @@ public class HologramEntity extends Mob implements IAnimatable {
                 .build();
     }
 
-    protected <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
-        event.getController().setAnimation(new AnimationBuilder().addAnimation("idle"));
-        return PlayState.CONTINUE;
-    }
+    abstract protected <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event);
+//        event.getController().setAnimation(new AnimationBuilder().addAnimation("idle"));
+//        return PlayState.CONTINUE;
 
     @Override
     public void registerControllers(AnimationData data) {

@@ -1,23 +1,10 @@
 package com.ektoplasm.ygoholograms.entity.client.monster;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.entity.custom.monster.BigEyeEntity;
-import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib3.model.AnimatedGeoModel;
+import com.ektoplasm.ygoholograms.entity.client.MonsterHologramModel;
 
-public class BigEyeModel extends AnimatedGeoModel<BigEyeEntity> {
+public class BigEyeModel extends MonsterHologramModel {
     @Override
-    public ResourceLocation getModelResource(BigEyeEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "geo/big_eye.geo.json");
-    }
-
-    @Override
-    public ResourceLocation getTextureResource(BigEyeEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/big_eye_texture.png");
-    }
-
-    @Override
-    public ResourceLocation getAnimationResource(BigEyeEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "animations/big_eye.animation.json");
+    protected String getName() {
+        return "big_eye";
     }
 }

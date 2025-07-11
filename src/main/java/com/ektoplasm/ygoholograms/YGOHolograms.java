@@ -3,11 +3,8 @@ package com.ektoplasm.ygoholograms;
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
-import com.ektoplasm.ygoholograms.entity.client.monster.BigEyeRenderer;
+import com.ektoplasm.ygoholograms.entity.client.monster.*;
 import com.ektoplasm.ygoholograms.entity.client.card.NormalMonsterCardRenderer;
-import com.ektoplasm.ygoholograms.entity.client.monster.BlueEyesWhiteDragonRenderer;
-import com.ektoplasm.ygoholograms.entity.client.monster.PetitAngelRenderer;
-import com.ektoplasm.ygoholograms.entity.client.monster.TriHornedDragonRenderer;
 import com.ektoplasm.ygoholograms.item.custom.ModItems;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorScreen;
@@ -95,10 +92,13 @@ public class YGOHolograms
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
 
+            EntityRenderers.register(ModEntityTypes.TRI_HORNED_DRAGON.get(), TriHornedDragonRenderer::new);
+            EntityRenderers.register(ModEntityTypes.BLUE_EYES_WHITE_DRAGON.get(), BlueEyesWhiteDragonRenderer::new);
+            EntityRenderers.register(ModEntityTypes.HITOTSU_ME_GIANT.get(), HitotsuMeGiantRenderer::new);
+            EntityRenderers.register(ModEntityTypes.FLAME_SWORDSMAN.get(), FlameSwordsmanRenderer::new);
+
             EntityRenderers.register(ModEntityTypes.PETIT_ANGEL.get(), PetitAngelRenderer::new);
             EntityRenderers.register(ModEntityTypes.BIG_EYE.get(), BigEyeRenderer::new);
-            EntityRenderers.register(ModEntityTypes.BLUE_EYES_WHITE_DRAGON.get(), BlueEyesWhiteDragonRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TRI_HORNED_DRAGON.get(), TriHornedDragonRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.NORMAL_MONSTER_CARD.get(), NormalMonsterCardRenderer::new);
 
