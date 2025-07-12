@@ -3,6 +3,7 @@ package com.ektoplasm.ygoholograms;
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
+import com.ektoplasm.ygoholograms.entity.client.card.CardBackRenderer;
 import com.ektoplasm.ygoholograms.entity.client.monster.*;
 import com.ektoplasm.ygoholograms.entity.client.card.NormalMonsterCardRenderer;
 import com.ektoplasm.ygoholograms.item.custom.ModItems;
@@ -96,11 +97,17 @@ public class YGOHolograms
             EntityRenderers.register(ModEntityTypes.BLUE_EYES_WHITE_DRAGON.get(), BlueEyesWhiteDragonRenderer::new);
             EntityRenderers.register(ModEntityTypes.HITOTSU_ME_GIANT.get(), HitotsuMeGiantRenderer::new);
             EntityRenderers.register(ModEntityTypes.FLAME_SWORDSMAN.get(), FlameSwordsmanRenderer::new);
+            EntityRenderers.register(ModEntityTypes.SKULL_SERVANT.get(), SkullServantRenderer::new);
+            EntityRenderers.register(ModEntityTypes.DARK_MAGICIAN.get(), DarkMagicianRenderer::new);
+            EntityRenderers.register(ModEntityTypes.GAIA_THE_FIERCE_KNIGHT.get(), GaiaTheFierceKnightRenderer::new);
+            EntityRenderers.register(ModEntityTypes.CELTIC_GUARDIAN.get(), CelticGuardianRenderer::new);
+            EntityRenderers.register(ModEntityTypes.BASIC_INSECT.get(), BasicInsectRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.PETIT_ANGEL.get(), PetitAngelRenderer::new);
             EntityRenderers.register(ModEntityTypes.BIG_EYE.get(), BigEyeRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.NORMAL_MONSTER_CARD.get(), NormalMonsterCardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.CARD_BACK.get(), CardBackRenderer::new);
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
         }

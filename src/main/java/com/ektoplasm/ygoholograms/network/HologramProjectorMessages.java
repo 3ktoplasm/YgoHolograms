@@ -28,7 +28,7 @@ public class HologramProjectorMessages {
         public static ChangeBattlePosition decode(FriendlyByteBuf buf) {
             BlockPos blockPos = buf.readBlockPos();
             int code = buf.readInt();
-            return new ChangeBattlePosition(blockPos, code == 0 ? BattlePosition.ATTACK : BattlePosition.DEFENSE);
+            return new ChangeBattlePosition(blockPos, BattlePosition.fromOrdinal(code));
         }
 
         public static void handle(ChangeBattlePosition msg, Supplier<NetworkEvent.Context> ctx) {

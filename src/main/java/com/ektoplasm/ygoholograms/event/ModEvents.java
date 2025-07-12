@@ -18,10 +18,17 @@ public class ModEvents {
             event.put(ModEntityTypes.BLUE_EYES_WHITE_DRAGON.get(), MonsterHologramEntity.setAttributes());
             event.put(ModEntityTypes.HITOTSU_ME_GIANT.get(), MonsterHologramEntity.setAttributes());
             event.put(ModEntityTypes.FLAME_SWORDSMAN.get(), MonsterHologramEntity.setAttributes());
+            event.put(ModEntityTypes.SKULL_SERVANT.get(), MonsterHologramEntity.setAttributes());
+            event.put(ModEntityTypes.DARK_MAGICIAN.get(), MonsterHologramEntity.setAttributes());
+            event.put(ModEntityTypes.GAIA_THE_FIERCE_KNIGHT.get(), MonsterHologramEntity.setAttributes());
+            event.put(ModEntityTypes.CELTIC_GUARDIAN.get(), MonsterHologramEntity.setAttributes());
+            event.put(ModEntityTypes.BASIC_INSECT.get(), MonsterHologramEntity.setAttributes());
+
             event.put(ModEntityTypes.PETIT_ANGEL.get(), MonsterHologramEntity.setAttributes());
             event.put(ModEntityTypes.BIG_EYE.get(), MonsterHologramEntity.setAttributes());
 
             event.put(ModEntityTypes.NORMAL_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
+            event.put(ModEntityTypes.CARD_BACK.get(), CardHologramEntity.setAttributes());
         }
     }
 }
