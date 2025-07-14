@@ -73,6 +73,11 @@
 					"rotation": {
 						"vector": [-12.5, 0, 0]
 					}
+				},
+				"lower_body": {
+					"position": {
+						"vector": [0, -2, 0]
+					}
 				}
 			}
 		}

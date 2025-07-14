@@ -141,6 +141,7 @@
   },
   "minecraft:adventure/adventuring_time": {
     "criteria": {
+      "minecraft:river": "2025-07-13 16:14:25 +1100",
       "minecraft:savanna": "2025-06-21 18:04:08 +1100"
     },
     "done": false

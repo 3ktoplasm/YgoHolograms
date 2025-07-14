@@ -113,6 +113,16 @@
 					"rotation": {
 						"vector": [56.83829, 7.57131, -9.97528]
 					}
+				},
+				"rider": {
+					"position": {
+						"vector": [0, 10, 0]
+					}
+				},
+				"horse": {
+					"position": {
+						"vector": [0, 10, 0]
+					}
 				}
 			}
 		}

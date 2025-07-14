@@ -41,6 +41,11 @@ abstract public class HologramEntity extends Mob implements IAnimatable {
     }
 
     @Override
+    public boolean shouldRenderAtSqrDistance(double pDistance) {
+        return super.shouldRenderAtSqrDistance(pDistance);
+    }
+
+    @Override
     public AnimationFactory getFactory() { return factory; }
     @Override
     protected boolean isAffectedByFluids() { return false; }

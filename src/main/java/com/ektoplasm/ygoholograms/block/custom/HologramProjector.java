@@ -33,36 +33,6 @@ public class HologramProjector extends BaseEntityBlock {
         super(pProperties);
     }
 
-//    @Override
-//    public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
-//        if (pLevel instanceof ServerLevel)
-//            PETIT_ANGEL.get().spawn((ServerLevel) pLevel, null, null, pPos.offset(3, 0, 0),
-//                    MobSpawnType.SPAWN_EGG, false, false);
-//    }
-
-//    @Override
-//    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
-//        ItemStack itemstack = pPlayer.getItemInHand(pHand);
-//        Item item = itemstack.getItem();
-//        if (item instanceof CardItem) {
-//            CardHolder holder = ((CardItem) item).getCardHolder(itemstack);
-//            if (pLevel.isClientSide) {
-//                return InteractionResult.SUCCESS;
-//            } else {
-//                if (holder.card.id == 38142739) {
-//                    PETIT_ANGEL.get().spawn((ServerLevel) pLevel, null, null, pPos.offset(3, 0, 0),
-//                            MobSpawnType.SPAWN_EGG, false, false);
-//                } else if (holder.card.id == 16768387) {
-//                    BIG_EYE.get().spawn((ServerLevel) pLevel, null, null, pPos.offset(3, 0, 0),
-//                            MobSpawnType.SPAWN_EGG, false, false);
-//                }
-//                return InteractionResult.CONSUME;
-//            }
-//        } else {
-//            return InteractionResult.FAIL;
-//        }
-//    }
-
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;

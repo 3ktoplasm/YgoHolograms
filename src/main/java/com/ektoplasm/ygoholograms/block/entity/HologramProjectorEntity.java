@@ -1,8 +1,13 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
+import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
+import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorMenu;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.CardItem;
+import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
+import de.cas_ual_ty.ydm.card.properties.MonsterType;
+import de.cas_ual_ty.ydm.card.properties.Type;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -240,16 +245,26 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
                                     BattlePosition battlePosition, HologramProjectorEntity blockEntity) {
         BlockPos spawnPos = getSpawnPos(pos, state);
         if (battlePosition.isFaceUp()) {
-            blockEntity.setCardUUID(spawnAt(NORMAL_MONSTER_CARD.get(), level, spawnPos,
+            EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD.get();
+            if (holder.getCard().getIsMonster() && holder.getCard() instanceof MonsterProperties properties) {
+                if (properties.getMonsterType() == null && properties.hasEffect) {
+                    cardEntityType = EFFECT_MONSTER_CARD.get();
+                } else if (properties.getMonsterType() == MonsterType.FUSION) {
+                    cardEntityType = FUSION_MONSTER_CARD.get();
+                } else if (properties.getMonsterType() == MonsterType.RITUAL) {
+                    cardEntityType = RITUAL_MONSTER_CARD.get();
+                }
+            }
+            blockEntity.setCardUUID(spawnAt(cardEntityType, level, spawnPos,
                     getCardYRot(battlePosition, state), getCardXRot(state)).getUUID());
-            if (YGO_MONSTERS.containsKey(holder.card.id)) {
-                blockEntity.setMonsterUUID(spawnAt(((RegistryObject<EntityType<?>>) YGO_MONSTERS.get(holder.card.id)).get(),
+            if (YGO_MONSTERS.containsKey(holder.getCard().getId())) {
+                blockEntity.setMonsterUUID(spawnAt((YGO_MONSTERS.get(holder.getCard().getId())).get(),
                         level, spawnPos, state.getValue(FACING).toYRot(), 0.0f).getUUID());
                 blockEntity.setMonsterSpawned(true);
             }
         } else {
             blockEntity.setCardUUID(spawnAt(CARD_BACK.get(), level, spawnPos,
-                    getCardYRot(battlePosition, state), blockEntity.getCardXRot(state)).getUUID());
+                    getCardYRot(battlePosition, state), getCardXRot(state)).getUUID());
         }
         blockEntity.setSummoned(true);
     }

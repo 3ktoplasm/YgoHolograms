@@ -3,9 +3,8 @@ package com.ektoplasm.ygoholograms;
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
-import com.ektoplasm.ygoholograms.entity.client.card.CardBackRenderer;
+import com.ektoplasm.ygoholograms.entity.client.card.*;
 import com.ektoplasm.ygoholograms.entity.client.monster.*;
-import com.ektoplasm.ygoholograms.entity.client.card.NormalMonsterCardRenderer;
 import com.ektoplasm.ygoholograms.item.custom.ModItems;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorScreen;
@@ -102,11 +101,24 @@ public class YGOHolograms
             EntityRenderers.register(ModEntityTypes.GAIA_THE_FIERCE_KNIGHT.get(), GaiaTheFierceKnightRenderer::new);
             EntityRenderers.register(ModEntityTypes.CELTIC_GUARDIAN.get(), CelticGuardianRenderer::new);
             EntityRenderers.register(ModEntityTypes.BASIC_INSECT.get(), BasicInsectRenderer::new);
+            EntityRenderers.register(ModEntityTypes.MAMMOTH_GRAVEYARD.get(), MammothGraveyardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.SILVER_FANG.get(), SilverFangRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TRIAL_OF_NIGHTMARE.get(), TrialOfNightmareRenderer::new);
+            EntityRenderers.register(ModEntityTypes.NEMURIKO.get(), NemurikoRenderer::new);
+            EntityRenderers.register(ModEntityTypes.THE_13TH_GRAVE.get(), The13thGraveRenderer::new);
+            EntityRenderers.register(ModEntityTypes.CHARUBIN_THE_FIRE_KNIGHT.get(), CharubinTheFireKnightRenderer::new);
+            EntityRenderers.register(ModEntityTypes.FLAME_MANIPULATOR.get(), FlameManipulatorRenderer::new);
+            EntityRenderers.register(ModEntityTypes.MONSTER_EGG.get(), MonsterEggRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.PETIT_ANGEL.get(), PetitAngelRenderer::new);
             EntityRenderers.register(ModEntityTypes.BIG_EYE.get(), BigEyeRenderer::new);
 
+            EntityRenderers.register(ModEntityTypes.ZERA_THE_MANT.get(), ZeraTheMantRenderer::new);
+
             EntityRenderers.register(ModEntityTypes.NORMAL_MONSTER_CARD.get(), NormalMonsterCardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.EFFECT_MONSTER_CARD.get(), EffectMonsterCardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.FUSION_MONSTER_CARD.get(), FusionMonsterCardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.RITUAL_MONSTER_CARD.get(), RitualMonsterCardRenderer::new);
             EntityRenderers.register(ModEntityTypes.CARD_BACK.get(), CardBackRenderer::new);
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
