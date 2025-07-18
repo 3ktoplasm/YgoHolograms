@@ -46,7 +46,7 @@ public class HologramProjector extends BaseEntityBlock {
                 HologramProjectorEntity HPEntity = (HologramProjectorEntity) entity;
                 HPEntity.drops();
                 if (pLevel instanceof ServerLevel) {
-                    HPEntity.killSummon((ServerLevel) pLevel);
+                    HPEntity.getMonsterZones().forEach(monsterZone -> monsterZone.killSummon((ServerLevel) pLevel));
                 }
             }
         }

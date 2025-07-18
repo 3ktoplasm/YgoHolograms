@@ -31,7 +31,10 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
         addPlayerHotbar(inv);
 
         this.blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
-            this.addSlot(new SlotItemHandler(handler, 0, 80, 42));
+            // Add 5 slots for monster zones
+            blockEntity.getMonsterZones().forEach(monsterZone -> {
+                this.addSlot(new SlotItemHandler(handler, monsterZone.getZoneId(), monsterZone.getXSlot(), monsterZone.getYSlot()));
+            });
         });
     }
 
@@ -55,7 +58,7 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
     private static final int TE_INVENTORY_FIRST_SLOT_INDEX = VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT;
 
     // THIS YOU HAVE TO DEFINE!
-    private static final int TE_INVENTORY_SLOT_COUNT = 1;  // must be the number of slots you have!
+    private static final int TE_INVENTORY_SLOT_COUNT = 5;  // must be the number of slots you have!
 
     @Override
     public ItemStack quickMoveStack(Player playerIn, int index) {

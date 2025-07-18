@@ -109,8 +109,30 @@ public class YGOHolograms
             EntityRenderers.register(ModEntityTypes.CHARUBIN_THE_FIRE_KNIGHT.get(), CharubinTheFireKnightRenderer::new);
             EntityRenderers.register(ModEntityTypes.FLAME_MANIPULATOR.get(), FlameManipulatorRenderer::new);
             EntityRenderers.register(ModEntityTypes.MONSTER_EGG.get(), MonsterEggRenderer::new);
-
+            EntityRenderers.register(ModEntityTypes.FIREGRASS.get(), FiregrassRenderer::new);
+            EntityRenderers.register(ModEntityTypes.DARKFIRE_DRAGON.get(), DarkfireDragonRenderer::new);
+            EntityRenderers.register(ModEntityTypes.DARK_KING_OF_THE_ABYSS.get(), DarkKingOfTheAbyssRenderer::new);
+            EntityRenderers.register(ModEntityTypes.FIEND_REFLECTION_2.get(), FiendReflection2Renderer::new);
+            EntityRenderers.register(ModEntityTypes.FUSIONIST.get(), FusionistRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TURTLE_TIGER.get(), TurtleTigerRenderer::new);
+            EntityRenderers.register(ModEntityTypes.PETIT_DRAGON.get(), PetitDragonRenderer::new);
             EntityRenderers.register(ModEntityTypes.PETIT_ANGEL.get(), PetitAngelRenderer::new);
+            EntityRenderers.register(ModEntityTypes.HINOTAMA_SOUL.get(), HinotamaSoulRenderer::new);
+            EntityRenderers.register(ModEntityTypes.AQUA_MADOOR.get(), AquaMadoorRenderer::new);
+            EntityRenderers.register(ModEntityTypes.KAGEMUSHA_OF_THE_BLUE_FLAME.get(), KagemushaOfTheBlueFlameRenderer::new);
+            EntityRenderers.register(ModEntityTypes.FLAME_GHOST.get(), FlameGhostRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TWO_MOUTH_DARKRULER.get(), TwoMouthDarkrulerRenderer::new);
+            EntityRenderers.register(ModEntityTypes.DISSOLVEROCK.get(), DissolverockRenderer::new);
+            EntityRenderers.register(ModEntityTypes.ROOT_WATER.get(), RootWaterRenderer::new);
+            EntityRenderers.register(ModEntityTypes.THE_FURIOUS_SEA_KING.get(), TheFuriousSeaKingRenderer::new);
+            EntityRenderers.register(ModEntityTypes.GREEN_PHANTOM_KING.get(), GreenPhantomKingRenderer::new);
+            EntityRenderers.register(ModEntityTypes.RAY_TEMPERATURE.get(), RayTemperatureRenderer::new);
+            EntityRenderers.register(ModEntityTypes.KING_FOG.get(), KingFogRenderer::new);
+            EntityRenderers.register(ModEntityTypes.MYSTICAL_SHEEP_2.get(), MysticalSheep2Renderer::new);
+            EntityRenderers.register(ModEntityTypes.MASAKI_THE_LEGENDARY_SWORDSMAN.get(), MasakiTheLegendarySwordsmanRenderer::new);
+            EntityRenderers.register(ModEntityTypes.KURAMA.get(), KuramaRenderer::new);
+            EntityRenderers.register(ModEntityTypes.MYSTICAL_ELF.get(), MysticalElfRenderer::new);
+
             EntityRenderers.register(ModEntityTypes.BIG_EYE.get(), BigEyeRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.ZERA_THE_MANT.get(), ZeraTheMantRenderer::new);

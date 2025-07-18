@@ -13,22 +13,26 @@ public class HologramProjectorMessages {
 
     public static class ChangeBattlePosition {
         public BlockPos hologramProjectorPos;
+        public int zoneId;
         public BattlePosition battlePosition;
 
-        public ChangeBattlePosition(BlockPos blockPos, BattlePosition battlePosition) {
+        public ChangeBattlePosition(BlockPos blockPos, int zoneId, BattlePosition battlePosition) {
             this.hologramProjectorPos = blockPos;
+            this.zoneId = zoneId;
             this.battlePosition = battlePosition;
         }
 
         public static void encode(ChangeBattlePosition msg, FriendlyByteBuf buf) {
             buf.writeBlockPos(msg.hologramProjectorPos);
+            buf.writeInt(msg.zoneId);
             buf.writeInt(msg.battlePosition.ordinal());
         }
 
         public static ChangeBattlePosition decode(FriendlyByteBuf buf) {
             BlockPos blockPos = buf.readBlockPos();
+            int zoneId = buf.readInt();
             int code = buf.readInt();
-            return new ChangeBattlePosition(blockPos, BattlePosition.fromOrdinal(code));
+            return new ChangeBattlePosition(blockPos, zoneId, BattlePosition.fromOrdinal(code));
         }
 
         public static void handle(ChangeBattlePosition msg, Supplier<NetworkEvent.Context> ctx) {
@@ -37,7 +41,7 @@ public class HologramProjectorMessages {
                 final BlockEntity blockentity = context.getSender().level.getBlockEntity(msg.hologramProjectorPos);
                 if (blockentity instanceof HologramProjectorEntity) {
                     HologramProjectorEntity HPEntity = (HologramProjectorEntity) blockentity;
-                    HPEntity.setBattlePosition(msg.battlePosition);
+                    HPEntity.getMonsterZones().get(msg.zoneId).setBattlePosition(msg.battlePosition);
                 }
             });
             context.setPacketHandled(true);

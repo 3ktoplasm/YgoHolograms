@@ -17,7 +17,7 @@ import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
 
 public class ModEntityTypes {
     public static final float DEFAULT_MONSTER_WIDTH = 1.0f;
-    public static final float DEFAULT_MONSTER_HEIGHT = 1.0f;
+    public static final float DEFAULT_MONSTER_HEIGHT = 3.0f;
     public static final float DEFAULT_CARD_WIDTH = 1.5f;
     public static final float DEFAULT_CARD_HEIGHT = 0.2f;
 
@@ -58,8 +58,30 @@ public class ModEntityTypes {
     public static final RegistryObject<EntityType<MonsterHologramEntity>> CHARUBIN_THE_FIRE_KNIGHT = newMonster("charubin_the_fire_knight");
     public static final RegistryObject<EntityType<MonsterHologramEntity>> FLAME_MANIPULATOR = newMonster("flame_manipulator");
     public static final RegistryObject<EntityType<MonsterHologramEntity>> MONSTER_EGG = newMonster("monster_egg");
-
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> FIREGRASS = newMonster("firegrass");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> DARKFIRE_DRAGON = newMonster("darkfire_dragon");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> DARK_KING_OF_THE_ABYSS = newMonster("dark_king_of_the_abyss");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> FIEND_REFLECTION_2 = newMonster("fiend_reflection_2");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> FUSIONIST = newMonster("fusionist");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> TURTLE_TIGER = newMonster("turtle_tiger");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> PETIT_DRAGON = newMonster("petit_dragon");
     public static final RegistryObject<EntityType<MonsterHologramEntity>> PETIT_ANGEL = newMonster("petit_angel");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> HINOTAMA_SOUL = newMonster("hinotama_soul");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> AQUA_MADOOR = newMonster("aqua_madoor");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> KAGEMUSHA_OF_THE_BLUE_FLAME = newMonster("kagemusha_of_the_blue_flame");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> FLAME_GHOST = newMonster("flame_ghost");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> TWO_MOUTH_DARKRULER = newMonster("two_mouth_darkruler");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> DISSOLVEROCK = newMonster("dissolverock");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> ROOT_WATER = newMonster("root_water");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> THE_FURIOUS_SEA_KING = newMonster("the_furious_sea_king");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> GREEN_PHANTOM_KING = newMonster("green_phantom_king");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> RAY_TEMPERATURE = newMonster("ray_temperature");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> KING_FOG = newMonster("king_fog");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> MYSTICAL_SHEEP_2 = newMonster("mystical_sheep_2");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> MASAKI_THE_LEGENDARY_SWORDSMAN = newMonster("masaki_the_legendary_swordsman");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> KURAMA = newMonster("kurama");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> MYSTICAL_ELF = newMonster("mystical_elf");
+
     public static final RegistryObject<EntityType<MonsterHologramEntity>> BIG_EYE = newMonster("big_eye");
 
     public static final RegistryObject<EntityType<MonsterHologramEntity>> ZERA_THE_MANT = newMonster("zera_the_mant");
@@ -93,8 +115,30 @@ public class ModEntityTypes {
         YGO_MONSTERS.put(37421579L, CHARUBIN_THE_FIRE_KNIGHT);
         YGO_MONSTERS.put(34460851L, FLAME_MANIPULATOR);
         YGO_MONSTERS.put(36121917L, MONSTER_EGG);
-
+        YGO_MONSTERS.put(53293545L, FIREGRASS);
+        YGO_MONSTERS.put(17881964L, DARKFIRE_DRAGON);
+        YGO_MONSTERS.put(53375573L, DARK_KING_OF_THE_ABYSS);
+        YGO_MONSTERS.put(2863439L, FIEND_REFLECTION_2);
+        YGO_MONSTERS.put(1641882L, FUSIONIST);
+        YGO_MONSTERS.put(37313348L, TURTLE_TIGER);
+        YGO_MONSTERS.put(75356564L, PETIT_DRAGON);
         YGO_MONSTERS.put(38142739L, PETIT_ANGEL);
+        YGO_MONSTERS.put(96851799L, HINOTAMA_SOUL);
+        YGO_MONSTERS.put(85639257L, AQUA_MADOOR);
+        YGO_MONSTERS.put(15401633L, KAGEMUSHA_OF_THE_BLUE_FLAME);
+        YGO_MONSTERS.put(58528964L, FLAME_GHOST);
+        YGO_MONSTERS.put(57305373L, TWO_MOUTH_DARKRULER);
+        YGO_MONSTERS.put(40826495L, DISSOLVEROCK);
+        YGO_MONSTERS.put(39004808L, ROOT_WATER);
+        YGO_MONSTERS.put(18710707L, THE_FURIOUS_SEA_KING);
+        YGO_MONSTERS.put(22910685L, GREEN_PHANTOM_KING);
+        YGO_MONSTERS.put(85309439L, RAY_TEMPERATURE);
+        YGO_MONSTERS.put(84686841L, KING_FOG);
+        YGO_MONSTERS.put(83464209L, MYSTICAL_SHEEP_2);
+        YGO_MONSTERS.put(44287299L, MASAKI_THE_LEGENDARY_SWORDSMAN);
+        YGO_MONSTERS.put(85705804L, KURAMA);
+        YGO_MONSTERS.put(15025844L, MYSTICAL_ELF);
+
         YGO_MONSTERS.put(16768387L, BIG_EYE);
 
         YGO_MONSTERS.put(69123138L, ZERA_THE_MANT);

@@ -18,19 +18,19 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/hologram_projector_gui.png");
-    private static final ResourceLocation UP_ATK_ICON =
+    public static final ResourceLocation UP_ATK_ICON =
             ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/mon_up_atk_icon.png");
-    private static final ResourceLocation UP_DEF_ICON =
+    public static final ResourceLocation UP_DEF_ICON =
             ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/mon_up_def_icon.png");
-    private static final ResourceLocation DOWN_ATK_ICON =
+    public static final ResourceLocation DOWN_ATK_ICON =
             ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/down_atk_icon.png");
-    private static final ResourceLocation DOWN_DEF_ICON =
+    public static final ResourceLocation DOWN_DEF_ICON =
             ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/down_def_icon.png");
 
-    private ImageButton upAtkButton;
-    private ImageButton upDefButton;
-    private ImageButton downAtkButton;
-    private ImageButton downDefButton;
+//    private ImageButton upAtkButton;
+//    private ImageButton upDefButton;
+//    private ImageButton downAtkButton;
+//    private ImageButton downDefButton;
 
     public HologramProjectorScreen(HologramProjectorMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);
@@ -39,35 +39,45 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
     @Override
     protected void init() {
         super.init();
-        upAtkButton = new ImageButton(this.leftPos + 79, this.topPos + 31, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, this::onButtonClicked);
-        this.addRenderableWidget(upAtkButton);
-        upDefButton = new ImageButton(this.leftPos + 88, this.topPos + 31, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, this::onButtonClicked);
-        this.addRenderableWidget(upDefButton);
-        downAtkButton = new ImageButton(this.leftPos + 79, this.topPos + 22, 9, 9, 0, 0, -1, DOWN_ATK_ICON, 9, 9, this::onButtonClicked);
-        this.addRenderableWidget(downAtkButton);
-        downDefButton = new ImageButton(this.leftPos + 88, this.topPos + 22, 9, 9, 0, 0, -1, DOWN_DEF_ICON, 9, 9, this::onButtonClicked);
-        this.addRenderableWidget(downDefButton);
+        getMenu().getBlockEntity().getMonsterZones().forEach(monsterZone -> {
+            monsterZone.upAtkButton = new ImageButton(this.leftPos + monsterZone.xUpAtkButton, this.topPos + monsterZone.yUpAtkButton, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, monsterZone::onButtonClicked);
+            this.addRenderableWidget(monsterZone.upAtkButton);
+            monsterZone.upDefButton = new ImageButton(this.leftPos + monsterZone.xUpDefButton, this.topPos + monsterZone.yUpDefButton, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, monsterZone::onButtonClicked);
+            this.addRenderableWidget(monsterZone.upDefButton);
+            monsterZone.downAtkButton = new ImageButton(this.leftPos + monsterZone.xDownAtkButton, this.topPos + monsterZone.yDownAtkButton, 9, 9, 0, 0, -1, DOWN_ATK_ICON, 9, 9, monsterZone::onButtonClicked);
+            this.addRenderableWidget(monsterZone.downAtkButton);
+            monsterZone.downDefButton = new ImageButton(this.leftPos + monsterZone.xDownDefButton, this.topPos + monsterZone.yDownDefButton, 9, 9, 0, 0, -1, DOWN_DEF_ICON, 9, 9, monsterZone::onButtonClicked);
+            this.addRenderableWidget(monsterZone.downDefButton);
+        });
+//        upAtkButton = new ImageButton(this.leftPos + 79, this.topPos + 31, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, this::onButtonClicked);
+//        this.addRenderableWidget(upAtkButton);
+//        upDefButton = new ImageButton(this.leftPos + 88, this.topPos + 31, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, this::onButtonClicked);
+//        this.addRenderableWidget(upDefButton);
+//        downAtkButton = new ImageButton(this.leftPos + 79, this.topPos + 22, 9, 9, 0, 0, -1, DOWN_ATK_ICON, 9, 9, this::onButtonClicked);
+//        this.addRenderableWidget(downAtkButton);
+//        downDefButton = new ImageButton(this.leftPos + 88, this.topPos + 22, 9, 9, 0, 0, -1, DOWN_DEF_ICON, 9, 9, this::onButtonClicked);
+//        this.addRenderableWidget(downDefButton);
     }
 
-    private void onButtonClicked(Button button) {
-        if (button == upAtkButton) {
-            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.UP_ATTACK);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.UP_ATTACK));
-        } else if (button == upDefButton) {
-            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.UP_DEFENSE);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.UP_DEFENSE));
-        } else if (button == downAtkButton) {
-            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.DOWN_ATTACK);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.DOWN_ATTACK));
-        } else if (button == downDefButton) {
-            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.DOWN_DEFENSE);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.DOWN_DEFENSE));
-        }
-    }
+//    private void onButtonClicked(Button button) {
+//        if (button == upAtkButton) {
+//            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.UP_ATTACK);
+//            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+//                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.UP_ATTACK));
+//        } else if (button == upDefButton) {
+//            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.UP_DEFENSE);
+//            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+//                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.UP_DEFENSE));
+//        } else if (button == downAtkButton) {
+//            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.DOWN_ATTACK);
+//            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+//                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.DOWN_ATTACK));
+//        } else if (button == downDefButton) {
+//            this.getMenu().getBlockEntity().setBattlePosition(BattlePosition.DOWN_DEFENSE);
+//            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+//                    new HologramProjectorMessages.ChangeBattlePosition(this.getMenu().getBlockEntity().getBlockPos(), BattlePosition.DOWN_DEFENSE));
+//        }
+//    }
 
     @Override
     protected void renderBg(PoseStack pPoseStack, float pPartialTick, int pMouseX, int pMouseY) {
@@ -78,12 +88,14 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
         int y = (height - imageHeight) / 2;
 
         this.blit(pPoseStack, x, y, 0, 0, imageWidth, imageHeight);
-        switch (this.getMenu().getBlockEntity().getBattlePosition()) {
-            case UP_ATTACK -> this.blit(pPoseStack, x + 79, y + 31, 176, 0, 9, 9);
-            case UP_DEFENSE -> this.blit(pPoseStack, x + 88, y + 31, 176, 0, 9, 9);
-            case DOWN_ATTACK -> this.blit(pPoseStack, x + 79, y + 22, 176, 0, 9, 9);
-            case DOWN_DEFENSE -> this.blit(pPoseStack, x + 88, y + 22, 176, 0, 9, 9);
-        }
+        getMenu().getBlockEntity().getMonsterZones().forEach(monsterZone -> {
+            switch (monsterZone.getBattlePosition()) {
+                case UP_ATTACK -> this.blit(pPoseStack, x + monsterZone.xUpAtkButton, y + monsterZone.yUpAtkButton, 176, 0, 9, 9);
+                case UP_DEFENSE -> this.blit(pPoseStack, x + monsterZone.xUpDefButton, y + monsterZone.yUpDefButton, 176, 0, 9, 9);
+                case DOWN_ATTACK -> this.blit(pPoseStack, x + monsterZone.xDownAtkButton, y + monsterZone.yDownAtkButton, 176, 0, 9, 9);
+                case DOWN_DEFENSE -> this.blit(pPoseStack, x + monsterZone.xDownDefButton, y + monsterZone.yDownDefButton, 176, 0, 9, 9);
+            }
+        });
 //        upDefButton.renderButton(pPoseStack, pMouseX, pMouseY, pPartialTick);
 //        this.addRenderableWidget(new ImageButton(x + 88, y + 21, 9, 9, 0, 0, 0,
 //                UP_DEF_ICON, (Button pButton) -> {
