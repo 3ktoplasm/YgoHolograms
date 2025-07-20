@@ -20,7 +20,7 @@ license="All Rights Reserved"
 # The modid of the mod
 modId="ygoholograms" #mandatory
 # The version number of the mod
-version="1.19.2-0.1" #mandatory
+version="1.19.2-0.2" #mandatory
 # A display name for the mod
 displayName="YGO Holograms" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification https://docs.minecraftforge.net/en/latest/misc/updatechecker/
@@ -42,7 +42,7 @@ authors="Ektoplasm" #optional
 #displayTest="MATCH_VERSION" # if nothing is specified, MATCH_VERSION is the default when clientSideOnly=false, otherwise IGNORE_ALL_VERSION when clientSideOnly=true (#optional)
 
 # The description text for the mod (multi line!) (#mandatory)
-description='''Hopefully a mod allowing players to project holograms of monsters when summoning them in a duel'''
+description='''An extension of CAS_ual_TY's Ygo Dueling Mod II (YDM) which adds another duelling system, separate from the one provided in YDM, that projects holograms of cards and monsters in Minecraft's 3D world.'''
 # A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
 [[dependencies.ygoholograms]] #optional
 # the modid of the dependency

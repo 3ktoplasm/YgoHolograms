@@ -21,6 +21,11 @@ public class ModEvents {
             event.put(ModEntityTypes.EFFECT_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
             event.put(ModEntityTypes.FUSION_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
             event.put(ModEntityTypes.RITUAL_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
+            event.put(ModEntityTypes.SPELL_CARD.get(), CardHologramEntity.setAttributes());
+            event.put(ModEntityTypes.TRAP_CARD.get(), CardHologramEntity.setAttributes());
+            event.put(ModEntityTypes.SPELL_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
+            event.put(ModEntityTypes.TRAP_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
+            event.put(ModEntityTypes.NORMAL_MONSTER_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
             event.put(ModEntityTypes.CARD_BACK.get(), CardHologramEntity.setAttributes());
         }
     }

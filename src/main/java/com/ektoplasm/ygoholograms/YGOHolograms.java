@@ -132,6 +132,23 @@ public class YGOHolograms
             EntityRenderers.register(ModEntityTypes.MASAKI_THE_LEGENDARY_SWORDSMAN.get(), MasakiTheLegendarySwordsmanRenderer::new);
             EntityRenderers.register(ModEntityTypes.KURAMA.get(), KuramaRenderer::new);
             EntityRenderers.register(ModEntityTypes.MYSTICAL_ELF.get(), MysticalElfRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TYHONE.get(), TyhoneRenderer::new);
+            EntityRenderers.register(ModEntityTypes.BEAVER_WARRIOR.get(), BeaverWarriorRenderer::new);
+            EntityRenderers.register(ModEntityTypes.CURSE_OF_DRAGON.get(), CurseOfDragonRenderer::new);
+            EntityRenderers.register(ModEntityTypes.KARBONALA_WARRIOR.get(), KarbonalaWarriorRenderer::new);
+            EntityRenderers.register(ModEntityTypes.GIANT_SOLDIER_OF_STONE.get(), GiantSoldierOfStoneRenderer::new);
+            EntityRenderers.register(ModEntityTypes.URABY.get(), UrabyRenderer::new);
+            EntityRenderers.register(ModEntityTypes.RED_EYES_BLACK_DRAGON.get(), RedEyesBlackDragonRenderer::new);
+            EntityRenderers.register(ModEntityTypes.REAPER_OF_THE_CARDS.get(), ReaperOfTheCardsRenderer::new);
+            EntityRenderers.register(ModEntityTypes.WITTY_PHANTOM.get(), WittyPhantomRenderer::new);
+            EntityRenderers.register(ModEntityTypes.LARVAS.get(), LarvasRenderer::new);
+            EntityRenderers.register(ModEntityTypes.HARD_ARMOR.get(), HardArmorRenderer::new);
+            EntityRenderers.register(ModEntityTypes.MAN_EATER.get(), ManEaterRenderer::new);
+            EntityRenderers.register(ModEntityTypes.M_WARRIOR_1.get(), MWarrior1Renderer::new);
+            EntityRenderers.register(ModEntityTypes.M_WARRIOR_2.get(), MWarrior2Renderer::new);
+            EntityRenderers.register(ModEntityTypes.SPIRIT_OF_THE_HARP.get(), SpiritOfTheHarpRenderer::new);
+            EntityRenderers.register(ModEntityTypes.ARMAILL.get(), ArmaillRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TERRA_THE_TERRIBLE.get(), TerraTheTerribleRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.BIG_EYE.get(), BigEyeRenderer::new);
 
@@ -141,6 +158,11 @@ public class YGOHolograms
             EntityRenderers.register(ModEntityTypes.EFFECT_MONSTER_CARD.get(), EffectMonsterCardRenderer::new);
             EntityRenderers.register(ModEntityTypes.FUSION_MONSTER_CARD.get(), FusionMonsterCardRenderer::new);
             EntityRenderers.register(ModEntityTypes.RITUAL_MONSTER_CARD.get(), RitualMonsterCardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.SPELL_CARD.get(), SpellCardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TRAP_CARD.get(), TrapCardRenderer::new);
+            EntityRenderers.register(ModEntityTypes.SPELL_CARD_VERTICAL.get(), SpellCardVerticalRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TRAP_CARD_VERTICAL.get(), TrapCardVerticalRenderer::new);
+            EntityRenderers.register(ModEntityTypes.NORMAL_MONSTER_CARD_VERTICAL.get(), NormalMonsterCardVerticalRenderer::new);
             EntityRenderers.register(ModEntityTypes.CARD_BACK.get(), CardBackRenderer::new);
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);

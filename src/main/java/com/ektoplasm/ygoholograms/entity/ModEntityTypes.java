@@ -81,6 +81,23 @@ public class ModEntityTypes {
     public static final RegistryObject<EntityType<MonsterHologramEntity>> MASAKI_THE_LEGENDARY_SWORDSMAN = newMonster("masaki_the_legendary_swordsman");
     public static final RegistryObject<EntityType<MonsterHologramEntity>> KURAMA = newMonster("kurama");
     public static final RegistryObject<EntityType<MonsterHologramEntity>> MYSTICAL_ELF = newMonster("mystical_elf");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> TYHONE = newMonster("tyhone");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> BEAVER_WARRIOR = newMonster("beaver_warrior");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> CURSE_OF_DRAGON = newMonster("curse_of_dragon");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> KARBONALA_WARRIOR = newMonster("karbonala_warrior");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> GIANT_SOLDIER_OF_STONE = newMonster("giant_soldier_of_stone");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> URABY = newMonster("uraby");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> RED_EYES_BLACK_DRAGON = newMonster("red_eyes_black_dragon");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> REAPER_OF_THE_CARDS = newMonster("reaper_of_the_cards");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> WITTY_PHANTOM = newMonster("witty_phantom");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> LARVAS = newMonster("larvas");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> HARD_ARMOR = newMonster("hard_armor");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> MAN_EATER = newMonster("man_eater");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> M_WARRIOR_1 = newMonster("m_warrior_1");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> M_WARRIOR_2 = newMonster("m_warrior_2");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> SPIRIT_OF_THE_HARP = newMonster("spirit_of_the_harp");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> ARMAILL = newMonster("armaill");
+    public static final RegistryObject<EntityType<MonsterHologramEntity>> TERRA_THE_TERRIBLE = newMonster("terra_the_terrible");
 
     public static final RegistryObject<EntityType<MonsterHologramEntity>> BIG_EYE = newMonster("big_eye");
 
@@ -92,6 +109,11 @@ public class ModEntityTypes {
     public static final RegistryObject<EntityType<CardHologramEntity>> EFFECT_MONSTER_CARD = newCard("effect_monster_card");
     public static final RegistryObject<EntityType<CardHologramEntity>> FUSION_MONSTER_CARD = newCard("fusion_monster_card");
     public static final RegistryObject<EntityType<CardHologramEntity>> RITUAL_MONSTER_CARD = newCard("ritual_monster_card");
+    public static final RegistryObject<EntityType<CardHologramEntity>> SPELL_CARD = newCard("spell_card");
+    public static final RegistryObject<EntityType<CardHologramEntity>> TRAP_CARD = newCard("trap_card");
+    public static final RegistryObject<EntityType<CardHologramEntity>> SPELL_CARD_VERTICAL = newCard("spell_card_vertical");
+    public static final RegistryObject<EntityType<CardHologramEntity>> TRAP_CARD_VERTICAL = newCard("trap_card_vertical");
+    public static final RegistryObject<EntityType<CardHologramEntity>> NORMAL_MONSTER_CARD_VERTICAL = newCard("normal_monster_card_vertical");
     public static final RegistryObject<EntityType<CardHologramEntity>> CARD_BACK = newCard("card_back");
 
     public static Map<Long, RegistryObject<EntityType<MonsterHologramEntity>>> YGO_MONSTERS = new HashMap<>();
@@ -138,6 +160,23 @@ public class ModEntityTypes {
         YGO_MONSTERS.put(44287299L, MASAKI_THE_LEGENDARY_SWORDSMAN);
         YGO_MONSTERS.put(85705804L, KURAMA);
         YGO_MONSTERS.put(15025844L, MYSTICAL_ELF);
+        YGO_MONSTERS.put(72842870L, TYHONE);
+        YGO_MONSTERS.put(32452818L, BEAVER_WARRIOR);
+        YGO_MONSTERS.put(28279543L, CURSE_OF_DRAGON);
+        YGO_MONSTERS.put(54541900L, KARBONALA_WARRIOR);
+        YGO_MONSTERS.put(13039848L, GIANT_SOLDIER_OF_STONE);
+        YGO_MONSTERS.put(1784619L, URABY);
+        YGO_MONSTERS.put(74677422L, RED_EYES_BLACK_DRAGON);
+        YGO_MONSTERS.put(33066139L, REAPER_OF_THE_CARDS);
+        YGO_MONSTERS.put(36304921L, WITTY_PHANTOM);
+        YGO_MONSTERS.put(94675535L, LARVAS);
+        YGO_MONSTERS.put(20060230L, HARD_ARMOR);
+        YGO_MONSTERS.put(93553943L, MAN_EATER);
+        YGO_MONSTERS.put(56342351L, M_WARRIOR_1);
+        YGO_MONSTERS.put(92731455L, M_WARRIOR_2);
+        YGO_MONSTERS.put(80770678L, SPIRIT_OF_THE_HARP);
+        YGO_MONSTERS.put(53153481L, ARMAILL);
+        YGO_MONSTERS.put(63308047L, TERRA_THE_TERRIBLE);
 
         YGO_MONSTERS.put(16768387L, BIG_EYE);
 

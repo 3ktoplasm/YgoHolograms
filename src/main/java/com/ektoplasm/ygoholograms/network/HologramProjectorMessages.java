@@ -41,7 +41,7 @@ public class HologramProjectorMessages {
                 final BlockEntity blockentity = context.getSender().level.getBlockEntity(msg.hologramProjectorPos);
                 if (blockentity instanceof HologramProjectorEntity) {
                     HologramProjectorEntity HPEntity = (HologramProjectorEntity) blockentity;
-                    HPEntity.getMonsterZones().get(msg.zoneId).setBattlePosition(msg.battlePosition);
+                    HPEntity.getZones().get(msg.zoneId).setBattlePosition(msg.battlePosition);
                 }
             });
             context.setPacketHandled(true);

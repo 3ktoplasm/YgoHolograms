@@ -1,0 +1,88 @@
+package com.ektoplasm.ygoholograms.block.entity;
+
+import de.cas_ual_ty.ydm.card.CardHolder;
+import de.cas_ual_ty.ydm.card.CardItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+import static com.ektoplasm.ygoholograms.block.custom.HologramProjector.FACING;
+
+public abstract class CardZone {
+    protected int zoneId;
+    protected BlockPos pos;
+    protected HologramProjectorEntity blockEntity;
+    protected float yRot;
+
+    protected int xSlot;
+    protected int ySlot;
+
+    protected boolean isSummoned = false;
+    protected BattlePosition battlePosition;
+
+    public CardZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity, int xSlot, int ySlot) {
+        this.zoneId = zoneId;
+        this.pos = pos;
+        this.blockEntity = blockEntity;
+        this.yRot = blockEntity.getBlockState().getValue(FACING).toYRot();
+        this.xSlot = xSlot;
+        this.ySlot = ySlot;
+    }
+
+    public BattlePosition getBattlePosition() {
+        return battlePosition;
+    }
+
+    public abstract void setBattlePosition(BattlePosition battlePosition);
+
+    public boolean isSummoned() {
+        return isSummoned;
+    }
+
+    public void setSummoned(boolean summoned) {
+        isSummoned = summoned;
+        this.blockEntity.setChanged();
+    }
+
+    public int getZoneId() {
+        return zoneId;
+    }
+
+    public int getXSlot() {
+        return xSlot;
+    }
+
+    public int getYSlot() {
+        return ySlot;
+    }
+
+    public void saveAdditional(@NotNull CompoundTag pTag) {
+        pTag.putBoolean(zoneId + "isSummoned", isSummoned);
+        pTag.putInt(zoneId + "battlePosition", battlePosition.ordinal());
+    }
+    public void load(@NotNull CompoundTag pTag) {
+        setSummoned(pTag.getBoolean(zoneId + "isSummoned"));
+        setBattlePosition(BattlePosition.fromOrdinal(pTag.getInt(zoneId + "battlePosition")));
+    }
+
+    public void syncEntitiesWithItem(ServerLevel level) {
+        ItemStack itemstack = blockEntity.getItemHandler().getStackInSlot(this.zoneId);
+        if (!isSummoned) {
+            Item item = itemstack.getItem();
+            if (item instanceof CardItem) {
+                CardHolder holder = ((CardItem) item).getCardHolder(itemstack);
+                spawnEntities(level, holder);
+            }
+        } else {
+            if (itemstack.isEmpty()) {
+                killEntities(level);
+            }
+        }
+    }
+
+    public abstract void killEntities(ServerLevel level);
+    public abstract void spawnEntities(ServerLevel level, CardHolder holder);
+}

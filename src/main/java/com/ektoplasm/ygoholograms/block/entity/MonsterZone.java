@@ -1,8 +1,6 @@
-package com.ektoplasm.ygoholograms.screen;
+package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.block.entity.BattlePosition;
-import com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.card.CardHolder;
@@ -19,9 +17,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
@@ -29,17 +24,9 @@ import java.util.UUID;
 
 import static com.ektoplasm.ygoholograms.block.custom.HologramProjector.FACING;
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
-import static com.ektoplasm.ygoholograms.screen.HologramProjectorScreen.*;
 
-public class MonsterZone {
+public class MonsterZone extends CardZone {
 
-    private int zoneId;
-    private BlockPos pos;
-    private float yRot;
-    private HologramProjectorEntity blockEntity;
-
-    private int xSlot;
-    private int ySlot;
     public int xUpAtkButton;
     public int yUpAtkButton;
     public int xUpDefButton;
@@ -49,24 +36,18 @@ public class MonsterZone {
     public int xDownDefButton;
     public int yDownDefButton;
 
-    private boolean isSummoned = false;
     private boolean isMonsterSpawned = false;
     private UUID monsterUUID = null;
     private UUID cardUUID = null;
-    private BattlePosition battlePosition = BattlePosition.DOWN_DEFENSE;
 
-    protected ImageButton upAtkButton;
-    protected ImageButton upDefButton;
-    protected ImageButton downAtkButton;
-    protected ImageButton downDefButton;
+    public ImageButton upAtkButton;
+    public ImageButton upDefButton;
+    public ImageButton downAtkButton;
+    public ImageButton downDefButton;
 
     public MonsterZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity, int xSlot, int ySlot) {
-        this.zoneId = zoneId;
-        this.pos = pos;
-        this.yRot = blockEntity.getBlockState().getValue(FACING).toYRot();
-        this.blockEntity = blockEntity;
-        this.xSlot = xSlot;
-        this.ySlot = ySlot;
+        super(zoneId, pos, blockEntity, xSlot, ySlot);
+        this.setBattlePosition(BattlePosition.DOWN_DEFENSE);
 
         xUpAtkButton = xSlot - 1;
         yUpAtkButton = ySlot - 11;
@@ -78,26 +59,9 @@ public class MonsterZone {
         yDownDefButton = ySlot - 20;
     }
 
-    public int getZoneId() {
-        return zoneId;
-    }
-
-    public int getXSlot() {
-        return xSlot;
-    }
-
-    public int getYSlot() {
-        return ySlot;
-    }
-
-    public boolean isSummoned() {
-        return isSummoned;
-    }
-
     public void setSummoned(boolean summoned) {
-        isSummoned = summoned;
+        super.setSummoned(summoned);
         if (!summoned) setMonsterSpawned(false);
-        this.blockEntity.setChanged();
     }
 
     public boolean isMonsterSpawned() {
@@ -128,10 +92,7 @@ public class MonsterZone {
         this.blockEntity.setChanged();
     }
 
-    public BattlePosition getBattlePosition() {
-        return battlePosition;
-    }
-
+    @Override
     public void setBattlePosition(BattlePosition battlePosition) {
         BattlePosition prevBattlePosition = this.battlePosition;
         this.battlePosition = battlePosition;
@@ -164,24 +125,23 @@ public class MonsterZone {
         }
     }
 
-    public String getName() { return "M" + zoneId; }
+//    public void syncEntitiesWithItem(ServerLevel level) {
+//        ItemStack itemstack = blockEntity.getItemHandler().getStackInSlot(this.zoneId);
+//        if (!isSummoned) {
+//            Item item = itemstack.getItem();
+//            if (item instanceof CardItem) {
+//                CardHolder holder = ((CardItem) item).getCardHolder(itemstack);
+//                spawnEntities(level, holder);
+//            }
+//        } else {
+//            if (itemstack.isEmpty()) {
+//                killEntities(level);
+//            }
+//        }
+//    }
 
-    public void syncEntitiesWithItem(ServerLevel level) {
-        ItemStack itemstack = blockEntity.getItemHandler().getStackInSlot(this.zoneId);
-        if (!isSummoned()) {
-            Item item = itemstack.getItem();
-            if (item instanceof CardItem) {
-                CardHolder holder = ((CardItem) item).getCardHolder(itemstack);
-                spawnCardAndMonster(level, holder);
-            }
-        } else {
-            if (itemstack.isEmpty()) {
-                killSummon(level);
-            }
-        }
-    }
-
-    public void killSummon(ServerLevel level) {
+    @Override
+    public void killEntities(ServerLevel level) {
         Entity monster, card;
         if ((monster = level.getEntity(monsterUUID)) != null) {
             monster.kill();
@@ -196,7 +156,7 @@ public class MonsterZone {
         return yRot - (battlePosition.isAttack() ? 0.0f : 90.0f);
     }
 
-    public void spawnCardAndMonster(ServerLevel level, CardHolder holder) {
+    public void spawnEntities(ServerLevel level, CardHolder holder) {
         if (getBattlePosition().isFaceUp()) {
             EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD.get();
             if (holder.getCard().getIsMonster() && holder.getCard() instanceof MonsterProperties properties) {
@@ -206,6 +166,12 @@ public class MonsterZone {
                     cardEntityType = FUSION_MONSTER_CARD.get();
                 } else if (properties.getMonsterType() == MonsterType.RITUAL) {
                     cardEntityType = RITUAL_MONSTER_CARD.get();
+                }
+            } else {
+                if (holder.getCard().getIsSpell()) {
+                    cardEntityType = SPELL_CARD.get();
+                } else if (holder.getCard().getIsTrap()) {
+                    cardEntityType = TRAP_CARD.get();
                 }
             }
             setCardUUID(spawnHere(cardEntityType, level, getCardYRot(), 0.0f).getUUID());
@@ -233,28 +199,26 @@ public class MonsterZone {
         return entity;
     }
 
-    public void saveAdditional(CompoundTag pTag) {
-        pTag.putBoolean(getName() + "isSummoned", isSummoned);
-        pTag.putBoolean(getName() + "isMonsterSpawned", isMonsterSpawned);
+    public void saveAdditional(@NotNull CompoundTag pTag) {
+        super.saveAdditional(pTag);
+        pTag.putBoolean(zoneId + "isMonsterSpawned", isMonsterSpawned);
         if (isSummoned && cardUUID != null) {
-            pTag.putUUID(getName() + "cardUUID", cardUUID);
+            pTag.putUUID(zoneId + "cardUUID", cardUUID);
             if (isMonsterSpawned && monsterUUID != null) {
-                pTag.putUUID(getName() + "monsterUUID", monsterUUID);
+                pTag.putUUID(zoneId + "monsterUUID", monsterUUID);
             }
         }
-        pTag.putInt(getName() + "battlePosition", battlePosition.ordinal());
     }
 
     public void load(@NotNull CompoundTag pTag) {
-        setSummoned(pTag.getBoolean(getName() + "isSummoned"));
-        setMonsterSpawned(pTag.getBoolean(getName() + "isMonsterSpawned"));
+        super.load(pTag);
+        setMonsterSpawned(pTag.getBoolean(zoneId + "isMonsterSpawned"));
         if (isSummoned) {
-            setCardUUID(pTag.getUUID(getName() + "cardUUID"));
+            setCardUUID(pTag.getUUID(zoneId + "cardUUID"));
             if (isMonsterSpawned) {
-                setMonsterUUID(pTag.getUUID(getName() + "monsterUUID"));
+                setMonsterUUID(pTag.getUUID(zoneId + "monsterUUID"));
             }
         }
-        setBattlePosition(BattlePosition.fromOrdinal(pTag.getInt(getName() + "battlePosition")));
     }
 
     public void onButtonClicked(Button button) {

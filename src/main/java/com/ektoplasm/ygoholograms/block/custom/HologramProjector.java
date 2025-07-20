@@ -12,7 +12,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -46,7 +45,7 @@ public class HologramProjector extends BaseEntityBlock {
                 HologramProjectorEntity HPEntity = (HologramProjectorEntity) entity;
                 HPEntity.drops();
                 if (pLevel instanceof ServerLevel) {
-                    HPEntity.getMonsterZones().forEach(monsterZone -> monsterZone.killSummon((ServerLevel) pLevel));
+                    HPEntity.getZones().forEach(zone -> zone.killEntities((ServerLevel) pLevel));
                 }
             }
         }
