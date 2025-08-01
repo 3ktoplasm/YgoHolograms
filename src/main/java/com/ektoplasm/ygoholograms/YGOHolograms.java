@@ -3,19 +3,27 @@ package com.ektoplasm.ygoholograms;
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
-import com.ektoplasm.ygoholograms.entity.client.card.*;
-import com.ektoplasm.ygoholograms.entity.client.monster.*;
+import com.ektoplasm.ygoholograms.entity.client.CardHologramRenderer;
+import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
+import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.item.custom.ModItems;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorScreen;
 import com.ektoplasm.ygoholograms.screen.ModMenuTypes;
 import com.mojang.logging.LogUtils;
+import de.cas_ual_ty.ydm.card.CardHolder;
+import de.cas_ual_ty.ydm.clientutil.CardRenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -29,6 +37,8 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import org.slf4j.Logger;
 import software.bernie.geckolib3.GeckoLib;
 
+import java.util.List;
+
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(YGOHolograms.MODID)
 public class YGOHolograms
@@ -38,6 +48,9 @@ public class YGOHolograms
     // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
     public static SimpleChannel channel;
+
+    public static boolean isLookingAtCard = false;
+    public static CardHolder holderLookedAt = CardHolder.DUMMY;
 
     public YGOHolograms(FMLJavaModLoadingContext context)
     {
@@ -81,6 +94,44 @@ public class YGOHolograms
         LOGGER.info("HELLO from server starting");
     }
 
+    @Mod.EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
+    public static class ClientTickHandler {
+        @SubscribeEvent
+        public static void onClientTick(TickEvent.ClientTickEvent event) {
+            Minecraft mc = Minecraft.getInstance();
+            if (event.phase != TickEvent.Phase.END || mc.player == null || mc.level == null) {
+                return;
+            }
+
+            // Check if the player is looking at a card hologram and retrieve the one they're the most likely looking at
+            AABB box = mc.player.getBoundingBox().inflate(40.0D);
+            List<CardHologramEntity> cardEntities = mc.level.getEntitiesOfClass(CardHologramEntity.class, box);
+            double maxLook = 1.0D;
+            for (CardHologramEntity cardEntity : cardEntities) {
+                double look = cardEntity.isLookingAtMe(mc.player);
+                if (look > maxLook) {
+                    maxLook = look;
+                    holderLookedAt = cardEntity.getHolder();
+                }
+            }
+            isLookingAtCard = maxLook > 1.0D;
+        }
+
+        @SubscribeEvent
+        public static void onRenderGameOverlay(RenderGuiOverlayEvent.Post event) {
+            Minecraft mc = Minecraft.getInstance();
+            if (event.getOverlay() == VanillaGuiOverlay.HOTBAR.type() && mc.player != null && mc.level != null) {
+                return;
+            }
+
+            // If the player is looking at a card, display its information
+            if (isLookingAtCard) {
+                CardRenderUtil.renderCardInfo(event.getPoseStack(), holderLookedAt);
+            }
+        }
+    }
+
+
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
     @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents
@@ -92,78 +143,23 @@ public class YGOHolograms
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
 
-            EntityRenderers.register(ModEntityTypes.TRI_HORNED_DRAGON.get(), TriHornedDragonRenderer::new);
-            EntityRenderers.register(ModEntityTypes.BLUE_EYES_WHITE_DRAGON.get(), BlueEyesWhiteDragonRenderer::new);
-            EntityRenderers.register(ModEntityTypes.HITOTSU_ME_GIANT.get(), HitotsuMeGiantRenderer::new);
-            EntityRenderers.register(ModEntityTypes.FLAME_SWORDSMAN.get(), FlameSwordsmanRenderer::new);
-            EntityRenderers.register(ModEntityTypes.SKULL_SERVANT.get(), SkullServantRenderer::new);
-            EntityRenderers.register(ModEntityTypes.DARK_MAGICIAN.get(), DarkMagicianRenderer::new);
-            EntityRenderers.register(ModEntityTypes.GAIA_THE_FIERCE_KNIGHT.get(), GaiaTheFierceKnightRenderer::new);
-            EntityRenderers.register(ModEntityTypes.CELTIC_GUARDIAN.get(), CelticGuardianRenderer::new);
-            EntityRenderers.register(ModEntityTypes.BASIC_INSECT.get(), BasicInsectRenderer::new);
-            EntityRenderers.register(ModEntityTypes.MAMMOTH_GRAVEYARD.get(), MammothGraveyardRenderer::new);
-            EntityRenderers.register(ModEntityTypes.SILVER_FANG.get(), SilverFangRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TRIAL_OF_NIGHTMARE.get(), TrialOfNightmareRenderer::new);
-            EntityRenderers.register(ModEntityTypes.NEMURIKO.get(), NemurikoRenderer::new);
-            EntityRenderers.register(ModEntityTypes.THE_13TH_GRAVE.get(), The13thGraveRenderer::new);
-            EntityRenderers.register(ModEntityTypes.CHARUBIN_THE_FIRE_KNIGHT.get(), CharubinTheFireKnightRenderer::new);
-            EntityRenderers.register(ModEntityTypes.FLAME_MANIPULATOR.get(), FlameManipulatorRenderer::new);
-            EntityRenderers.register(ModEntityTypes.MONSTER_EGG.get(), MonsterEggRenderer::new);
-            EntityRenderers.register(ModEntityTypes.FIREGRASS.get(), FiregrassRenderer::new);
-            EntityRenderers.register(ModEntityTypes.DARKFIRE_DRAGON.get(), DarkfireDragonRenderer::new);
-            EntityRenderers.register(ModEntityTypes.DARK_KING_OF_THE_ABYSS.get(), DarkKingOfTheAbyssRenderer::new);
-            EntityRenderers.register(ModEntityTypes.FIEND_REFLECTION_2.get(), FiendReflection2Renderer::new);
-            EntityRenderers.register(ModEntityTypes.FUSIONIST.get(), FusionistRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TURTLE_TIGER.get(), TurtleTigerRenderer::new);
-            EntityRenderers.register(ModEntityTypes.PETIT_DRAGON.get(), PetitDragonRenderer::new);
-            EntityRenderers.register(ModEntityTypes.PETIT_ANGEL.get(), PetitAngelRenderer::new);
-            EntityRenderers.register(ModEntityTypes.HINOTAMA_SOUL.get(), HinotamaSoulRenderer::new);
-            EntityRenderers.register(ModEntityTypes.AQUA_MADOOR.get(), AquaMadoorRenderer::new);
-            EntityRenderers.register(ModEntityTypes.KAGEMUSHA_OF_THE_BLUE_FLAME.get(), KagemushaOfTheBlueFlameRenderer::new);
-            EntityRenderers.register(ModEntityTypes.FLAME_GHOST.get(), FlameGhostRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TWO_MOUTH_DARKRULER.get(), TwoMouthDarkrulerRenderer::new);
-            EntityRenderers.register(ModEntityTypes.DISSOLVEROCK.get(), DissolverockRenderer::new);
-            EntityRenderers.register(ModEntityTypes.ROOT_WATER.get(), RootWaterRenderer::new);
-            EntityRenderers.register(ModEntityTypes.THE_FURIOUS_SEA_KING.get(), TheFuriousSeaKingRenderer::new);
-            EntityRenderers.register(ModEntityTypes.GREEN_PHANTOM_KING.get(), GreenPhantomKingRenderer::new);
-            EntityRenderers.register(ModEntityTypes.RAY_TEMPERATURE.get(), RayTemperatureRenderer::new);
-            EntityRenderers.register(ModEntityTypes.KING_FOG.get(), KingFogRenderer::new);
-            EntityRenderers.register(ModEntityTypes.MYSTICAL_SHEEP_2.get(), MysticalSheep2Renderer::new);
-            EntityRenderers.register(ModEntityTypes.MASAKI_THE_LEGENDARY_SWORDSMAN.get(), MasakiTheLegendarySwordsmanRenderer::new);
-            EntityRenderers.register(ModEntityTypes.KURAMA.get(), KuramaRenderer::new);
-            EntityRenderers.register(ModEntityTypes.MYSTICAL_ELF.get(), MysticalElfRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TYHONE.get(), TyhoneRenderer::new);
-            EntityRenderers.register(ModEntityTypes.BEAVER_WARRIOR.get(), BeaverWarriorRenderer::new);
-            EntityRenderers.register(ModEntityTypes.CURSE_OF_DRAGON.get(), CurseOfDragonRenderer::new);
-            EntityRenderers.register(ModEntityTypes.KARBONALA_WARRIOR.get(), KarbonalaWarriorRenderer::new);
-            EntityRenderers.register(ModEntityTypes.GIANT_SOLDIER_OF_STONE.get(), GiantSoldierOfStoneRenderer::new);
-            EntityRenderers.register(ModEntityTypes.URABY.get(), UrabyRenderer::new);
-            EntityRenderers.register(ModEntityTypes.RED_EYES_BLACK_DRAGON.get(), RedEyesBlackDragonRenderer::new);
-            EntityRenderers.register(ModEntityTypes.REAPER_OF_THE_CARDS.get(), ReaperOfTheCardsRenderer::new);
-            EntityRenderers.register(ModEntityTypes.WITTY_PHANTOM.get(), WittyPhantomRenderer::new);
-            EntityRenderers.register(ModEntityTypes.LARVAS.get(), LarvasRenderer::new);
-            EntityRenderers.register(ModEntityTypes.HARD_ARMOR.get(), HardArmorRenderer::new);
-            EntityRenderers.register(ModEntityTypes.MAN_EATER.get(), ManEaterRenderer::new);
-            EntityRenderers.register(ModEntityTypes.M_WARRIOR_1.get(), MWarrior1Renderer::new);
-            EntityRenderers.register(ModEntityTypes.M_WARRIOR_2.get(), MWarrior2Renderer::new);
-            EntityRenderers.register(ModEntityTypes.SPIRIT_OF_THE_HARP.get(), SpiritOfTheHarpRenderer::new);
-            EntityRenderers.register(ModEntityTypes.ARMAILL.get(), ArmaillRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TERRA_THE_TERRIBLE.get(), TerraTheTerribleRenderer::new);
+            for (int i = 0 ; i < ModEntityTypes.monsterNames.length; i++) {
+                String name = ModEntityTypes.monsterNames[i];
+                EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
+                        renderManager -> new MonsterHologramRenderer(name, renderManager));
+            }
 
-            EntityRenderers.register(ModEntityTypes.BIG_EYE.get(), BigEyeRenderer::new);
+            for (int i = 0 ; i < ModEntityTypes.cardNames.length; i++) {
+                String name = ModEntityTypes.cardNames[i];
+                EntityRenderers.register(ModEntityTypes.YGO_CARDS.get(name).get(),
+                        renderManager -> new CardHologramRenderer(name, renderManager));
+            }
 
-            EntityRenderers.register(ModEntityTypes.ZERA_THE_MANT.get(), ZeraTheMantRenderer::new);
-
-            EntityRenderers.register(ModEntityTypes.NORMAL_MONSTER_CARD.get(), NormalMonsterCardRenderer::new);
-            EntityRenderers.register(ModEntityTypes.EFFECT_MONSTER_CARD.get(), EffectMonsterCardRenderer::new);
-            EntityRenderers.register(ModEntityTypes.FUSION_MONSTER_CARD.get(), FusionMonsterCardRenderer::new);
-            EntityRenderers.register(ModEntityTypes.RITUAL_MONSTER_CARD.get(), RitualMonsterCardRenderer::new);
-            EntityRenderers.register(ModEntityTypes.SPELL_CARD.get(), SpellCardRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TRAP_CARD.get(), TrapCardRenderer::new);
-            EntityRenderers.register(ModEntityTypes.SPELL_CARD_VERTICAL.get(), SpellCardVerticalRenderer::new);
-            EntityRenderers.register(ModEntityTypes.TRAP_CARD_VERTICAL.get(), TrapCardVerticalRenderer::new);
-            EntityRenderers.register(ModEntityTypes.NORMAL_MONSTER_CARD_VERTICAL.get(), NormalMonsterCardVerticalRenderer::new);
-            EntityRenderers.register(ModEntityTypes.CARD_BACK.get(), CardBackRenderer::new);
+            for (int i = 0 ; i < ModEntityTypes.cardVerticalNames.length; i++) {
+                String name = ModEntityTypes.cardVerticalNames[i];
+                EntityRenderers.register(ModEntityTypes.YGO_CARDS_VERTICAL.get(name).get(),
+                        renderManager -> new CardHologramRenderer(name, renderManager));
+            }
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
         }

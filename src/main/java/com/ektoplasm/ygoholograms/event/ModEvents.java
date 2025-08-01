@@ -14,19 +14,14 @@ public class ModEvents {
     public static class ModEventBusEvents {
         @SubscribeEvent
         public static void entityAttributeEvent(EntityAttributeCreationEvent event) {
-            ModEntityTypes.YGO_MONSTERS.forEach((id, monster) ->
+            ModEntityTypes.YGO_MONSTERS.forEach((name, monster) ->
                     event.put(monster.get(), MonsterHologramEntity.setAttributes()));
 
-            event.put(ModEntityTypes.NORMAL_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.EFFECT_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.FUSION_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.RITUAL_MONSTER_CARD.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.SPELL_CARD.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.TRAP_CARD.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.SPELL_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.TRAP_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.NORMAL_MONSTER_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
-            event.put(ModEntityTypes.CARD_BACK.get(), CardHologramEntity.setAttributes());
+            ModEntityTypes.YGO_CARDS.forEach((name, card) ->
+                    event.put(card.get(), MonsterHologramEntity.setAttributes()));
+
+            ModEntityTypes.YGO_CARDS_VERTICAL.forEach((name, card) ->
+                    event.put(card.get(), MonsterHologramEntity.setAttributes()));
         }
     }
 }

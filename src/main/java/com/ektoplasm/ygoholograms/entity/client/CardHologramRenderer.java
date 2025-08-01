@@ -12,17 +12,21 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib3.model.AnimatedGeoModel;
 import software.bernie.geckolib3.renderers.geo.GeoEntityRenderer;
 
-abstract public class CardHologramRenderer extends GeoEntityRenderer<CardHologramEntity> {
+public class CardHologramRenderer extends GeoEntityRenderer<CardHologramEntity> {
+    private String name;
 
-    public CardHologramRenderer(EntityRendererProvider.Context renderManager, AnimatedGeoModel<CardHologramEntity> modelProvider) {
-        super(renderManager, modelProvider);
+    public CardHologramRenderer(String name, EntityRendererProvider.Context renderManager) {
+        super(renderManager, new CardHologramModel(name));
+        this.name = name;
     }
 
-    abstract protected String getName();
+    public String getName() {
+        return name;
+    }
 
     @Override
     public ResourceLocation getTextureLocation(CardHologramEntity instance) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/" + getName() + "_texture.png");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + getName() + "_texture.png");
     }
 
     @Override

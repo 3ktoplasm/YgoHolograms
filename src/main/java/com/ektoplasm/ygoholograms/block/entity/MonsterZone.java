@@ -4,7 +4,6 @@ import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.card.CardHolder;
-import de.cas_ual_ty.ydm.card.CardItem;
 import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
 import de.cas_ual_ty.ydm.card.properties.MonsterType;
 import net.minecraft.client.gui.components.Button;
@@ -15,14 +14,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
-import static com.ektoplasm.ygoholograms.block.custom.HologramProjector.FACING;
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
 
 public class MonsterZone extends CardZone {
@@ -38,7 +34,6 @@ public class MonsterZone extends CardZone {
 
     private boolean isMonsterSpawned = false;
     private UUID monsterUUID = null;
-    private UUID cardUUID = null;
 
     public ImageButton upAtkButton;
     public ImageButton upDefButton;
@@ -83,15 +78,6 @@ public class MonsterZone extends CardZone {
         this.blockEntity.setChanged();
     }
 
-    public UUID getCardUUID() {
-        return cardUUID;
-    }
-
-    public void setCardUUID(UUID cardUUID) {
-        this.cardUUID = cardUUID;
-        this.blockEntity.setChanged();
-    }
-
     @Override
     public void setBattlePosition(BattlePosition battlePosition) {
         BattlePosition prevBattlePosition = this.battlePosition;
@@ -125,35 +111,33 @@ public class MonsterZone extends CardZone {
         }
     }
 
-//    public void syncEntitiesWithItem(ServerLevel level) {
-//        ItemStack itemstack = blockEntity.getItemHandler().getStackInSlot(this.zoneId);
-//        if (!isSummoned) {
-//            Item item = itemstack.getItem();
-//            if (item instanceof CardItem) {
-//                CardHolder holder = ((CardItem) item).getCardHolder(itemstack);
-//                spawnEntities(level, holder);
-//            }
-//        } else {
-//            if (itemstack.isEmpty()) {
-//                killEntities(level);
-//            }
-//        }
-//    }
-
     @Override
     public void killEntities(ServerLevel level) {
-        Entity monster, card;
+        super.killEntities(level);
+        Entity monster;
         if ((monster = level.getEntity(monsterUUID)) != null) {
             monster.kill();
         }
-        if ((card = level.getEntity(cardUUID)) != null) {
-            card.kill();
-        }
-        setSummoned(false);
     }
 
     public float getCardYRot() {
         return yRot - (battlePosition.isAttack() ? 0.0f : 90.0f);
+    }
+
+    // This function converts the original name of a card (with uppercase letters, spaces, and special symbols)
+    // into the corresponding name used in the texture/geo/animation files (which must be compliant with the
+    // restrictions on the naming of such resources i.e. only lowercase alphanumeric symbols and underscore).
+    public static String simplifyName(String name) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < name.length(); i++) {
+            int codePoint = name.codePointAt(i);
+            if (Character.isAlphabetic(codePoint) || Character.isDigit(codePoint)) {
+                sb.append(Character.toLowerCase(name.charAt(i)));
+            } else {
+                sb.append('_');
+            }
+        }
+        return sb.toString();
     }
 
     public void spawnEntities(ServerLevel level, CardHolder holder) {
@@ -174,9 +158,17 @@ public class MonsterZone extends CardZone {
                     cardEntityType = TRAP_CARD.get();
                 }
             }
-            setCardUUID(spawnHere(cardEntityType, level, getCardYRot(), 0.0f).getUUID());
-            if (YGO_MONSTERS.containsKey(holder.getCard().getId())) {
-                setMonsterUUID(spawnHere((YGO_MONSTERS.get(holder.getCard().getId())).get(),
+            CardHologramEntity cardEntity = spawnHere(cardEntityType, level, getCardYRot(), 0.0f);
+
+            // Save card information in the card entity and sync it with client
+            cardEntity.setHolder(holder);
+
+            setCardUUID(cardEntity.getUUID());
+
+            // Spawn corresponding monster model
+            String name = simplifyName(holder.getCard().getName());
+            if (YGO_MONSTERS.containsKey(name)) {
+                setMonsterUUID(spawnHere((YGO_MONSTERS.get(name)).get(),
                         level, yRot, 0.0f).getUUID());
                 setMonsterSpawned(true);
             }

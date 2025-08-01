@@ -5,9 +5,17 @@ import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib3.model.AnimatedGeoModel;
 
-abstract public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
+public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
+    private String name;
 
-    abstract protected String getName();
+    public CardHologramModel(String name) {
+        super();
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
 
     @Override
     public ResourceLocation getModelResource(CardHologramEntity object) {
@@ -16,7 +24,7 @@ abstract public class CardHologramModel extends AnimatedGeoModel<CardHologramEnt
 
     @Override
     public ResourceLocation getTextureResource(CardHologramEntity object) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/" + getName() + "_texture.png");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + getName() + "_texture.png");
     }
 
     @Override

@@ -5,9 +5,17 @@ import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib3.model.AnimatedGeoModel;
 
-abstract public class MonsterHologramModel extends AnimatedGeoModel<MonsterHologramEntity> {
+public class MonsterHologramModel extends AnimatedGeoModel<MonsterHologramEntity> {
+     private String name;
 
-    abstract protected String getName();
+     public MonsterHologramModel(String name) {
+         super();
+         this.name = name;
+     }
+
+    public String getName() {
+         return name;
+    }
 
     @Override
     public ResourceLocation getModelResource(MonsterHologramEntity entity) {
@@ -16,7 +24,7 @@ abstract public class MonsterHologramModel extends AnimatedGeoModel<MonsterHolog
 
     @Override
     public ResourceLocation getTextureResource(MonsterHologramEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/" + getName() + "_texture.png");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/monster/" + getName() + "_texture.png");
     }
 
     @Override

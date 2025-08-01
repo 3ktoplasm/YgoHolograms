@@ -29,7 +29,7 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
 
     public HologramProjectorScreen(HologramProjectorMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);
-        imageHeight = 176;
+        imageHeight = 177;
         inventoryLabelY = imageHeight - 94;
     }
 

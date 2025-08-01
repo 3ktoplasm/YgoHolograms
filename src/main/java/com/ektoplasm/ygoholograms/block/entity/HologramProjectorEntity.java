@@ -56,18 +56,19 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         super(ModBlockEntities.HOLOGRAM_PROJECTOR.get(), pPos, pBlockState);
         Direction facingDirection = pBlockState.getValue(FACING);
         Vec3i frontalDisplacement = facingDirection.getNormal().multiply(6); // Holograms spawn 6 blocks ahead of the hologram projector
+        Vec3i verticalDisplacement = Direction.DOWN.getNormal().multiply(6);
         Vec3i lateralDisplacement;
         zones = new ArrayList<>(10);
         for (int i = 0; i < 5; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-2)); // Shift hologram laterally according to the zone index
-            zones.add(i, new MonsterZone(i, pPos.offset(frontalDisplacement).offset(lateralDisplacement),
+            zones.add(i, new MonsterZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement),
                     this, 80 + 18 * (i-2), 36));
         }
         frontalDisplacement = facingDirection.getNormal().multiply(3);
         for (int i = 5; i < 10; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-7)); // Shift hologram laterally according to the zone index
-            zones.add(i, new SpellTrapZone(i, pPos.offset(frontalDisplacement).offset(lateralDisplacement),
-                    this, 80 + 18 * (i - 7), 54) {
+            zones.add(i, new SpellTrapZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement),
+                    this, 80 + 18 * (i-7), 54) {
             });
         }
     }
@@ -139,8 +140,11 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
 
     public static void tick(Level level, BlockPos pos, BlockState state, HologramProjectorEntity blockEntity) {
         if (level.isClientSide()) {
-            return;
+            blockEntity.zones.forEach(zone -> {
+
+            });
+        } else {
+            blockEntity.zones.forEach(zone -> zone.syncEntitiesWithItem((ServerLevel) level));
         }
-        blockEntity.zones.forEach(zone -> zone.syncEntitiesWithItem((ServerLevel) level));
     }
 }

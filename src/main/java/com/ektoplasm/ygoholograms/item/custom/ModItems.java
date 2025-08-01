@@ -14,13 +14,13 @@ public class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, YGOHolograms.MODID);
 
-    public static final RegistryObject<Item> PETIT_ANGEL_SPAWN_EGG = ITEMS.register("petit_angel_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntityTypes.PETIT_ANGEL, 0xefc7ac, 0x59c1f1,
-                    new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
-
-    public static final RegistryObject<Item> BIG_EYE_SPAWN_EGG = ITEMS.register("big_eye_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntityTypes.BIG_EYE, 0xdb6773, 0x95b840,
-                    new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+//    public static final RegistryObject<Item> PETIT_ANGEL_SPAWN_EGG = ITEMS.register("petit_angel_spawn_egg",
+//            () -> new ForgeSpawnEggItem(ModEntityTypes.PETIT_ANGEL, 0xefc7ac, 0x59c1f1,
+//                    new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+//
+//    public static final RegistryObject<Item> BIG_EYE_SPAWN_EGG = ITEMS.register("big_eye_spawn_egg",
+//            () -> new ForgeSpawnEggItem(ModEntityTypes.BIG_EYE, 0xdb6773, 0x95b840,
+//                    new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

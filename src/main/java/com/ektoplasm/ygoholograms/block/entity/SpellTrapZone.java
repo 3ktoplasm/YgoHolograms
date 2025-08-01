@@ -1,11 +1,10 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
+import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.card.CardHolder;
-import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
-import de.cas_ual_ty.ydm.card.properties.MonsterType;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.core.BlockPos;
@@ -17,17 +16,10 @@ import net.minecraft.world.entity.Mob;
 import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.UUID;
-
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.CARD_BACK;
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.RITUAL_MONSTER_CARD;
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.SPELL_CARD;
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.TRAP_CARD;
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.YGO_MONSTERS;
+
 
 public class SpellTrapZone extends CardZone {
-    private UUID cardUUID = null;
 
     public int xUpButton;
     public int yUpButton;
@@ -45,15 +37,6 @@ public class SpellTrapZone extends CardZone {
         yUpButton = ySlot + 18;
         xDownButton = xSlot + 8;
         yDownButton = ySlot + 18;
-    }
-
-    public UUID getCardUUID() {
-        return cardUUID;
-    }
-
-    public void setCardUUID(UUID cardUUID) {
-        this.cardUUID = cardUUID;
-        this.blockEntity.setChanged();
     }
 
     @Override
@@ -75,15 +58,6 @@ public class SpellTrapZone extends CardZone {
     }
 
     @Override
-    public void killEntities(ServerLevel level) {
-        Entity card;
-        if ((card = level.getEntity(cardUUID)) != null) {
-            card.remove(Entity.RemovalReason.DISCARDED);
-        }
-        setSummoned(false);
-    }
-
-    @Override
     public void spawnEntities(ServerLevel level, CardHolder holder) {
         if (getBattlePosition().isFaceUp()) {
             EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD_VERTICAL.get();
@@ -92,7 +66,9 @@ public class SpellTrapZone extends CardZone {
             } else if (holder.getCard().getIsTrap()) {
                 cardEntityType = TRAP_CARD_VERTICAL.get();
             }
-            setCardUUID(spawnHere(cardEntityType, level, yRot, 0.0f).getUUID());
+            CardHologramEntity cardEntity = spawnHere(cardEntityType, level, yRot, 0.0f);
+            cardEntity.setHolder(holder);
+            setCardUUID(cardEntity.getUUID());
         } else {
             setCardUUID(spawnHere(CARD_BACK.get(), level, yRot, 0.0f).getUUID());
         }
