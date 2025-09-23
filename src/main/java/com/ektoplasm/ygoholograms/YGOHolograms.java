@@ -39,6 +39,8 @@ import software.bernie.geckolib3.GeckoLib;
 
 import java.util.List;
 
+import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.monsterNames;
+
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(YGOHolograms.MODID)
 public class YGOHolograms
@@ -143,8 +145,7 @@ public class YGOHolograms
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
 
-            for (int i = 0 ; i < ModEntityTypes.monsterNames.length; i++) {
-                String name = ModEntityTypes.monsterNames[i];
+            for (String name : monsterNames) {
                 EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
                         renderManager -> new MonsterHologramRenderer(name, renderManager));
             }
@@ -162,6 +163,7 @@ public class YGOHolograms
             }
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
+
         }
     }
 }

@@ -5,6 +5,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidType;
 import software.bernie.geckolib3.core.IAnimatable;
@@ -24,25 +25,18 @@ abstract public class HologramEntity extends Mob implements IAnimatable {
     }
 
     public static AttributeSupplier setAttributes() {
-        return Mob.createMobAttributes()
+        return Monster.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 1.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
                 .build();
     }
 
     abstract protected <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event);
-//        event.getController().setAnimation(new AnimationBuilder().addAnimation("idle"));
-//        return PlayState.CONTINUE;
 
     @Override
     public void registerControllers(AnimationData data) {
         data.addAnimationController(new AnimationController(this, "controller",
                 0, this::predicate));
-    }
-
-    @Override
-    public boolean shouldRenderAtSqrDistance(double pDistance) {
-        return super.shouldRenderAtSqrDistance(pDistance);
     }
 
     @Override

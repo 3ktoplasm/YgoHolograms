@@ -60,12 +60,7 @@ public class SpellTrapZone extends CardZone {
     @Override
     public void spawnEntities(ServerLevel level, CardHolder holder) {
         if (getBattlePosition().isFaceUp()) {
-            EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD_VERTICAL.get();
-            if (holder.getCard().getIsSpell()) {
-                cardEntityType = SPELL_CARD_VERTICAL.get();
-            } else if (holder.getCard().getIsTrap()) {
-                cardEntityType = TRAP_CARD_VERTICAL.get();
-            }
+            EntityType<CardHologramEntity> cardEntityType = VerticalCardEntityTypeFromHolder(holder);
             CardHologramEntity cardEntity = spawnHere(cardEntityType, level, yRot, 0.0f);
             cardEntity.setHolder(holder);
             setCardUUID(cardEntity.getUUID());
@@ -75,32 +70,18 @@ public class SpellTrapZone extends CardZone {
         setSummoned(true);
     }
 
-    public <T extends Entity> T spawnHere(EntityType<T> entityType, ServerLevel level, float yRot, float xRot) {
-        T entity = entityType.create(level);
-        if (entity != null) {
-            entity.moveTo(pos, yRot, xRot);
-            if (entity instanceof Mob mob) {
-                mob.yHeadRot = mob.getYRot();
-                mob.yBodyRot = mob.getYRot();
-            }
-            level.addFreshEntityWithPassengers(entity);
-        }
-        return entity;
-    }
-
-    public void saveAdditional(@NotNull CompoundTag pTag) {
-        super.saveAdditional(pTag);
-        if (isSummoned && cardUUID != null) {
-            pTag.putUUID(zoneId + "cardUUID", cardUUID);
-        }
-    }
-
-    public void load(@NotNull CompoundTag pTag) {
-        super.load(pTag);
-        if (isSummoned) {
-            setCardUUID(pTag.getUUID(zoneId + "cardUUID"));
-        }
-    }
+//    public <T extends Entity> T spawnHere(EntityType<T> entityType, ServerLevel level, float yRot, float xRot) {
+//        T entity = entityType.create(level);
+//        if (entity != null) {
+//            entity.moveTo(pos, yRot, xRot);
+//            if (entity instanceof Mob mob) {
+//                mob.yHeadRot = mob.getYRot();
+//                mob.yBodyRot = mob.getYRot();
+//            }
+//            level.addFreshEntityWithPassengers(entity);
+//        }
+//        return entity;
+//    }
 
     public void onButtonClicked(Button button) {
         if (button == upButton) {

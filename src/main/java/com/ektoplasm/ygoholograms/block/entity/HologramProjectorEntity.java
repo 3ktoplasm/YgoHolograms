@@ -33,7 +33,7 @@ import static com.ektoplasm.ygoholograms.block.custom.HologramProjector.FACING;
 
 public class HologramProjectorEntity extends BlockEntity implements MenuProvider {
 
-    private final ItemStackHandler itemHandler = new ItemStackHandler(10) {
+    private final ItemStackHandler itemHandler = new ItemStackHandler(11) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
@@ -58,12 +58,14 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         Vec3i frontalDisplacement = facingDirection.getNormal().multiply(6); // Holograms spawn 6 blocks ahead of the hologram projector
         Vec3i verticalDisplacement = Direction.DOWN.getNormal().multiply(6);
         Vec3i lateralDisplacement;
-        zones = new ArrayList<>(10);
+        zones = new ArrayList<>(11);
+        // Add Monster zones
         for (int i = 0; i < 5; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-2)); // Shift hologram laterally according to the zone index
             zones.add(i, new MonsterZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement),
                     this, 80 + 18 * (i-2), 36));
         }
+        // Add Spell&Trap zones
         frontalDisplacement = facingDirection.getNormal().multiply(3);
         for (int i = 5; i < 10; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-7)); // Shift hologram laterally according to the zone index
@@ -71,6 +73,11 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
                     this, 80 + 18 * (i-7), 54) {
             });
         }
+        // Add Field zone
+        frontalDisplacement = facingDirection.getNormal().multiply(9);
+        lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (-3));
+        zones.add(10, new FieldZone(10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement),
+                this, 80 + 18 * (-3), 36));
     }
 
     @Override
@@ -140,9 +147,7 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
 
     public static void tick(Level level, BlockPos pos, BlockState state, HologramProjectorEntity blockEntity) {
         if (level.isClientSide()) {
-            blockEntity.zones.forEach(zone -> {
-
-            });
+            blockEntity.zones.forEach(zone -> {});
         } else {
             blockEntity.zones.forEach(zone -> zone.syncEntitiesWithItem((ServerLevel) level));
         }

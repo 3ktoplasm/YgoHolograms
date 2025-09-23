@@ -21,8 +21,8 @@ public class ModBlocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, YGOHolograms.MODID);
 
     public static final RegistryObject<Block> HOLOGRAM_PROJECTOR = registerBlock("hologram_projector",
-            () -> new HologramProjector(BlockBehaviour.Properties.of(Material.STONE)
-                    .strength(2f).requiresCorrectToolForDrops()), CreativeModeTab.TAB_MISC);
+            () -> new HologramProjector(BlockBehaviour.Properties.of(Material.METAL)
+                    .strength(2f).requiresCorrectToolForDrops().noOcclusion()), CreativeModeTab.TAB_MISC);
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block, CreativeModeTab tab) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);

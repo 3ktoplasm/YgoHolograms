@@ -4,7 +4,6 @@ import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -12,7 +11,10 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
@@ -30,7 +32,7 @@ public class ModEntityTypes {
 
     public static RegistryObject<EntityType<MonsterHologramEntity>> newMonster(String name) {
         return ENTITY_TYPES.register(name,
-                () -> EntityType.Builder.of(MonsterHologramEntity::new, MobCategory.MISC)
+                () -> EntityType.Builder.of(MonsterHologramEntity::new, MobCategory.MONSTER)
                         .sized(DEFAULT_MONSTER_WIDTH, DEFAULT_MONSTER_HEIGHT)
                         .build(fromNamespaceAndPath(YGOHolograms.MODID, name).toString()));
     }
@@ -53,22 +55,28 @@ public class ModEntityTypes {
 
     // MONSTERS
     // LOB (LEGEND OF BLUES EYES WHITE DRAGON)
-    public static final String[] monsterNames = {
-            "tri_horned_dragon", "blue_eyes_white_dragon", "hitotsu_me_giant", "flame_swordsman", "skull_servant",
-            "dark_magician", "gaia_the_fierce_knight", "celtic_guardian", "basic_insect", "mammoth_graveyard",
-            "silver_fang", "dark_gray", "trial_of_nightmare", "nemuriko", "the_13th_grave",
-            "charubin_the_fire_knight", "flame_manipulator", "monster_egg", "firegrass", "darkfire_dragon",
-            "dark_king_of_the_abyss", "fiend_reflection__2", "fusionist", "turtle_tiger", "petit_dragon",
-            "petit_angel", "hinotama_soul", "aqua_madoor", "kagemusha_of_the_blue_flame", "flame_ghost",
-            "two_mouth_darkruler", "dissolverock", "root_water", "the_furious_sea_king", "green_phantom_king",
-            "ray___temperature", "king_fog", "mystical_sheep__2", "masaki_the_legendary_swordsman", "kurama",
-            "mystical_elf", "tyhone", "beaver_warrior", "curse_of_dragon", "karbonala_warrior",
-            "giant_soldier_of_stone", "uraby", "red_eyes_black_dragon", "reaper_of_the_cards", "witty_phantom",
-            "larvas", "hard_armor", "man_eater", "m_warrior__1", "m_warrior__2",
-            "spirit_of_the_harp", "armaill", "terra_the_terrible", "frenzied_panda", "kumootoko",
-            "meda_bat", "enchanting_mermaid", "fireyarou", "dragoness_the_wicked_knight", "one_eyed_shield_dragon",
-            "big_eye", "zera_the_mant"
-    };
+    public static String[] monsterNames =
+            {
+                    "tri_horned_dragon", "blue_eyes_white_dragon", "hitotsu_me_giant", "flame_swordsman", "skull_servant",
+                    "dark_magician", "gaia_the_fierce_knight", "celtic_guardian", "basic_insect", "mammoth_graveyard",
+                    "silver_fang", "dark_gray", "trial_of_nightmare", "nemuriko", "the_13th_grave",
+                    "charubin_the_fire_knight", "flame_manipulator", "monster_egg", "firegrass", "darkfire_dragon",
+                    "dark_king_of_the_abyss", "fiend_reflection__2", "fusionist", "turtle_tiger", "petit_dragon",
+                    "petit_angel", "hinotama_soul", "aqua_madoor", "kagemusha_of_the_blue_flame", "flame_ghost",
+                    "two_mouth_darkruler", "dissolverock", "root_water", "the_furious_sea_king", "green_phantom_king",
+                    "ray___temperature", "king_fog", "mystical_sheep__2", "masaki_the_legendary_swordsman", "kurama",
+                    "mystical_elf", "tyhone", "beaver_warrior", "curse_of_dragon", "karbonala_warrior",
+                    "giant_soldier_of_stone", "uraby", "red_eyes_black_dragon", "reaper_of_the_cards", "witty_phantom",
+                    "larvas", "hard_armor", "man_eater", "m_warrior__1", "m_warrior__2",
+                    "spirit_of_the_harp", "armaill", "terra_the_terrible", "frenzied_panda", "kumootoko",
+                    "meda_bat", "enchanting_mermaid", "fireyarou", "dragoness_the_wicked_knight", "one_eyed_shield_dragon",
+                    "metal_dragon", "spike_seadra", "tripwire_beast", "skull_red_bird", "armed_ninja",
+                    "flower_wolf", "man_eater_bug", "sand_stone", "hane_hane", "misairuzame",
+                    "steel_ogre_grotto__1", "lesser_dragon", "darkworld_thorns", "drooling_lizard", "armored_starfish",
+                    "succubus_knight", "right_leg_of_the_forbidden_one", "left_leg_of_the_forbidden_one", "right_arm_of_the_forbidden_one",
+                    "left_arm_of_the_forbidden_one", "exodia_the_forbidden_one", "gaia_the_dragon_champion",
+                    "big_eye", "zera_the_mant"
+            };
 
     public static final String[] cardNames = {
             "normal_monster_card", "effect_monster_card", "fusion_monster_card", "ritual_monster_card", "spell_card",
@@ -96,8 +104,32 @@ public class ModEntityTypes {
     public static Map<String, RegistryObject<EntityType<CardHologramEntity>>> YGO_CARDS_VERTICAL = new HashMap<>();
 
     public static void register(IEventBus eventBus) {
-        for (int i = 0; i < monsterNames.length; i++) {
-            String name = monsterNames[i];
+//        System.out.println("CURRENT DIRECTORY: " + System.getProperty("user.dir"));
+        // Specify the path to the folder
+//        String animationsPath = "../src/main/resources/assets/ygoholograms/animations";
+//        File folder = new File(animationsPath);
+//        // Check if the folder exists and is a directory
+//        if (folder.exists() && folder.isDirectory()) {
+//            // Get the list of files in the folder
+//            File[] files = folder.listFiles();
+//            // Check if the folder is not empty
+//            if (files != null && files.length > 0) {
+//                monsterNames = new ArrayList<>(files.length);
+//                for (File file : files) {
+//                    // Check if it is a file (not a subdirectory)
+//                    if (file.isFile()) {
+//                        monsterNames.add(file.getName().split("\\.")[0]);
+//                        System.out.print("\"" + file.getName().split("\\.")[0] + "\", ");
+//                    }
+//                }
+//            } else {
+//                System.out.println("The folder is empty.");
+//            }
+//        } else {
+//            System.out.println("The specified folder does not exist or is not a directory.");
+//        }
+
+        for (String name : monsterNames) {
             YGO_MONSTERS.put(name, newMonster(name));
         }
 

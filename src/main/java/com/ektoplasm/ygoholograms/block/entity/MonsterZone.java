@@ -4,8 +4,6 @@ import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.card.CardHolder;
-import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
-import de.cas_ual_ty.ydm.card.properties.MonsterType;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.core.BlockPos;
@@ -142,22 +140,7 @@ public class MonsterZone extends CardZone {
 
     public void spawnEntities(ServerLevel level, CardHolder holder) {
         if (getBattlePosition().isFaceUp()) {
-            EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD.get();
-            if (holder.getCard().getIsMonster() && holder.getCard() instanceof MonsterProperties properties) {
-                if (properties.getMonsterType() == null && properties.hasEffect) {
-                    cardEntityType = EFFECT_MONSTER_CARD.get();
-                } else if (properties.getMonsterType() == MonsterType.FUSION) {
-                    cardEntityType = FUSION_MONSTER_CARD.get();
-                } else if (properties.getMonsterType() == MonsterType.RITUAL) {
-                    cardEntityType = RITUAL_MONSTER_CARD.get();
-                }
-            } else {
-                if (holder.getCard().getIsSpell()) {
-                    cardEntityType = SPELL_CARD.get();
-                } else if (holder.getCard().getIsTrap()) {
-                    cardEntityType = TRAP_CARD.get();
-                }
-            }
+            EntityType<CardHologramEntity> cardEntityType = cardEntityTypeFromHolder(holder);
             CardHologramEntity cardEntity = spawnHere(cardEntityType, level, getCardYRot(), 0.0f);
 
             // Save card information in the card entity and sync it with client
@@ -168,8 +151,7 @@ public class MonsterZone extends CardZone {
             // Spawn corresponding monster model
             String name = simplifyName(holder.getCard().getName());
             if (YGO_MONSTERS.containsKey(name)) {
-                setMonsterUUID(spawnHere((YGO_MONSTERS.get(name)).get(),
-                        level, yRot, 0.0f).getUUID());
+                setMonsterUUID(spawnHere((YGO_MONSTERS.get(name)).get(), level, yRot, 0.0f).getUUID());
                 setMonsterSpawned(true);
             }
         } else {
@@ -178,38 +160,21 @@ public class MonsterZone extends CardZone {
         setSummoned(true);
     }
 
-    public <T extends Entity> T spawnHere(EntityType<T> entityType, ServerLevel level, float yRot, float xRot) {
-        T entity = entityType.create(level);
-        if (entity != null) {
-            entity.moveTo(pos, yRot, xRot);
-            if (entity instanceof Mob mob) {
-                mob.yHeadRot = mob.getYRot();
-                mob.yBodyRot = mob.getYRot();
-            }
-            level.addFreshEntityWithPassengers(entity);
-        }
-        return entity;
-    }
-
+    @Override
     public void saveAdditional(@NotNull CompoundTag pTag) {
         super.saveAdditional(pTag);
         pTag.putBoolean(zoneId + "isMonsterSpawned", isMonsterSpawned);
-        if (isSummoned && cardUUID != null) {
-            pTag.putUUID(zoneId + "cardUUID", cardUUID);
-            if (isMonsterSpawned && monsterUUID != null) {
-                pTag.putUUID(zoneId + "monsterUUID", monsterUUID);
-            }
+        if (isMonsterSpawned && monsterUUID != null) {
+            pTag.putUUID(zoneId + "monsterUUID", monsterUUID);
         }
     }
 
+    @Override
     public void load(@NotNull CompoundTag pTag) {
         super.load(pTag);
         setMonsterSpawned(pTag.getBoolean(zoneId + "isMonsterSpawned"));
-        if (isSummoned) {
-            setCardUUID(pTag.getUUID(zoneId + "cardUUID"));
-            if (isMonsterSpawned) {
-                setMonsterUUID(pTag.getUUID(zoneId + "monsterUUID"));
-            }
+        if (isMonsterSpawned) {
+            setMonsterUUID(pTag.getUUID(zoneId + "monsterUUID"));
         }
     }
 
