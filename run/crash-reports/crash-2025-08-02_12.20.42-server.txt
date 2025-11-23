@@ -1,0 +1,146 @@
+---- Minecraft Crash Report ----
+// On the bright side, I bought you a teddy bear!
+
+Time: 2025-08-02 12:20:42
+Description: Exception ticking world
+
+java.lang.NullPointerException: Cannot invoke "com.ektoplasm.ygoholograms.block.entity.BattlePosition.ordinal()" because "this.battlePosition" is null
+	at com.ektoplasm.ygoholograms.block.entity.CardZone.saveAdditional(CardZone.java:122) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$saveAdditional$1(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}
+	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.saveAdditional(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}
+	at net.minecraft.world.level.block.entity.BlockEntity.saveWithoutMetadata(BlockEntity.java:80) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.getUpdateTag(HologramProjectorEntity.java:137) ~[%23184!/:?] {re:classloading}
+	at net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(ClientboundBlockEntityDataPacket.java:21) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(ClientboundBlockEntityDataPacket.java:25) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.getUpdatePacket(HologramProjectorEntity.java:132) ~[%23184!/:?] {re:classloading}
+	at net.minecraft.server.level.ChunkHolder.broadcastBlockEntity(ChunkHolder.java:256) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.server.level.ChunkHolder.broadcastBlockEntityIfNeeded(ChunkHolder.java:248) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.server.level.ChunkHolder.broadcastChanges(ChunkHolder.java:228) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.server.level.ServerChunkCache.lambda$tickChunks$5(ServerChunkCache.java:382) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
+	at net.minecraft.server.level.ServerChunkCache.tickChunks(ServerChunkCache.java:381) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.level.ServerChunkCache.tick(ServerChunkCache.java:320) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:288) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:896) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:836) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:90) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:672) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:244) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Suspected Mod: 
+	YGO Holograms (ygoholograms), Version: 1.19.2-0.5
+		at TRANSFORMER/ygoholograms@1.19.2-0.5/com.ektoplasm.ygoholograms.block.entity.CardZone.saveAdditional(CardZone.java:122)
+Stacktrace:
+	at com.ektoplasm.ygoholograms.block.entity.CardZone.saveAdditional(CardZone.java:122) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$saveAdditional$1(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}
+	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.saveAdditional(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}
+	at net.minecraft.world.level.block.entity.BlockEntity.saveWithoutMetadata(BlockEntity.java:80) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.getUpdateTag(HologramProjectorEntity.java:137) ~[%23184!/:?] {re:classloading}
+	at net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(ClientboundBlockEntityDataPacket.java:21) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(ClientboundBlockEntityDataPacket.java:25) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.getUpdatePacket(HologramProjectorEntity.java:132) ~[%23184!/:?] {re:classloading}
+	at net.minecraft.server.level.ChunkHolder.broadcastBlockEntity(ChunkHolder.java:256) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.server.level.ChunkHolder.broadcastBlockEntityIfNeeded(ChunkHolder.java:248) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.server.level.ChunkHolder.broadcastChanges(ChunkHolder.java:228) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
+	at net.minecraft.server.level.ServerChunkCache.lambda$tickChunks$5(ServerChunkCache.java:382) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
+	at net.minecraft.server.level.ServerChunkCache.tickChunks(ServerChunkCache.java:381) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.level.ServerChunkCache.tick(ServerChunkCache.java:320) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:288) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+-- Affected level --
+Details:
+	All players: 1 total; [ServerPlayer['Dev'/370, l='ServerLevel[New World]', x=2.59, y=71.00, z=6.53]]
+	Chunk stats: 2809
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,66,0), Section: (at 0,2,0 in 0,4,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Level time: 643083 game time, 6000 day time
+	Level name: New World
+	Level game mode: Game mode: creative (ID 1). Hardcore: false. Cheats: true
+	Level weather: Rain time: 0 (now: false), thunder time: 0 (now: false)
+	Known server brands: forge
+	Level was modded: true
+	Level storage version: 0x04ABD - Anvil
+Stacktrace:
+	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:896) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:836) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:90) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:672) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:244) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.19.2
+	Minecraft Version ID: 1.19.2
+	Operating System: Linux (amd64) version 6.8.0-71-generic
+	Java Version: 17.0.15, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 1499801424 bytes (1430 MiB) / 2069889024 bytes (1974 MiB) up to 4139778048 bytes (3948 MiB)
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz
+	Identifier: Intel64 Family 6 Model 165 Stepping 2
+	Microarchitecture: unknown
+	Frequency (GHz): 2.50
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
+	Graphics card #0 name: CometLake-H GT2 [UHD Graphics]
+	Graphics card #0 vendor: Intel Corporation (0x8086)
+	Graphics card #0 VRAM (MB): 256.00
+	Graphics card #0 deviceId: 0x9bc4
+	Graphics card #0 versionInfo: unknown
+	Graphics card #1 name: TU117M [GeForce GTX 1650 Mobile / Max-Q]
+	Graphics card #1 vendor: NVIDIA Corporation (0x10de)
+	Graphics card #1 VRAM (MB): 288.00
+	Graphics card #1 deviceId: 0x1f99
+	Graphics card #1 versionInfo: unknown
+	Virtual memory max (MB): 24276.80
+	Virtual memory used (MB): 12514.87
+	Swap memory total (MB): 16384.00
+	Swap memory used (MB): 426.75
+	JVM Flags: 0 total; 
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/370, l='ServerLevel[New World]', x=2.59, y=71.00, z=6.53]]
+	Data Packs: vanilla, mod:forge, mod:geckolib3 (incompatible), mod:ydm, mod:ygoholograms
+	World Generation: Stable
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+	Launched Version: MOD_DEV
+	ModLauncher: 10.0.9+10.0.9+main.dcd20f30
+	ModLauncher launch target: forgeclientuserdev
+	ModLauncher naming: mcp
+	ModLauncher services: 
+		mixin-0.8.5.jar mixin PLUGINSERVICE 
+		eventbus-6.0.3.jar eventbus PLUGINSERVICE 
+		fmlloader-1.19.2-43.5.0.jar slf4jfixer PLUGINSERVICE 
+		fmlloader-1.19.2-43.5.0.jar object_holder_definalize PLUGINSERVICE 
+		fmlloader-1.19.2-43.5.0.jar runtime_enum_extender PLUGINSERVICE 
+		fmlloader-1.19.2-43.5.0.jar capability_token_subclass PLUGINSERVICE 
+		accesstransformers-8.0.4.jar accesstransformer PLUGINSERVICE 
+		fmlloader-1.19.2-43.5.0.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-10.0.9.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-10.0.9.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		minecraft@1.0
+		lowcodefml@null
+		javafml@null
+	Mod List: 
+		forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.|Minecraft                     |minecraft                     |1.19.2              |DONE      |Manifest: a1:d4:5e:04:4f:d3:d6:e0:7b:37:97:cf:77:b0:de:ad:4a:47:ce:8c:96:49:5f:0a:cf:8c:ae:b2:6d:4b:8a:3f
+		ydm-1.19.2-2.14.5.55_mapped_parchment_2022.11.27-1|Ygo Dueling Mod               |ydm                           |1.19.2-2.14.5.55    |DONE      |Manifest: NOSIGNATURE
+		                                                  |Forge                         |forge                         |43.5.0              |DONE      |Manifest: NOSIGNATURE
+		geckolib-forge-1.19-3.1.40_mapped_parchment_2022.1|GeckoLib                      |geckolib3                     |3.1.40              |DONE      |Manifest: NOSIGNATURE
+		main                                              |YGO Holograms                 |ygoholograms                  |1.19.2-0.5          |DONE      |Manifest: NOSIGNATURE
+	Crash Report UUID: 31e091c8-ed28-4451-a827-9fc0185b102d
+	FML: 43.5
+	Forge: net.minecraftforge:43.5.0

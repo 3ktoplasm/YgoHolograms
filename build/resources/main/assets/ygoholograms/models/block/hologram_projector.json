@@ -1,0 +1,36 @@
+{
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "ygoholograms:block/hologram_projector_texture",
+		"particle": "ygoholograms:block/hologram_projector_texture"
+	},
+	"elements": [
+		{
+			"from": [2, 0, 5],
+			"to": [14, 13, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, -3, 3]},
+			"faces": {
+				"north": {"uv": [1.5, 4, 4.5, 7.25], "texture": "#0"},
+				"east": {"uv": [0, 4, 1.5, 7.25], "texture": "#0"},
+				"south": {"uv": [6, 4, 9, 7.25], "texture": "#0"},
+				"west": {"uv": [4.5, 4, 6, 7.25], "texture": "#0"},
+				"up": {"uv": [4.5, 4, 1.5, 2.5], "texture": "#0"},
+				"down": {"uv": [7.5, 2.5, 4.5, 4], "texture": "#0"}
+			}
+		},
+		{
+			"from": [0, 13, 4],
+			"to": [16, 16, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4, 13, 3]},
+			"faces": {
+				"north": {"uv": [1.75, 1.75, 5.75, 2.5], "texture": "#0"},
+				"east": {"uv": [0, 1.75, 1.75, 2.5], "texture": "#0"},
+				"south": {"uv": [7.5, 1.75, 11.5, 2.5], "texture": "#0"},
+				"west": {"uv": [5.75, 1.75, 7.5, 2.5], "texture": "#0"},
+				"up": {"uv": [5.75, 1.75, 1.75, 0], "texture": "#0"},
+				"down": {"uv": [9.75, 0, 5.75, 1.75], "texture": "#0"}
+			}
+		}
+	]
+}

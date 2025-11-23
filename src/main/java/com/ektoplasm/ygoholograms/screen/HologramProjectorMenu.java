@@ -1,7 +1,10 @@
 package com.ektoplasm.ygoholograms.screen;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
+import com.ektoplasm.ygoholograms.block.entity.FieldZone;
 import com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity;
+import com.ektoplasm.ygoholograms.block.entity.MonsterZone;
+import com.ektoplasm.ygoholograms.block.entity.SpellTrapZone;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -12,10 +15,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.SlotItemHandler;
 
+import java.util.ArrayList;
+
 public class HologramProjectorMenu extends AbstractContainerMenu {
 
     private final HologramProjectorEntity blockEntity;
     private final Level level;
+    private ArrayList<ScreenCardZone> screenZones;
 
     public HologramProjectorMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
         this(id, inv, inv.player.level.getBlockEntity(extraData.readBlockPos()));
@@ -26,20 +32,44 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
         checkContainerSize(inv, 1);
         blockEntity = (HologramProjectorEntity) entity;
         this.level = inv.player.level;
-
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
 
+        // Calculate positions of each zone on the menu and create associated buttons
+        screenZones = new ArrayList<>(getBlockEntity().getZones().size());
+        blockEntity.getZones().forEach(zone -> {
+            if (zone instanceof MonsterZone monsterZone) {
+                int xSlot = 80 + 18 * (zone.getZoneId() - 2);
+                int ySlot = 36;
+                ScreenMonsterZone screenZone = new ScreenMonsterZone(monsterZone, xSlot, ySlot);
+                screenZones.add(screenZone);
+            } else if (zone instanceof SpellTrapZone stZone) {
+                int xSlot = 80 + 18 * (stZone.getZoneId() - 7);
+                int ySlot = 54;
+                ScreenSpellTrapZone screenZone = new ScreenSpellTrapZone(stZone, xSlot, ySlot);
+                screenZones.add(screenZone);
+            } else if (zone instanceof FieldZone fieldZone) {
+                int xSlot = 80 + 18 * (-3);
+                int ySlot = 36;
+                ScreenFieldZone screenZone = new ScreenFieldZone(fieldZone, xSlot, ySlot);
+                screenZones.add(screenZone);
+            }
+        });
+
         this.blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
             // Add slots for monster zones and spell&trap zones
-            blockEntity.getZones().forEach(zone -> {
-                this.addSlot(new SlotItemHandler(handler, zone.getZoneId(), zone.getXSlot(), zone.getYSlot()));
+            screenZones.forEach(screenZone -> {
+                this.addSlot(new SlotItemHandler(handler, screenZone.getZone().getZoneId(), screenZone.xSlot, screenZone.ySlot));
             });
         });
     }
 
     public HologramProjectorEntity getBlockEntity() {
         return this.blockEntity;
+    }
+
+    public ArrayList<ScreenCardZone> getScreenZones() {
+        return this.screenZones;
     }
 
     // CREDIT GOES TO: diesieben07 | https://github.com/diesieben07/SevenCommons

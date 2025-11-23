@@ -62,22 +62,18 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         // Add Monster zones
         for (int i = 0; i < 5; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-2)); // Shift hologram laterally according to the zone index
-            zones.add(i, new MonsterZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement),
-                    this, 80 + 18 * (i-2), 36));
+            zones.add(i, new MonsterZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), this));
         }
         // Add Spell&Trap zones
         frontalDisplacement = facingDirection.getNormal().multiply(3);
         for (int i = 5; i < 10; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-7)); // Shift hologram laterally according to the zone index
-            zones.add(i, new SpellTrapZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement),
-                    this, 80 + 18 * (i-7), 54) {
-            });
+            zones.add(i, new SpellTrapZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), this));
         }
         // Add Field zone
         frontalDisplacement = facingDirection.getNormal().multiply(9);
         lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (-3));
-        zones.add(10, new FieldZone(10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement),
-                this, 80 + 18 * (-3), 36));
+        zones.add(10, new FieldZone(10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), this));
     }
 
     @Override

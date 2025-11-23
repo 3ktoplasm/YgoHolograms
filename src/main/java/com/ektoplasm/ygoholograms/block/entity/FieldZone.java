@@ -9,8 +9,8 @@ import net.minecraft.world.entity.EntityType;
 import static com.ektoplasm.ygoholograms.block.custom.HologramProjector.FACING;
 
 public class FieldZone extends CardZone {
-    public FieldZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity, int xSlot, int ySlot) {
-        super(zoneId, pos, blockEntity, xSlot, ySlot);
+    public FieldZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity) {
+        super(zoneId, pos, blockEntity);
         this.yRot = blockEntity.getBlockState().getValue(FACING).getClockWise().toYRot();
         this.battlePosition = BattlePosition.UP_ATTACK;
     }

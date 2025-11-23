@@ -104,31 +104,6 @@ public class ModEntityTypes {
     public static Map<String, RegistryObject<EntityType<CardHologramEntity>>> YGO_CARDS_VERTICAL = new HashMap<>();
 
     public static void register(IEventBus eventBus) {
-//        System.out.println("CURRENT DIRECTORY: " + System.getProperty("user.dir"));
-        // Specify the path to the folder
-//        String animationsPath = "../src/main/resources/assets/ygoholograms/animations";
-//        File folder = new File(animationsPath);
-//        // Check if the folder exists and is a directory
-//        if (folder.exists() && folder.isDirectory()) {
-//            // Get the list of files in the folder
-//            File[] files = folder.listFiles();
-//            // Check if the folder is not empty
-//            if (files != null && files.length > 0) {
-//                monsterNames = new ArrayList<>(files.length);
-//                for (File file : files) {
-//                    // Check if it is a file (not a subdirectory)
-//                    if (file.isFile()) {
-//                        monsterNames.add(file.getName().split("\\.")[0]);
-//                        System.out.print("\"" + file.getName().split("\\.")[0] + "\", ");
-//                    }
-//                }
-//            } else {
-//                System.out.println("The folder is empty.");
-//            }
-//        } else {
-//            System.out.println("The specified folder does not exist or is not a directory.");
-//        }
-
         for (String name : monsterNames) {
             YGO_MONSTERS.put(name, newMonster(name));
         }

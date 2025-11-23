@@ -1,18 +1,12 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
-import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.card.CardHolder;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -21,35 +15,12 @@ import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
 
 public class MonsterZone extends CardZone {
 
-    public int xUpAtkButton;
-    public int yUpAtkButton;
-    public int xUpDefButton;
-    public int yUpDefButton;
-    public int xDownAtkButton;
-    public int yDownAtkButton;
-    public int xDownDefButton;
-    public int yDownDefButton;
-
     private boolean isMonsterSpawned = false;
     private UUID monsterUUID = null;
 
-    public ImageButton upAtkButton;
-    public ImageButton upDefButton;
-    public ImageButton downAtkButton;
-    public ImageButton downDefButton;
-
-    public MonsterZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity, int xSlot, int ySlot) {
-        super(zoneId, pos, blockEntity, xSlot, ySlot);
+    public MonsterZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity) {
+        super(zoneId, pos, blockEntity);
         this.setBattlePosition(BattlePosition.DOWN_DEFENSE);
-
-        xUpAtkButton = xSlot - 1;
-        yUpAtkButton = ySlot - 11;
-        xUpDefButton = xSlot + 8;
-        yUpDefButton = ySlot - 11;
-        xDownAtkButton = xSlot - 1;
-        yDownAtkButton = ySlot - 20;
-        xDownDefButton = xSlot + 8;
-        yDownDefButton = ySlot - 20;
     }
 
     public void setSummoned(boolean summoned) {
@@ -175,26 +146,6 @@ public class MonsterZone extends CardZone {
         setMonsterSpawned(pTag.getBoolean(zoneId + "isMonsterSpawned"));
         if (isMonsterSpawned) {
             setMonsterUUID(pTag.getUUID(zoneId + "monsterUUID"));
-        }
-    }
-
-    public void onButtonClicked(Button button) {
-        if (button == upAtkButton) {
-            setBattlePosition(BattlePosition.UP_ATTACK);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(blockEntity.getBlockPos(), zoneId, BattlePosition.UP_ATTACK));
-        } else if (button == upDefButton) {
-            setBattlePosition(BattlePosition.UP_DEFENSE);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(blockEntity.getBlockPos(), zoneId, BattlePosition.UP_DEFENSE));
-        } else if (button == downAtkButton) {
-            setBattlePosition(BattlePosition.DOWN_ATTACK);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(blockEntity.getBlockPos(), zoneId, BattlePosition.DOWN_ATTACK));
-        } else if (button == downDefButton) {
-            setBattlePosition(BattlePosition.DOWN_DEFENSE);
-            YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                    new HologramProjectorMessages.ChangeBattlePosition(blockEntity.getBlockPos(), zoneId, BattlePosition.DOWN_DEFENSE));
         }
     }
 }

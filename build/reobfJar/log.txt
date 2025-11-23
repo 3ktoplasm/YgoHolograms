@@ -1,0 +1,544 @@
+Java Launcher: /home/anthony/.gradle/jdks/eclipse_adoptium-17-amd64-linux/jdk-17.0.15+6/bin/java
+Arguments: '--input, /home/anthony/Work/java/YGOHolograms/build/libs/ygoholograms-1.19.2-0.5.jar, --output, /home/anthony/Work/java/YGOHolograms/build/reobfJar/output.jar, --names, /home/anthony/Work/java/YGOHolograms/build/reobfJar/mappings.tsrg, --lib, /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/software/bernie/geckolib/geckolib-forge-1.19/3.1.40_mapped_parchment_2022.11.27-1.19.2/geckolib-forge-1.19-3.1.40_mapped_parchment_2022.11.27-1.19.2.jar, --lib, /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/blank/ydm-1.19.2/2.14.5.55_mapped_parchment_2022.11.27-1.19.2/ydm-1.19.2-2.14.5.55_mapped_parchment_2022.11.27-1.19.2.jar, --lib, /home/anthony/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2/forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar, --lib, /home/anthony/.gradle/caches/forge_gradle/minecraft_repo/versions/1.19.2/client-extra.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlloader/1.19.2-43.5.0/f95c920a4dd44f3f6fb9dde8ce9854f756b48be6/fmlloader-1.19.2-43.5.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarSelector/0.3.16/2a31421fb5e267249da103a644f23afb43d158af/JarJarSelector-0.3.16.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarMetadata/0.3.16/f62c8c898dffc8666f5097a8587ed72095e8e83a/JarJarMetadata-0.3.16.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/31.0.1-jre/119ea2b2bc205b138974d351777b20f02b92704b/guava-31.0.1-jre.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/ca.weblite/java-objc-bridge/1.1/1227f9e0666314f9de41477e3ec277e542ed7f7b/java-objc-bridge-1.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mergetool/1.1.5/f3da18e12c696d35a47c82cbb2cc8b5aa15e1154/mergetool-1.1.5-api.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/23.0.0/8cc20c07506ec18e0834947b84a864bfc094484e/annotations-23.0.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/2.1.4/f47e3b9dd860a7b82154b8f90a650ffd0aaa5582/securejarhandler-2.1.4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/coremods/5.2.4/e30bab269d896613e38396274711410b3a0e4b87/coremods-5.2.4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/10.0.8/658c4ddb704aeeaa94ff3e668785a5eebddd0cb5/modlauncher-10.0.8.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.7.1/406c6a2225cfe1819f102a161e54cc16a5c24f75/asm-commons-9.7.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.7.1/9e23359b598ec6b74b23e53110dd5c577adf2243/asm-util-9.7.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.7.1/f97a3b319f0ed6a8cd944dc79060d3912a28985f/asm-analysis-9.7.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.7.1/3a53139787663b139de76b627fca0084ab60d32c/asm-tree-9.7.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.7.1/f0ed132a49244b042cd0e15702ab9f2ce3cc8436/asm-9.7.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/accesstransformers/8.0.4/272d240aa73f42195b2a68e2ebd8b701ecf41f63/accesstransformers-8.0.4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4/4.9.1/e92af8ab33e428461927b484e90bb155a4f3a052/antlr4-4.9.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.9.1/428664f05d2b7f7b7610204b5aa7c1763f62011a/antlr4-runtime-4.9.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.19.2-43.5.0/222e1c483f50a0b8b1397e833049b51445cc7dfb/fmlcore-1.19.2-43.5.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/eventbus/6.0.3/42fe522ace1bbcbcbba9c880c42411857baf36a9/eventbus-6.0.3.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/forgespi/6.0.0/4a2004591666531f8b30d3402317b1ff6411bd3e/forgespi-6.0.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/unsafe/0.2.0/54d7a0a5e8fdb71b973025caa46f341ae5904f39/unsafe-0.2.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.6.4/51d6cefb2b55ee55ee26b16391212fb2c7dfb4f4/toml-3.6.4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.6.4/510f174abbf1c947494db50ef2445683bd52c230/core-3.6.4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.8.3/98f84f353457629e81cc6827224871b1a8faa7af/typetools-0.8.3.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.2.0/96d02cd3b384ff015a8fef4223bcb4ccf1717c95/terminalconsoleappender-1.2.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.12.1/4382ab1382c7b6f379377ed5f665dc2f6e1218bc/jline-reader-3.12.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.12.1/c777448314e050d980a6b697c140f3bfe9eb7416/jline-terminal-3.12.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j-impl/2.19.0/1a0c9615ba9fd5b96db8c1136afbef4394286e93/log4j-slf4j-impl-2.19.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.19.0/3b6eeb4de4c49c0fe38a4ee27188ff5fee44d0bb/log4j-core-2.19.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j18-impl/2.17.0/bd7f6c0b9224dd214afb4e684957e2349b529a8d/log4j-slf4j18-impl-2.17.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.19.0/ea1b37f38c327596b216542bc636cfdc0b8036fa/log4j-api-2.19.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/5.8.5/1d0ec654d820741327f5a9229d513732a4b7ce50/oshi-core-5.8.5.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.12.1/97406a297c852f4a41e688a176ec675f72e8329/jna-platform-5.12.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.12.1/b1e93a735caea94f503e95e6fe79bf9cdc1e985d/jna-5.12.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/1.1.2/c546e00443d8432cda6baa1c860346980742628/bootstraplauncher-1.1.2.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarFileSystems/0.3.16/e52afbb2599dc7c6f779efea0496d32fc01152e3/JarJarFileSystems-0.3.16.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.19.2-43.5.0/127dd8c16243efb106d9c85717ca61eb55fbbfa3/javafmllanguage-1.19.2-43.5.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.19.2-43.5.0/161b579c6f52a4441b04376763e7aedaf1a097f1/lowcodelanguage-1.19.2-43.5.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.19.2-43.5.0/6ca236cd5718398c2ba7abef7cc7f1f6e21dbc38/mclanguage-1.19.2-43.5.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.0.0/f6ca3b2eee0b80b384e8ed93d368faecb82dfb9b/logging-1.0.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/1.8.0-beta4/83b0359d847ee053d745be7ec0d8e9e8a44304b4/slf4j-api-1.8.0-beta4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/70.1/dfa3a1fbc55bf5db8c6e79fc0935ac7ab1202950/icu4j-70.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/javabridge/1.2.24/c876796229b2ef5120f186eab5acc870699d3b9/javabridge-1.2.24.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.77.Final/47a81089de03635a27f509f3e4e13386ae1db275/netty-handler-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.77.Final/4efc5f59335301d6ba0d7cd31dd10651119b03c8/netty-codec-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.77.Final/8d10e9e138dac52172dd83229bdc89197100c723/netty-transport-native-epoll-4.1.77.Final-linux-x86_64.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.77.Final/5f051599ced83e119ddeda891f471c0613721e5c/netty-transport-native-epoll-4.1.77.Final-linux-aarch_64.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.77.Final/dd70dbccbcf98382223a59044f3c08d8e9920cad/netty-transport-classes-epoll-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.77.Final/c95d53486414b3270d08057957c5da8e0c37e4eb/netty-transport-native-unix-common-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.77.Final/2a3373bbd20d520c821f210bd5ee886788512043/netty-transport-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.77.Final/d97571f99e5e739d86824d0df99f35d295276b5f/netty-buffer-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.77.Final/4a239dbf8d8bb5f98aa51462c35011c0516395fd/netty-resolver-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.77.Final/ea0fc20f4e6178966b9d62017b7fcb83dfe0e713/netty-common-4.1.77.Final.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.12.0/c6842c86792ff03b9f1d1fe2aab8dc23aa6c6f0e/commons-lang3-3.12.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.11.0/a2503f302b11ebde7ebc3df41daebe0e4eea3689/commons-io-2.11.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.15/49d94806b6e3dc933dacbd8acb0fdbab8ebd1e5d/commons-codec-1.15.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.0.18/c1ef1234282716483c92183f49bef47b1a89bfa9/brigadier-1.0.18.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/5.0.28/e2157e236e529aff80a5fc3ccb506e56d46b130b/datafixerupper-5.0.28.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.8.9/8a432c1d6825781e21a02db2e2c33c5fde2833b9/gson-2.8.9.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/3.11.49/2e3055ec2a017c7f94b79744b4a68b65695a118c/authlib-3.11.49.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.21/4ec95b60d4e86b5c95a0e919cb172a0af98011ef/commons-compress-1.21.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.14/9dd1a631c082d92ecd4bd8fd4cf55026c720a8c1/httpcore-4.4.14.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.6/76f95700418a68fbc4ac050525261f05dc681ca1/fastutil-8.5.6.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/a817bcf213db49f710603677457567c37d53e103/lwjgl-jemalloc-3.3.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/33dbb017b6ed6b25f993ad9d56741a49e7937718/lwjgl-jemalloc-3.3.1-natives-linux.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/2623a6b8ae1dfcd880738656a9f0243d2e6840bd/lwjgl-openal-3.3.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/f906b6439f6daa66001182ea7727e3467a93681b/lwjgl-openal-3.3.1-natives-linux.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/831a5533a21a5f4f81bbc51bb13e9899319b5411/lwjgl-opengl-3.3.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/ab9ab6fde3743e3550fa5d46d785ecb45b047d99/lwjgl-opengl-3.3.1-natives-linux.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/cbac1b8d30cb4795149c1ef540f912671a8616d0/lwjgl-glfw-3.3.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/81716978214ecbda15050ca394b06ef61501a49e/lwjgl-glfw-3.3.1-natives-linux.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/b119297cf8ed01f247abe8685857f8e7fcf5980f/lwjgl-stb-3.3.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/3ee7aec8686e52867677110415566a5342a80230/lwjgl-stb-3.3.1-natives-linux.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/ff1914111ef2e3e0110ef2dabc8d8cdaad82347/lwjgl-tinyfd-3.3.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/a35110b9471bea8cde826ab297550ee8c22f5035/lwjgl-tinyfd-3.3.1-natives-linux.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/ae58664f88e18a9bb2c77b063833ca7aaec484cb/lwjgl-3.3.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/1de885aba434f934201b99f2f1afb142036ac189/lwjgl-3.3.1-natives-linux.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.16.7/ee4095669061d1fe4bce5fea23d69d1520bc2d58/text2speech-1.16.7.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.12.0/d5692f0526415fcc6de94bb5bfbd3afd9dd3b3e5/checker-qual-3.12.0.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.7.1/458d9042f7aa6fa9a634df902b37f544e15aacac/error_prone_annotations-2.7.1.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/1.3/ba035118bc8bac37d7eff77700720999acd9986d/j2objc-annotations-1.3.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/ST4/4.3/92f2c1ad8d84abcbeead6cf7f2c53a04166293c2/ST4-4.3.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/antlr-runtime/3.5.2/cd9cd41361c155f3af0f653009dcecb08d8b4afd/antlr-runtime-3.5.2.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.abego.treelayout/org.abego.treelayout.core/1.0.3/457216e8e6578099ae63667bb1e4439235892028/org.abego.treelayout.core-1.0.3.jar, --lib, /home/anthony/.gradle/caches/modules-2/files-2.1/org.glassfish/javax.json/1.0.4/3178f73569fd7a1e5ffc464e680f7a8cc784b85a/javax.json-1.0.4.jar, --disable-abstract-param'
+Classpath:
+ - /home/anthony/.gradle/caches/forge_gradle/maven_downloader/net/minecraftforge/ForgeAutoRenamingTool/1.0.6/ForgeAutoRenamingTool-1.0.6-all.jar
+Working directory: /home/anthony/Work/java/YGOHolograms/build/reobfJar
+Main class: net.minecraftforge.fart.Main
+====================================
+Forge Auto Renaming Tool v1.0.6
+lib: /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/software/bernie/geckolib/geckolib-forge-1.19/3.1.40_mapped_parchment_2022.11.27-1.19.2/geckolib-forge-1.19-3.1.40_mapped_parchment_2022.11.27-1.19.2.jar
+lib: /home/anthony/.gradle/caches/forge_gradle/deobf_dependencies/blank/ydm-1.19.2/2.14.5.55_mapped_parchment_2022.11.27-1.19.2/ydm-1.19.2-2.14.5.55_mapped_parchment_2022.11.27-1.19.2.jar
+lib: /home/anthony/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2/forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar
+lib: /home/anthony/.gradle/caches/forge_gradle/minecraft_repo/versions/1.19.2/client-extra.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlloader/1.19.2-43.5.0/f95c920a4dd44f3f6fb9dde8ce9854f756b48be6/fmlloader-1.19.2-43.5.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarSelector/0.3.16/2a31421fb5e267249da103a644f23afb43d158af/JarJarSelector-0.3.16.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarMetadata/0.3.16/f62c8c898dffc8666f5097a8587ed72095e8e83a/JarJarMetadata-0.3.16.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/31.0.1-jre/119ea2b2bc205b138974d351777b20f02b92704b/guava-31.0.1-jre.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/ca.weblite/java-objc-bridge/1.1/1227f9e0666314f9de41477e3ec277e542ed7f7b/java-objc-bridge-1.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mergetool/1.1.5/f3da18e12c696d35a47c82cbb2cc8b5aa15e1154/mergetool-1.1.5-api.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/23.0.0/8cc20c07506ec18e0834947b84a864bfc094484e/annotations-23.0.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/2.1.4/f47e3b9dd860a7b82154b8f90a650ffd0aaa5582/securejarhandler-2.1.4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/coremods/5.2.4/e30bab269d896613e38396274711410b3a0e4b87/coremods-5.2.4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/10.0.8/658c4ddb704aeeaa94ff3e668785a5eebddd0cb5/modlauncher-10.0.8.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.7.1/406c6a2225cfe1819f102a161e54cc16a5c24f75/asm-commons-9.7.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.7.1/9e23359b598ec6b74b23e53110dd5c577adf2243/asm-util-9.7.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.7.1/f97a3b319f0ed6a8cd944dc79060d3912a28985f/asm-analysis-9.7.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.7.1/3a53139787663b139de76b627fca0084ab60d32c/asm-tree-9.7.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.7.1/f0ed132a49244b042cd0e15702ab9f2ce3cc8436/asm-9.7.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/accesstransformers/8.0.4/272d240aa73f42195b2a68e2ebd8b701ecf41f63/accesstransformers-8.0.4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4/4.9.1/e92af8ab33e428461927b484e90bb155a4f3a052/antlr4-4.9.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.9.1/428664f05d2b7f7b7610204b5aa7c1763f62011a/antlr4-runtime-4.9.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.19.2-43.5.0/222e1c483f50a0b8b1397e833049b51445cc7dfb/fmlcore-1.19.2-43.5.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/eventbus/6.0.3/42fe522ace1bbcbcbba9c880c42411857baf36a9/eventbus-6.0.3.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/forgespi/6.0.0/4a2004591666531f8b30d3402317b1ff6411bd3e/forgespi-6.0.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/unsafe/0.2.0/54d7a0a5e8fdb71b973025caa46f341ae5904f39/unsafe-0.2.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.6.4/51d6cefb2b55ee55ee26b16391212fb2c7dfb4f4/toml-3.6.4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.6.4/510f174abbf1c947494db50ef2445683bd52c230/core-3.6.4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.8.3/98f84f353457629e81cc6827224871b1a8faa7af/typetools-0.8.3.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.2.0/96d02cd3b384ff015a8fef4223bcb4ccf1717c95/terminalconsoleappender-1.2.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.12.1/4382ab1382c7b6f379377ed5f665dc2f6e1218bc/jline-reader-3.12.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.12.1/c777448314e050d980a6b697c140f3bfe9eb7416/jline-terminal-3.12.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j-impl/2.19.0/1a0c9615ba9fd5b96db8c1136afbef4394286e93/log4j-slf4j-impl-2.19.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.19.0/3b6eeb4de4c49c0fe38a4ee27188ff5fee44d0bb/log4j-core-2.19.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j18-impl/2.17.0/bd7f6c0b9224dd214afb4e684957e2349b529a8d/log4j-slf4j18-impl-2.17.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.19.0/ea1b37f38c327596b216542bc636cfdc0b8036fa/log4j-api-2.19.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/5.8.5/1d0ec654d820741327f5a9229d513732a4b7ce50/oshi-core-5.8.5.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.12.1/97406a297c852f4a41e688a176ec675f72e8329/jna-platform-5.12.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.12.1/b1e93a735caea94f503e95e6fe79bf9cdc1e985d/jna-5.12.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/1.1.2/c546e00443d8432cda6baa1c860346980742628/bootstraplauncher-1.1.2.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/JarJarFileSystems/0.3.16/e52afbb2599dc7c6f779efea0496d32fc01152e3/JarJarFileSystems-0.3.16.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.19.2-43.5.0/127dd8c16243efb106d9c85717ca61eb55fbbfa3/javafmllanguage-1.19.2-43.5.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.19.2-43.5.0/161b579c6f52a4441b04376763e7aedaf1a097f1/lowcodelanguage-1.19.2-43.5.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.19.2-43.5.0/6ca236cd5718398c2ba7abef7cc7f1f6e21dbc38/mclanguage-1.19.2-43.5.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.0.0/f6ca3b2eee0b80b384e8ed93d368faecb82dfb9b/logging-1.0.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/1.8.0-beta4/83b0359d847ee053d745be7ec0d8e9e8a44304b4/slf4j-api-1.8.0-beta4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/70.1/dfa3a1fbc55bf5db8c6e79fc0935ac7ab1202950/icu4j-70.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/javabridge/1.2.24/c876796229b2ef5120f186eab5acc870699d3b9/javabridge-1.2.24.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.77.Final/47a81089de03635a27f509f3e4e13386ae1db275/netty-handler-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.77.Final/4efc5f59335301d6ba0d7cd31dd10651119b03c8/netty-codec-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.77.Final/8d10e9e138dac52172dd83229bdc89197100c723/netty-transport-native-epoll-4.1.77.Final-linux-x86_64.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.77.Final/5f051599ced83e119ddeda891f471c0613721e5c/netty-transport-native-epoll-4.1.77.Final-linux-aarch_64.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.77.Final/dd70dbccbcf98382223a59044f3c08d8e9920cad/netty-transport-classes-epoll-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.77.Final/c95d53486414b3270d08057957c5da8e0c37e4eb/netty-transport-native-unix-common-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.77.Final/2a3373bbd20d520c821f210bd5ee886788512043/netty-transport-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.77.Final/d97571f99e5e739d86824d0df99f35d295276b5f/netty-buffer-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.77.Final/4a239dbf8d8bb5f98aa51462c35011c0516395fd/netty-resolver-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.77.Final/ea0fc20f4e6178966b9d62017b7fcb83dfe0e713/netty-common-4.1.77.Final.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.12.0/c6842c86792ff03b9f1d1fe2aab8dc23aa6c6f0e/commons-lang3-3.12.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.11.0/a2503f302b11ebde7ebc3df41daebe0e4eea3689/commons-io-2.11.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.15/49d94806b6e3dc933dacbd8acb0fdbab8ebd1e5d/commons-codec-1.15.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.0.18/c1ef1234282716483c92183f49bef47b1a89bfa9/brigadier-1.0.18.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/5.0.28/e2157e236e529aff80a5fc3ccb506e56d46b130b/datafixerupper-5.0.28.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.8.9/8a432c1d6825781e21a02db2e2c33c5fde2833b9/gson-2.8.9.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/3.11.49/2e3055ec2a017c7f94b79744b4a68b65695a118c/authlib-3.11.49.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.21/4ec95b60d4e86b5c95a0e919cb172a0af98011ef/commons-compress-1.21.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.14/9dd1a631c082d92ecd4bd8fd4cf55026c720a8c1/httpcore-4.4.14.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.6/76f95700418a68fbc4ac050525261f05dc681ca1/fastutil-8.5.6.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/a817bcf213db49f710603677457567c37d53e103/lwjgl-jemalloc-3.3.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.1/33dbb017b6ed6b25f993ad9d56741a49e7937718/lwjgl-jemalloc-3.3.1-natives-linux.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/2623a6b8ae1dfcd880738656a9f0243d2e6840bd/lwjgl-openal-3.3.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.1/f906b6439f6daa66001182ea7727e3467a93681b/lwjgl-openal-3.3.1-natives-linux.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/831a5533a21a5f4f81bbc51bb13e9899319b5411/lwjgl-opengl-3.3.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.1/ab9ab6fde3743e3550fa5d46d785ecb45b047d99/lwjgl-opengl-3.3.1-natives-linux.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/cbac1b8d30cb4795149c1ef540f912671a8616d0/lwjgl-glfw-3.3.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.1/81716978214ecbda15050ca394b06ef61501a49e/lwjgl-glfw-3.3.1-natives-linux.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/b119297cf8ed01f247abe8685857f8e7fcf5980f/lwjgl-stb-3.3.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.1/3ee7aec8686e52867677110415566a5342a80230/lwjgl-stb-3.3.1-natives-linux.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/ff1914111ef2e3e0110ef2dabc8d8cdaad82347/lwjgl-tinyfd-3.3.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.1/a35110b9471bea8cde826ab297550ee8c22f5035/lwjgl-tinyfd-3.3.1-natives-linux.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/ae58664f88e18a9bb2c77b063833ca7aaec484cb/lwjgl-3.3.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.1/1de885aba434f934201b99f2f1afb142036ac189/lwjgl-3.3.1-natives-linux.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.16.7/ee4095669061d1fe4bce5fea23d69d1520bc2d58/text2speech-1.16.7.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.12.0/d5692f0526415fcc6de94bb5bfbd3afd9dd3b3e5/checker-qual-3.12.0.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.7.1/458d9042f7aa6fa9a634df902b37f544e15aacac/error_prone_annotations-2.7.1.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/1.3/ba035118bc8bac37d7eff77700720999acd9986d/j2objc-annotations-1.3.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/ST4/4.3/92f2c1ad8d84abcbeead6cf7f2c53a04166293c2/ST4-4.3.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.antlr/antlr-runtime/3.5.2/cd9cd41361c155f3af0f653009dcecb08d8b4afd/antlr-runtime-3.5.2.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.abego.treelayout/org.abego.treelayout.core/1.0.3/457216e8e6578099ae63667bb1e4439235892028/org.abego.treelayout.core-1.0.3.jar
+lib: /home/anthony/.gradle/caches/modules-2/files-2.1/org.glassfish/javax.json/1.0.4/3178f73569fd7a1e5ffc464e680f7a8cc784b85a/javax.json-1.0.4.jar
+log: null
+input: /home/anthony/Work/java/YGOHolograms/build/libs/ygoholograms-1.19.2-0.5.jar
+output: /home/anthony/Work/java/YGOHolograms/build/reobfJar/output.jar
+threads: 8
+Names: /home/anthony/Work/java/YGOHolograms/build/reobfJar/mappings.tsrg(reversed: false)
+Fix Annotations: false
+Fix Records: false
+Fix Identifiers: false
+Fix SourceFile: false
+Fix Line Numbers: false
+Strip codesigning signatures: false
+Adding Libraries to Inheritance
+Reading Input: /home/anthony/Work/java/YGOHolograms/build/libs/ygoholograms-1.19.2-0.5.jar
+Adding input to inheritance map
+Processing entries
+Conflicting propagated mapping for software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/shouldShowName(Lnet/minecraft/world/entity/Entity;)Z from net/minecraft/client/renderer/entity/EntityRenderer/shouldShowName(Lnet/minecraft/world/entity/Entity;)Z: shouldShowName -> m_6512_
+Conflicting propagated mapping for software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation; from net/minecraft/client/renderer/entity/EntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation;: getTextureLocation -> m_5478_
+Conflicting propagated mapping for software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V from net/minecraft/client/renderer/entity/EntityRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V: render -> m_7392_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/client/MonsterHologramRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation; from software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation;: getTextureLocation -> m_5478_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/client/CardHologramRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation; from software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation;: getTextureLocation -> m_5478_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/HologramEntity/isAffectedByPotions()Z from net/minecraft/world/entity/LivingEntity/isAffectedByPotions()Z: isAffectedByPotions -> m_5801_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/HologramEntity/isAffectedByFluids()Z from net/minecraft/world/entity/LivingEntity/isAffectedByFluids()Z: isAffectedByFluids -> m_6129_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/HologramEntity/isPushable()Z from net/minecraft/world/entity/LivingEntity/isPushable()Z: isPushable -> m_6094_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/HologramEntity/fireImmune()Z from net/minecraft/world/entity/Entity/fireImmune()Z: fireImmune -> m_5825_
+Conflicting propagated mapping for net/minecraft/world/entity/LivingEntity/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V from net/minecraft/world/entity/player/Player/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V: lambda$addAdditionalSaveData$3 -> m_219754_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/CardHologramEntity/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/CardHologramEntity/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/CardHologramEntity/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorMenu/stillValid(Lnet/minecraft/world/entity/player/Player;)Z from net/minecraft/world/inventory/AbstractContainerMenu/stillValid(Lnet/minecraft/world/entity/player/Player;)Z: stillValid -> m_6875_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorMenu/quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/inventory/AbstractContainerMenu/quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;: quickMoveStack -> m_7648_
+Conflicting propagated mapping for net/minecraftforge/network/IContainerFactory/create(ILnet/minecraft/world/entity/player/Inventory;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from net/minecraft/world/inventory/MenuType$MenuSupplier/create(ILnet/minecraft/world/entity/player/Inventory;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: create -> m_39994_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getUpdateTag()Lnet/minecraft/nbt/CompoundTag; from net/minecraft/world/level/block/entity/BlockEntity/getUpdateTag()Lnet/minecraft/nbt/CompoundTag;: getUpdateTag -> m_5995_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/load(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/level/block/entity/BlockEntity/load(Lnet/minecraft/nbt/CompoundTag;)V: load -> m_142466_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/saveAdditional(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/level/block/entity/BlockEntity/saveAdditional(Lnet/minecraft/nbt/CompoundTag;)V: saveAdditional -> m_183515_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getUpdatePacket()Lnet/minecraft/network/protocol/Packet; from net/minecraft/world/level/block/entity/BlockEntity/getUpdatePacket()Lnet/minecraft/network/protocol/Packet;: getUpdatePacket -> m_58483_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from net/minecraft/world/inventory/MenuConstructor/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: createMenu -> m_7208_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getDisplayName()Lnet/minecraft/network/chat/Component; from net/minecraft/world/MenuProvider/getDisplayName()Lnet/minecraft/network/chat/Component;: getDisplayName -> m_5446_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/init()V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/init()V: init -> m_7856_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/render(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/render(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V: render -> m_6305_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V: renderBg -> m_7286_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/onRemove(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V from net/minecraft/world/level/block/state/BlockBehaviour/onRemove(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V: onRemove -> m_6810_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker; from net/minecraft/world/level/block/EntityBlock/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;: getTicker -> m_142354_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState; from net/minecraft/world/level/block/Block/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;: getStateForPlacement -> m_5573_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity; from net/minecraft/world/level/block/EntityBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity;: newBlockEntity -> m_142194_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape; from net/minecraft/world/level/block/BaseEntityBlock/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape;: getRenderShape -> m_7514_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V from net/minecraft/world/level/block/Block/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V: createBlockStateDefinition -> m_7926_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult; from net/minecraft/world/level/block/state/BlockBehaviour/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;: use -> m_6227_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V from net/minecraft/world/item/Item/appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V: appendHoverText -> m_7373_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/shouldOverrideMultiplayerNbt()Z from net/minecraft/world/item/Item/shouldOverrideMultiplayerNbt()Z: shouldOverrideMultiplayerNbt -> m_41468_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component; from net/minecraft/world/item/Item/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;: getName -> m_7626_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/fillItemCategory(Lnet/minecraft/world/item/CreativeModeTab;Lnet/minecraft/core/NonNullList;)V from net/minecraft/world/item/Item/fillItemCategory(Lnet/minecraft/world/item/CreativeModeTab;Lnet/minecraft/core/NonNullList;)V: fillItemCategory -> m_6787_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/use(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder; from net/minecraft/world/item/Item/use(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;: use -> m_7203_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/set(Lnet/minecraft/world/item/ItemStack;)V from net/minecraft/world/inventory/Slot/set(Lnet/minecraft/world/item/ItemStack;)V: set -> m_5852_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/mayPlace(Lnet/minecraft/world/item/ItemStack;)Z from net/minecraft/world/inventory/Slot/mayPlace(Lnet/minecraft/world/item/ItemStack;)Z: mayPlace -> m_5857_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/initialize(Lnet/minecraft/world/item/ItemStack;)V from net/minecraft/world/inventory/Slot/initialize(Lnet/minecraft/world/item/ItemStack;)V: initialize -> m_219996_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/remove(I)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/inventory/Slot/remove(I)Lnet/minecraft/world/item/ItemStack;: remove -> m_6201_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/onQuickCraft(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V from net/minecraft/world/inventory/Slot/onQuickCraft(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V: onQuickCraft -> m_40234_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/getItem()Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/inventory/Slot/getItem()Lnet/minecraft/world/item/ItemStack;: getItem -> m_7993_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/getMaxStackSize(Lnet/minecraft/world/item/ItemStack;)I from net/minecraft/world/inventory/Slot/getMaxStackSize(Lnet/minecraft/world/item/ItemStack;)I: getMaxStackSize -> m_5866_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/mayPickup(Lnet/minecraft/world/entity/player/Player;)Z from net/minecraft/world/inventory/Slot/mayPickup(Lnet/minecraft/world/entity/player/Player;)Z: mayPickup -> m_8010_
+Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/getMaxStackSize()I from net/minecraft/world/inventory/Slot/getMaxStackSize()I: getMaxStackSize -> m_6641_
+Adding extras
+Sorting
+Writing Output: /home/anthony/Work/java/YGOHolograms/build/reobfJar/output.jar
+  META-INF/
+  META-INF/MANIFEST.MF
+  META-INF/mods.toml
+  assets/
+  assets/ygoholograms/
+  assets/ygoholograms/animations/
+  assets/ygoholograms/animations/aqua_madoor.animation.json
+  assets/ygoholograms/animations/armaill.animation.json
+  assets/ygoholograms/animations/armed_ninja.animation.json
+  assets/ygoholograms/animations/armored_starfish.animation.json
+  assets/ygoholograms/animations/basic_insect.animation.json
+  assets/ygoholograms/animations/beaver_warrior.animation.json
+  assets/ygoholograms/animations/big_eye.animation.json
+  assets/ygoholograms/animations/blue_eyes_white_dragon.animation.json
+  assets/ygoholograms/animations/celtic_guardian.animation.json
+  assets/ygoholograms/animations/charubin_the_fire_knight.animation.json
+  assets/ygoholograms/animations/curse_of_dragon.animation.json
+  assets/ygoholograms/animations/dark_gray.animation.json
+  assets/ygoholograms/animations/dark_king_of_the_abyss.animation.json
+  assets/ygoholograms/animations/dark_magician.animation.json
+  assets/ygoholograms/animations/darkfire_dragon.animation.json
+  assets/ygoholograms/animations/darkworld_thorns.animation.json
+  assets/ygoholograms/animations/dissolverock.animation.json
+  assets/ygoholograms/animations/dragoness_the_wicked_knight.animation.json
+  assets/ygoholograms/animations/drooling_lizard.animation.json
+  assets/ygoholograms/animations/enchanting_mermaid.animation.json
+  assets/ygoholograms/animations/exodia_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/feral_imp.animation.json
+  assets/ygoholograms/animations/fiend_reflection__2.animation.json
+  assets/ygoholograms/animations/firegrass.animation.json
+  assets/ygoholograms/animations/fireyarou.animation.json
+  assets/ygoholograms/animations/flame_ghost.animation.json
+  assets/ygoholograms/animations/flame_manipulator.animation.json
+  assets/ygoholograms/animations/flame_swordsman.animation.json
+  assets/ygoholograms/animations/flower_wolf.animation.json
+  assets/ygoholograms/animations/frenzied_panda.animation.json
+  assets/ygoholograms/animations/fusionist.animation.json
+  assets/ygoholograms/animations/gaia_the_dragon_champion.animation.json
+  assets/ygoholograms/animations/gaia_the_fierce_knight.animation.json
+  assets/ygoholograms/animations/giant_soldier_of_stone.animation.json
+  assets/ygoholograms/animations/green_phantom_king.animation.json
+  assets/ygoholograms/animations/hane_hane.animation.json
+  assets/ygoholograms/animations/hard_armor.animation.json
+  assets/ygoholograms/animations/hinotama_soul.animation.json
+  assets/ygoholograms/animations/hitotsu_me_giant.animation.json
+  assets/ygoholograms/animations/kagemusha_of_the_blue_flame.animation.json
+  assets/ygoholograms/animations/karbonala_warrior.animation.json
+  assets/ygoholograms/animations/king_fog.animation.json
+  assets/ygoholograms/animations/kumootoko.animation.json
+  assets/ygoholograms/animations/kurama.animation.json
+  assets/ygoholograms/animations/larvas.animation.json
+  assets/ygoholograms/animations/left_arm_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/left_leg_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/lesser_dragon.animation.json
+  assets/ygoholograms/animations/m_warrior__1.animation.json
+  assets/ygoholograms/animations/m_warrior__2.animation.json
+  assets/ygoholograms/animations/mammoth_graveyard.animation.json
+  assets/ygoholograms/animations/man_eater.animation.json
+  assets/ygoholograms/animations/man_eater_bug.animation.json
+  assets/ygoholograms/animations/masaki_the_legendary_swordsman.animation.json
+  assets/ygoholograms/animations/meda_bat.animation.json
+  assets/ygoholograms/animations/metal_dragon.animation.json
+  assets/ygoholograms/animations/misairuzame.animation.json
+  assets/ygoholograms/animations/monster_egg.animation.json
+  assets/ygoholograms/animations/mystical_elf.animation.json
+  assets/ygoholograms/animations/mystical_sheep__2.animation.json
+  assets/ygoholograms/animations/nemuriko.animation.json
+  assets/ygoholograms/animations/one_eyed_shield_dragon.animation.json
+  assets/ygoholograms/animations/petit_angel.animation.json
+  assets/ygoholograms/animations/petit_dragon.animation.json
+  assets/ygoholograms/animations/ray___temperature.animation.json
+  assets/ygoholograms/animations/reaper_of_the_cards.animation.json
+  assets/ygoholograms/animations/red_eyes_black_dragon.animation.json
+  assets/ygoholograms/animations/right_arm_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/right_leg_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/root_water.animation.json
+  assets/ygoholograms/animations/sand_stone.animation.json
+  assets/ygoholograms/animations/silver_fang.animation.json
+  assets/ygoholograms/animations/skull_red_bird.animation.json
+  assets/ygoholograms/animations/skull_servant.animation.json
+  assets/ygoholograms/animations/spike_seadra.animation.json
+  assets/ygoholograms/animations/spirit_of_the_harp.animation.json
+  assets/ygoholograms/animations/steel_ogre_grotto__1.animation.json
+  assets/ygoholograms/animations/succubus_knight.animation.json
+  assets/ygoholograms/animations/terra_the_terrible.animation.json
+  assets/ygoholograms/animations/the_13th_grave.animation.json
+  assets/ygoholograms/animations/the_furious_sea_king.animation.json
+  assets/ygoholograms/animations/tri_horned_dragon.animation.json
+  assets/ygoholograms/animations/trial_of_nightmare.animation.json
+  assets/ygoholograms/animations/tripwire_beast.animation.json
+  assets/ygoholograms/animations/turtle_tiger.animation.json
+  assets/ygoholograms/animations/two_mouth_darkruler.animation.json
+  assets/ygoholograms/animations/tyhone.animation.json
+  assets/ygoholograms/animations/uraby.animation.json
+  assets/ygoholograms/animations/witty_phantom.animation.json
+  assets/ygoholograms/animations/zera_the_mant.animation.json
+  assets/ygoholograms/blockstates/
+  assets/ygoholograms/blockstates/hologram_projector.json
+  assets/ygoholograms/geo/
+  assets/ygoholograms/geo/aqua_madoor.geo.json
+  assets/ygoholograms/geo/armaill.geo.json
+  assets/ygoholograms/geo/armed_ninja.geo.json
+  assets/ygoholograms/geo/armored_starfish.geo.json
+  assets/ygoholograms/geo/basic_insect.geo.json
+  assets/ygoholograms/geo/beaver_warrior.geo.json
+  assets/ygoholograms/geo/big_eye.geo.json
+  assets/ygoholograms/geo/blue_eyes_white_dragon.geo.json
+  assets/ygoholograms/geo/card_back.geo.json
+  assets/ygoholograms/geo/celtic_guardian.geo.json
+  assets/ygoholograms/geo/charubin_the_fire_knight.geo.json
+  assets/ygoholograms/geo/curse_of_dragon.geo.json
+  assets/ygoholograms/geo/dark_gray.geo.json
+  assets/ygoholograms/geo/dark_king_of_the_abyss.geo.json
+  assets/ygoholograms/geo/dark_magician.geo.json
+  assets/ygoholograms/geo/darkfire_dragon.geo.json
+  assets/ygoholograms/geo/darkworld_thorns.geo.json
+  assets/ygoholograms/geo/dissolverock.geo.json
+  assets/ygoholograms/geo/dragoness_the_wicked_knight.geo.json
+  assets/ygoholograms/geo/drooling_lizard.geo.json
+  assets/ygoholograms/geo/effect_monster_card.geo.json
+  assets/ygoholograms/geo/enchanting_mermaid.geo.json
+  assets/ygoholograms/geo/exodia_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/feral_imp.geo.json
+  assets/ygoholograms/geo/fiend_reflection__2.geo.json
+  assets/ygoholograms/geo/firegrass.geo.json
+  assets/ygoholograms/geo/fireyarou.geo.json
+  assets/ygoholograms/geo/flame_ghost.geo.json
+  assets/ygoholograms/geo/flame_manipulator.geo.json
+  assets/ygoholograms/geo/flame_swordsman.geo.json
+  assets/ygoholograms/geo/flower_wolf.geo.json
+  assets/ygoholograms/geo/frenzied_panda.geo.json
+  assets/ygoholograms/geo/fusion_monster_card.geo.json
+  assets/ygoholograms/geo/fusionist.geo.json
+  assets/ygoholograms/geo/gaia_the_dragon_champion.geo.json
+  assets/ygoholograms/geo/gaia_the_fierce_knight.geo.json
+  assets/ygoholograms/geo/giant_soldier_of_stone.geo.json
+  assets/ygoholograms/geo/green_phantom_king.geo.json
+  assets/ygoholograms/geo/hane_hane.geo.json
+  assets/ygoholograms/geo/hard_armor.geo.json
+  assets/ygoholograms/geo/hinotama_soul.geo.json
+  assets/ygoholograms/geo/hitotsu_me_giant.geo.json
+  assets/ygoholograms/geo/kagemusha_of_the_blue_flame.geo.json
+  assets/ygoholograms/geo/karbonala_warrior.geo.json
+  assets/ygoholograms/geo/king_fog.geo.json
+  assets/ygoholograms/geo/kumootoko.geo.json
+  assets/ygoholograms/geo/kurama.geo.json
+  assets/ygoholograms/geo/larvas.geo.json
+  assets/ygoholograms/geo/left_arm_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/left_leg_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/lesser_dragon.geo.json
+  assets/ygoholograms/geo/m_warrior__1.geo.json
+  assets/ygoholograms/geo/m_warrior__2.geo.json
+  assets/ygoholograms/geo/mammoth_graveyard.geo.json
+  assets/ygoholograms/geo/man_eater.geo.json
+  assets/ygoholograms/geo/man_eater_bug.geo.json
+  assets/ygoholograms/geo/masaki_the_legendary_swordsman.geo.json
+  assets/ygoholograms/geo/meda_bat.geo.json
+  assets/ygoholograms/geo/metal_dragon.geo.json
+  assets/ygoholograms/geo/misairuzame.geo.json
+  assets/ygoholograms/geo/monster_egg.geo.json
+  assets/ygoholograms/geo/mystical_elf.geo.json
+  assets/ygoholograms/geo/mystical_sheep__2.geo.json
+  assets/ygoholograms/geo/nemuriko.geo.json
+  assets/ygoholograms/geo/normal_monster_card.geo.json
+  assets/ygoholograms/geo/normal_monster_card_vertical.geo.json
+  assets/ygoholograms/geo/one_eyed_shield_dragon.geo.json
+  assets/ygoholograms/geo/petit_angel.geo.json
+  assets/ygoholograms/geo/petit_dragon.geo.json
+  assets/ygoholograms/geo/ray___temperature.geo.json
+  assets/ygoholograms/geo/reaper_of_the_cards.geo.json
+  assets/ygoholograms/geo/red_eyes_black_dragon.geo.json
+  assets/ygoholograms/geo/right_arm_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/right_leg_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/ritual_monster_card.geo.json
+  assets/ygoholograms/geo/root_water.geo.json
+  assets/ygoholograms/geo/sand_stone.geo.json
+  assets/ygoholograms/geo/silver_fang.geo.json
+  assets/ygoholograms/geo/skull_red_bird.geo.json
+  assets/ygoholograms/geo/skull_servant.geo.json
+  assets/ygoholograms/geo/spell_card.geo.json
+  assets/ygoholograms/geo/spell_card_vertical.geo.json
+  assets/ygoholograms/geo/spike_seadra.geo.json
+  assets/ygoholograms/geo/spirit_of_the_harp.geo.json
+  assets/ygoholograms/geo/steel_ogre_grotto__1.geo.json
+  assets/ygoholograms/geo/succubus_knight.geo.json
+  assets/ygoholograms/geo/terra_the_terrible.geo.json
+  assets/ygoholograms/geo/the_13th_grave.geo.json
+  assets/ygoholograms/geo/the_furious_sea_king.geo.json
+  assets/ygoholograms/geo/trap_card.geo.json
+  assets/ygoholograms/geo/trap_card_vertical.geo.json
+  assets/ygoholograms/geo/tri_horned_dragon.geo.json
+  assets/ygoholograms/geo/trial_of_nightmare.geo.json
+  assets/ygoholograms/geo/tripwire_beast.geo.json
+  assets/ygoholograms/geo/turtle_tiger.geo.json
+  assets/ygoholograms/geo/two_mouth_darkruler.geo.json
+  assets/ygoholograms/geo/tyhone.geo.json
+  assets/ygoholograms/geo/uraby.geo.json
+  assets/ygoholograms/geo/witty_phantom.geo.json
+  assets/ygoholograms/geo/zera_the_mant.geo.json
+  assets/ygoholograms/lang/
+  assets/ygoholograms/lang/en_us.json
+  assets/ygoholograms/models/
+  assets/ygoholograms/models/block/
+  assets/ygoholograms/models/block/hologram_projector.json
+  assets/ygoholograms/models/item/
+  assets/ygoholograms/models/item/hologram_projector.json
+  assets/ygoholograms/textures/
+  assets/ygoholograms/textures/block/
+  assets/ygoholograms/textures/block/hologram_projector_texture.png
+  assets/ygoholograms/textures/entity/
+  assets/ygoholograms/textures/entity/card/
+  assets/ygoholograms/textures/entity/card/card_back_texture.png
+  assets/ygoholograms/textures/entity/card/effect_monster_card_texture.png
+  assets/ygoholograms/textures/entity/card/fusion_monster_card_texture.png
+  assets/ygoholograms/textures/entity/card/normal_monster_card_texture.png
+  assets/ygoholograms/textures/entity/card/normal_monster_card_vertical_texture.png
+  assets/ygoholograms/textures/entity/card/ritual_monster_card_texture.png
+  assets/ygoholograms/textures/entity/card/spell_card_texture.png
+  assets/ygoholograms/textures/entity/card/spell_card_vertical_texture.png
+  assets/ygoholograms/textures/entity/card/trap_card_texture.png
+  assets/ygoholograms/textures/entity/card/trap_card_vertical_texture.png
+  assets/ygoholograms/textures/entity/monster/
+  assets/ygoholograms/textures/entity/monster/aqua_madoor_texture.png
+  assets/ygoholograms/textures/entity/monster/armaill_texture.png
+  assets/ygoholograms/textures/entity/monster/armed_ninja_texture.png
+  assets/ygoholograms/textures/entity/monster/armored_starfish_texture.png
+  assets/ygoholograms/textures/entity/monster/basic_insect_texture.png
+  assets/ygoholograms/textures/entity/monster/beaver_warrior_texture.png
+  assets/ygoholograms/textures/entity/monster/big_eye_texture.png
+  assets/ygoholograms/textures/entity/monster/blue_eyes_white_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/celtic_guardian_texture.png
+  assets/ygoholograms/textures/entity/monster/charubin_the_fire_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/curse_of_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/dark_gray_texture.png
+  assets/ygoholograms/textures/entity/monster/dark_king_of_the_abyss_texture.png
+  assets/ygoholograms/textures/entity/monster/dark_magician_texture.png
+  assets/ygoholograms/textures/entity/monster/darkfire_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/darkworld_thorns_texture.png
+  assets/ygoholograms/textures/entity/monster/dissolverock_texture.png
+  assets/ygoholograms/textures/entity/monster/dragoness_the_wicked_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/drooling_lizard_texture.png
+  assets/ygoholograms/textures/entity/monster/enchanting_mermaid_texture.png
+  assets/ygoholograms/textures/entity/monster/exodia_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/feral_imp_texture.png
+  assets/ygoholograms/textures/entity/monster/fiend_reflection__2_texture.png
+  assets/ygoholograms/textures/entity/monster/firegrass_texture.png
+  assets/ygoholograms/textures/entity/monster/fireyarou_texture.png
+  assets/ygoholograms/textures/entity/monster/flame_ghost_texture.png
+  assets/ygoholograms/textures/entity/monster/flame_manipulator_texture.png
+  assets/ygoholograms/textures/entity/monster/flame_swordsman_texture.png
+  assets/ygoholograms/textures/entity/monster/flower_wolf_texture.png
+  assets/ygoholograms/textures/entity/monster/frenzied_panda_texture.png
+  assets/ygoholograms/textures/entity/monster/fusionist_texture.png
+  assets/ygoholograms/textures/entity/monster/gaia_the_dragon_champion_texture.png
+  assets/ygoholograms/textures/entity/monster/gaia_the_fierce_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/giant_soldier_of_stone_texture.png
+  assets/ygoholograms/textures/entity/monster/green_phantom_king_texture.png
+  assets/ygoholograms/textures/entity/monster/hane_hane_texture.png
+  assets/ygoholograms/textures/entity/monster/hard_armor_texture.png
+  assets/ygoholograms/textures/entity/monster/hinotama_soul_texture.png
+  assets/ygoholograms/textures/entity/monster/hitotsu_me_giant_texture.png
+  assets/ygoholograms/textures/entity/monster/kagemusha_of_the_blue_flame_texture.png
+  assets/ygoholograms/textures/entity/monster/karbonala_warrior_texture.png
+  assets/ygoholograms/textures/entity/monster/king_fog_texture.png
+  assets/ygoholograms/textures/entity/monster/kumootoko_texture.png
+  assets/ygoholograms/textures/entity/monster/kurama_texture.png
+  assets/ygoholograms/textures/entity/monster/larvas_texture.png
+  assets/ygoholograms/textures/entity/monster/left_arm_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/left_leg_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/lesser_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/m_warrior__1_texture.png
+  assets/ygoholograms/textures/entity/monster/m_warrior__2_texture.png
+  assets/ygoholograms/textures/entity/monster/mammoth_graveyard_texture.png
+  assets/ygoholograms/textures/entity/monster/man_eater_bug_texture.png
+  assets/ygoholograms/textures/entity/monster/man_eater_texture.png
+  assets/ygoholograms/textures/entity/monster/masaki_the_legendary_swordsman_texture.png
+  assets/ygoholograms/textures/entity/monster/meda_bat_texture.png
+  assets/ygoholograms/textures/entity/monster/metal_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/misairuzame_texture.png
+  assets/ygoholograms/textures/entity/monster/monster_egg_texture.png
+  assets/ygoholograms/textures/entity/monster/mystical_elf_texture.png
+  assets/ygoholograms/textures/entity/monster/mystical_sheep__2_texture.png
+  assets/ygoholograms/textures/entity/monster/nemuriko_texture.png
+  assets/ygoholograms/textures/entity/monster/one_eyed_shield_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/petit_angel_texture.png
+  assets/ygoholograms/textures/entity/monster/petit_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/ray___temperature_texture.png
+  assets/ygoholograms/textures/entity/monster/reaper_of_the_cards_texture.png
+  assets/ygoholograms/textures/entity/monster/red_eyes_black_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/right_arm_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/right_leg_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/root_water_texture.png
+  assets/ygoholograms/textures/entity/monster/sand_stone_texture.png
+  assets/ygoholograms/textures/entity/monster/silver_fang_texture.png
+  assets/ygoholograms/textures/entity/monster/skull_red_bird_texture.png
+  assets/ygoholograms/textures/entity/monster/skull_servant_texture.png
+  assets/ygoholograms/textures/entity/monster/spike_seadra_texture.png
+  assets/ygoholograms/textures/entity/monster/spirit_of_the_harp_texture.png
+  assets/ygoholograms/textures/entity/monster/steel_ogre_grotto__1_texture.png
+  assets/ygoholograms/textures/entity/monster/succubus_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/terra_the_terrible_texture.png
+  assets/ygoholograms/textures/entity/monster/the_13th_grave_texture.png
+  assets/ygoholograms/textures/entity/monster/the_furious_sea_king_texture.png
+  assets/ygoholograms/textures/entity/monster/tri_horned_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/trial_of_nightmare_texture.png
+  assets/ygoholograms/textures/entity/monster/tripwire_beast_texture.png
+  assets/ygoholograms/textures/entity/monster/turtle_tiger_texture.png
+  assets/ygoholograms/textures/entity/monster/two_mouth_darkruler_texture.png
+  assets/ygoholograms/textures/entity/monster/tyhone_texture.png
+  assets/ygoholograms/textures/entity/monster/uraby_texture.png
+  assets/ygoholograms/textures/entity/monster/witty_phantom_texture.png
+  assets/ygoholograms/textures/entity/monster/zera_the_mant_texture.png
+  assets/ygoholograms/textures/gui/
+  assets/ygoholograms/textures/gui/down_atk_icon.png
+  assets/ygoholograms/textures/gui/down_def_icon.png
+  assets/ygoholograms/textures/gui/hologram_projector_gui.png
+  assets/ygoholograms/textures/gui/mon_up_atk_icon.png
+  assets/ygoholograms/textures/gui/mon_up_def_icon.png
+  assets/ygoholograms/textures/gui/st_up_icon.png
+  com/
+  com/ektoplasm/
+  com/ektoplasm/ygoholograms/
+  com/ektoplasm/ygoholograms/Config.class
+  com/ektoplasm/ygoholograms/YGOHolograms$ClientModEvents.class
+  com/ektoplasm/ygoholograms/YGOHolograms$ClientTickHandler.class
+  com/ektoplasm/ygoholograms/YGOHolograms.class
+  com/ektoplasm/ygoholograms/block/
+  com/ektoplasm/ygoholograms/block/ModBlocks.class
+  com/ektoplasm/ygoholograms/block/custom/
+  com/ektoplasm/ygoholograms/block/custom/HologramProjector.class
+  com/ektoplasm/ygoholograms/block/entity/
+  com/ektoplasm/ygoholograms/block/entity/BattlePosition.class
+  com/ektoplasm/ygoholograms/block/entity/CardZone.class
+  com/ektoplasm/ygoholograms/block/entity/FieldZone.class
+  com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity$1.class
+  com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity.class
+  com/ektoplasm/ygoholograms/block/entity/ModBlockEntities.class
+  com/ektoplasm/ygoholograms/block/entity/MonsterZone.class
+  com/ektoplasm/ygoholograms/block/entity/SpellTrapZone.class
+  com/ektoplasm/ygoholograms/entity/
+  com/ektoplasm/ygoholograms/entity/ModEntityTypes.class
+  com/ektoplasm/ygoholograms/entity/client/
+  com/ektoplasm/ygoholograms/entity/client/CardHologramModel.class
+  com/ektoplasm/ygoholograms/entity/client/CardHologramRenderer.class
+  com/ektoplasm/ygoholograms/entity/client/MonsterHologramModel.class
+  com/ektoplasm/ygoholograms/entity/client/MonsterHologramRenderer.class
+  com/ektoplasm/ygoholograms/entity/custom/
+  com/ektoplasm/ygoholograms/entity/custom/CardHologramEntity.class
+  com/ektoplasm/ygoholograms/entity/custom/HologramEntity.class
+  com/ektoplasm/ygoholograms/entity/custom/MonsterHologramEntity.class
+  com/ektoplasm/ygoholograms/event/
+  com/ektoplasm/ygoholograms/event/ModEvents$ModEventBusEvents.class
+  com/ektoplasm/ygoholograms/event/ModEvents.class
+  com/ektoplasm/ygoholograms/item/
+  com/ektoplasm/ygoholograms/item/custom/
+  com/ektoplasm/ygoholograms/item/custom/ModItems.class
+  com/ektoplasm/ygoholograms/network/
+  com/ektoplasm/ygoholograms/network/HologramProjectorMessages$ChangeBattlePosition.class
+  com/ektoplasm/ygoholograms/network/HologramProjectorMessages.class
+  com/ektoplasm/ygoholograms/screen/
+  com/ektoplasm/ygoholograms/screen/HologramProjectorMenu.class
+  com/ektoplasm/ygoholograms/screen/HologramProjectorScreen$1.class
+  com/ektoplasm/ygoholograms/screen/HologramProjectorScreen.class
+  com/ektoplasm/ygoholograms/screen/ModMenuTypes.class
+  com/ektoplasm/ygoholograms/screen/ScreenCardZone.class
+  com/ektoplasm/ygoholograms/screen/ScreenFieldZone.class
+  com/ektoplasm/ygoholograms/screen/ScreenMonsterZone.class
+  com/ektoplasm/ygoholograms/screen/ScreenSpellTrapZone.class
+  pack.mcmeta

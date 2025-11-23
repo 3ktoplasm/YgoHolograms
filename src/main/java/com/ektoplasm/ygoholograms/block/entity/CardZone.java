@@ -1,6 +1,8 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
+import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
+import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.CardItem;
 import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
@@ -11,8 +13,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -26,9 +28,6 @@ public abstract class CardZone {
     protected BlockPos pos;
     protected HologramProjectorEntity blockEntity;
     protected float yRot;
-
-    protected int xSlot;
-    protected int ySlot;
 
     protected boolean isSummoned = false;
     protected BattlePosition battlePosition;
@@ -65,13 +64,11 @@ public abstract class CardZone {
         return cardEntityType;
     }
 
-    public CardZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity, int xSlot, int ySlot) {
+    public CardZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity) {//, int xSlot, int ySlot) {
         this.zoneId = zoneId;
         this.pos = pos;
         this.blockEntity = blockEntity;
         this.yRot = blockEntity.getBlockState().getValue(FACING).toYRot();
-        this.xSlot = xSlot;
-        this.ySlot = ySlot;
     }
 
     public BattlePosition getBattlePosition() {
@@ -79,6 +76,12 @@ public abstract class CardZone {
     }
 
     public abstract void setBattlePosition(BattlePosition battlePosition);
+
+    public void setAndSyncBattlePosition(BattlePosition battlePosition) {
+        setBattlePosition(battlePosition);
+        YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+                new HologramProjectorMessages.ChangeBattlePosition(blockEntity.getBlockPos(), zoneId, battlePosition));
+    }
 
     public boolean isSummoned() {
         return isSummoned;
@@ -91,14 +94,6 @@ public abstract class CardZone {
 
     public int getZoneId() {
         return zoneId;
-    }
-
-    public int getXSlot() {
-        return xSlot;
-    }
-
-    public int getYSlot() {
-        return ySlot;
     }
 
     public UUID getCardUUID() {
