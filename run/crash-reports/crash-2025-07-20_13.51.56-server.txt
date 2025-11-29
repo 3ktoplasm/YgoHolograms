@@ -7,7 +7,7 @@ Description: Ticking block entity
 java.lang.RuntimeException: Slot 5 not in valid range - [0,5)
 	at net.minecraftforge.items.ItemStackHandler.validateSlotIndex(ItemStackHandler.java:206) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23178%23185!/:?] {re:classloading}
 	at net.minecraftforge.items.ItemStackHandler.getStackInSlot(ItemStackHandler.java:58) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23178%23185!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.CardZone.syncEntitiesWithItem(CardZone.java:70) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramZone.syncEntitiesWithItem(CardZone.java:70) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$tick$3(HologramProjectorEntity.java:319) ~[%23184!/:?] {re:classloading}
 	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.tick(HologramProjectorEntity.java:319) ~[%23184!/:?] {re:classloading}
@@ -30,11 +30,11 @@ A detailed walkthrough of the error, its code path and all known details is as f
 Thread: Server thread
 Suspected Mod: 
 	YGO Holograms (ygoholograms), Version: 1.19.2-0.2
-		at TRANSFORMER/ygoholograms@1.19.2-0.2/com.ektoplasm.ygoholograms.block.entity.CardZone.syncEntitiesWithItem(CardZone.java:70)
+		at TRANSFORMER/ygoholograms@1.19.2-0.2/com.ektoplasm.ygoholograms.block.entity.HologramZone.syncEntitiesWithItem(CardZone.java:70)
 Stacktrace:
 	at net.minecraftforge.items.ItemStackHandler.validateSlotIndex(ItemStackHandler.java:206) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23178%23185!/:?] {re:classloading}
 	at net.minecraftforge.items.ItemStackHandler.getStackInSlot(ItemStackHandler.java:58) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23178%23185!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.CardZone.syncEntitiesWithItem(CardZone.java:70) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramZone.syncEntitiesWithItem(CardZone.java:70) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$tick$3(HologramProjectorEntity.java:319) ~[%23184!/:?] {re:classloading}
 	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.tick(HologramProjectorEntity.java:319) ~[%23184!/:?] {re:classloading}

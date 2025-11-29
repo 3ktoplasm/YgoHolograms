@@ -1,10 +1,10 @@
 package com.ektoplasm.ygoholograms.screen;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
-import com.ektoplasm.ygoholograms.block.entity.FieldZone;
+import com.ektoplasm.ygoholograms.block.entity.FieldHologramZone;
 import com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity;
-import com.ektoplasm.ygoholograms.block.entity.MonsterZone;
-import com.ektoplasm.ygoholograms.block.entity.SpellTrapZone;
+import com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone;
+import com.ektoplasm.ygoholograms.block.entity.SpellTrapHologramZone;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -21,7 +21,7 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
 
     private final HologramProjectorEntity blockEntity;
     private final Level level;
-    private ArrayList<ScreenCardZone> screenZones;
+    private ArrayList<ScreenZone> screenZones;
 
     public HologramProjectorMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
         this(id, inv, inv.player.level.getBlockEntity(extraData.readBlockPos()));
@@ -38,20 +38,20 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
         // Calculate positions of each zone on the menu and create associated buttons
         screenZones = new ArrayList<>(getBlockEntity().getZones().size());
         blockEntity.getZones().forEach(zone -> {
-            if (zone instanceof MonsterZone monsterZone) {
+            if (zone instanceof MonsterHologramZone monsterZone) {
                 int xSlot = 80 + 18 * (zone.getZoneId() - 2);
                 int ySlot = 36;
-                ScreenMonsterZone screenZone = new ScreenMonsterZone(monsterZone, xSlot, ySlot);
+                MonsterScreenZone screenZone = new MonsterScreenZone(monsterZone, xSlot, ySlot, getBlockEntity().getBlockPos());
                 screenZones.add(screenZone);
-            } else if (zone instanceof SpellTrapZone stZone) {
+            } else if (zone instanceof SpellTrapHologramZone stZone) {
                 int xSlot = 80 + 18 * (stZone.getZoneId() - 7);
                 int ySlot = 54;
-                ScreenSpellTrapZone screenZone = new ScreenSpellTrapZone(stZone, xSlot, ySlot);
+                SpellTrapScreenZone screenZone = new SpellTrapScreenZone(stZone, xSlot, ySlot, getBlockEntity().getBlockPos());
                 screenZones.add(screenZone);
-            } else if (zone instanceof FieldZone fieldZone) {
+            } else if (zone instanceof FieldHologramZone fieldZone) {
                 int xSlot = 80 + 18 * (-3);
                 int ySlot = 36;
-                ScreenFieldZone screenZone = new ScreenFieldZone(fieldZone, xSlot, ySlot);
+                FieldScreenZone screenZone = new FieldScreenZone(fieldZone, xSlot, ySlot, getBlockEntity().getBlockPos());
                 screenZones.add(screenZone);
             }
         });
@@ -68,7 +68,7 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
         return this.blockEntity;
     }
 
-    public ArrayList<ScreenCardZone> getScreenZones() {
+    public ArrayList<ScreenZone> getScreenZones() {
         return this.screenZones;
     }
 

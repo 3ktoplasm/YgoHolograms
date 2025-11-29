@@ -7,19 +7,20 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
 
-public class MonsterZone extends CardZone {
+public class MonsterHologramZone extends HologramZone {
 
     private boolean isMonsterSpawned = false;
     private UUID monsterUUID = null;
 
-    public MonsterZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity) {
-        super(zoneId, pos, blockEntity);
+    public MonsterHologramZone(byte zoneId, BlockPos pos, float yRot) {
+        super(zoneId, pos, yRot);
         this.setBattlePosition(BattlePosition.DOWN_DEFENSE);
     }
 
@@ -35,7 +36,6 @@ public class MonsterZone extends CardZone {
     public void setMonsterSpawned(boolean monsterSpawned) {
         isMonsterSpawned = monsterSpawned;
         if (monsterSpawned) setSummoned(true);
-        this.blockEntity.setChanged();
     }
 
     public UUID getMonsterUUID() {
@@ -44,38 +44,33 @@ public class MonsterZone extends CardZone {
 
     public void setMonsterUUID(UUID monsterUUID) {
         this.monsterUUID = monsterUUID;
-        this.blockEntity.setChanged();
     }
 
     @Override
-    public void setBattlePosition(BattlePosition battlePosition) {
+    public void updateEntitiesAndSetBattlePosition(ServerLevel serverLevel, BattlePosition battlePosition, ItemStack itemStack) {
         BattlePosition prevBattlePosition = this.battlePosition;
-        this.battlePosition = battlePosition;
-        this.blockEntity.setChanged();
-        if (blockEntity.getLevel() != null && !blockEntity.getLevel().isClientSide()) {
-            ServerLevel serverLevel = (ServerLevel) blockEntity.getLevel();
-            Entity card;
-            if ((card = serverLevel.getEntity(getCardUUID())) != null) {
-                if (prevBattlePosition.isFaceUp() && battlePosition.isFaceDown()) {
-                    if (isMonsterSpawned()) {
-                        Entity monster;
-                        if ((monster = serverLevel.getEntity(getMonsterUUID())) != null) {
-                            monster.remove(Entity.RemovalReason.DISCARDED);
-                        }
-                        setMonsterSpawned(false);
+        setBattlePosition(battlePosition);
+        Entity card;
+        if ((card = serverLevel.getEntity(getCardUUID())) != null) {
+            if (prevBattlePosition.isFaceUp() && battlePosition.isFaceDown()) {
+                if (isMonsterSpawned()) {
+                    Entity monster;
+                    if ((monster = serverLevel.getEntity(getMonsterUUID())) != null) {
+                        monster.remove(Entity.RemovalReason.DISCARDED);
                     }
-                    card.remove(Entity.RemovalReason.DISCARDED);
-                    setSummoned(false);
-                } else if (prevBattlePosition.isFaceDown() && battlePosition.isFaceUp()) {
-                    card.remove(Entity.RemovalReason.DISCARDED);
-                    setSummoned(false);
+                    setMonsterSpawned(false);
                 }
-                syncEntitiesWithItem(serverLevel);
-                if (isSummoned()) {
-                    card.setYRot(getCardYRot());
-                    card.setYHeadRot(getCardYRot());
-                    card.setYBodyRot(getCardYRot());
-                }
+                card.remove(Entity.RemovalReason.DISCARDED);
+                setSummoned(false);
+            } else if (prevBattlePosition.isFaceDown() && battlePosition.isFaceUp()) {
+                card.remove(Entity.RemovalReason.DISCARDED);
+                setSummoned(false);
+            }
+            updateEntitiesWithItem(serverLevel, itemStack);
+            if (isSummoned()) {
+                card.setYRot(getCardYRot());
+                card.setYHeadRot(getCardYRot());
+                card.setYBodyRot(getCardYRot());
             }
         }
     }

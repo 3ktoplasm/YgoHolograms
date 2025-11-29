@@ -1,11 +1,12 @@
 package com.ektoplasm.ygoholograms.screen;
 
 import com.ektoplasm.ygoholograms.block.entity.BattlePosition;
-import com.ektoplasm.ygoholograms.block.entity.SpellTrapZone;
+import com.ektoplasm.ygoholograms.block.entity.SpellTrapHologramZone;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.core.BlockPos;
 
-public class ScreenSpellTrapZone extends ScreenCardZone{
+public class SpellTrapScreenZone extends ScreenZone {
     public int xUpButton;
     public int yUpButton;
     public int xDownButton;
@@ -14,8 +15,8 @@ public class ScreenSpellTrapZone extends ScreenCardZone{
     public ImageButton upButton;
     public ImageButton downButton;
 
-    public ScreenSpellTrapZone(SpellTrapZone zone, int xSlot, int ySlot) {
-        super(zone, xSlot, ySlot);
+    public SpellTrapScreenZone(SpellTrapHologramZone zone, int xSlot, int ySlot, BlockPos blockEntityPos) {
+        super(zone, xSlot, ySlot, blockEntityPos);
         xUpButton = xSlot - 1;
         yUpButton = ySlot + 18;
         xDownButton = xSlot + 8;
@@ -24,10 +25,13 @@ public class ScreenSpellTrapZone extends ScreenCardZone{
 
     @Override
     public void onButtonClicked(Button button) {
+        BattlePosition battlePosition = BattlePosition.DOWN_ATTACK;
         if (button == upButton) {
-            zone.setAndSyncBattlePosition(BattlePosition.UP_ATTACK);
+            battlePosition = BattlePosition.UP_ATTACK;
         } else if (button == downButton) {
-            zone.setAndSyncBattlePosition(BattlePosition.DOWN_ATTACK);
+            battlePosition = BattlePosition.DOWN_ATTACK;
         }
+        zone.setBattlePosition(battlePosition);
+        syncBattlePosition(battlePosition);
     }
 }

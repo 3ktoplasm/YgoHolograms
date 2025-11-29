@@ -6,33 +6,30 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
 
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
 
 
-public class SpellTrapZone extends CardZone {
+public class SpellTrapHologramZone extends HologramZone {
 
 
-    public SpellTrapZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity) {
-        super(zoneId, pos, blockEntity);
+    public SpellTrapHologramZone(byte zoneId, BlockPos pos, float yRot) {
+        super(zoneId, pos, yRot);
         this.setBattlePosition(BattlePosition.DOWN_ATTACK);
     }
 
     @Override
-    public void setBattlePosition(BattlePosition battlePosition) {
+    public void updateEntitiesAndSetBattlePosition(ServerLevel serverLevel, BattlePosition battlePosition, ItemStack itemStack) {
         BattlePosition prevBattlePosition = this.battlePosition;
-        this.battlePosition = battlePosition;
-        this.blockEntity.setChanged();
-        if (blockEntity.getLevel() != null && !blockEntity.getLevel().isClientSide()) {
-            ServerLevel serverLevel = (ServerLevel) blockEntity.getLevel();
-            Entity card;
-            if ((card = serverLevel.getEntity(getCardUUID())) != null) {
-                if ((prevBattlePosition.isFaceUp() && battlePosition.isFaceDown()) || (prevBattlePosition.isFaceDown() && battlePosition.isFaceUp())) {
-                    card.remove(Entity.RemovalReason.DISCARDED);
-                    setSummoned(false);
-                }
-                syncEntitiesWithItem(serverLevel);
+        setBattlePosition(battlePosition);
+        Entity card;
+        if ((card = serverLevel.getEntity(getCardUUID())) != null) {
+            if ((prevBattlePosition.isFaceUp() && battlePosition.isFaceDown()) || (prevBattlePosition.isFaceDown() && battlePosition.isFaceUp())) {
+                card.remove(Entity.RemovalReason.DISCARDED);
+                setSummoned(false);
             }
+            updateEntitiesWithItem(serverLevel, itemStack);
         }
     }
 

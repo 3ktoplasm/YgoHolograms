@@ -13,9 +13,9 @@ java.lang.IllegalArgumentException: Unregistered serializer com.ektoplasm.ygohol
 	at com.ektoplasm.ygoholograms.entity.custom.HologramEntity.<init>(HologramEntity.java:23) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity.<init>(CardHologramEntity.java:21) ~[%23184!/:?] {re:classloading}
 	at net.minecraft.world.entity.EntityType.create(EntityType.java:472) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.MonsterZone.spawnHere(MonsterZone.java:177) ~[%23184!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.MonsterZone.spawnEntities(MonsterZone.java:161) ~[%23184!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.CardZone.syncEntitiesWithItem(CardZone.java:102) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone.spawnHere(MonsterZone.java:177) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone.spawnEntities(MonsterZone.java:161) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramZone.syncEntitiesWithItem(CardZone.java:102) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$tick$4(HologramProjectorEntity.java:146) ~[%23184!/:?] {re:classloading}
 	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.tick(HologramProjectorEntity.java:146) ~[%23184!/:?] {re:classloading}
@@ -48,9 +48,9 @@ Stacktrace:
 	at com.ektoplasm.ygoholograms.entity.custom.HologramEntity.<init>(HologramEntity.java:23) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity.<init>(CardHologramEntity.java:21) ~[%23184!/:?] {re:classloading}
 	at net.minecraft.world.entity.EntityType.create(EntityType.java:472) ~[forge-1.19.2-43.5.0_mapped_parchment_2022.11.27-1.19.2-recomp.jar%23179!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.MonsterZone.spawnHere(MonsterZone.java:177) ~[%23184!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.MonsterZone.spawnEntities(MonsterZone.java:161) ~[%23184!/:?] {re:classloading}
-	at com.ektoplasm.ygoholograms.block.entity.CardZone.syncEntitiesWithItem(CardZone.java:102) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone.spawnHere(MonsterZone.java:177) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone.spawnEntities(MonsterZone.java:161) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramZone.syncEntitiesWithItem(CardZone.java:102) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$tick$4(HologramProjectorEntity.java:146) ~[%23184!/:?] {re:classloading}
 	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.tick(HologramProjectorEntity.java:146) ~[%23184!/:?] {re:classloading}

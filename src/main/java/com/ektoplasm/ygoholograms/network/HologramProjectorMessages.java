@@ -4,6 +4,7 @@ import com.ektoplasm.ygoholograms.block.entity.BattlePosition;
 import com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.network.NetworkEvent;
 
@@ -39,9 +40,10 @@ public class HologramProjectorMessages {
             NetworkEvent.Context context = ctx.get();
             context.enqueueWork(() -> {
                 final BlockEntity blockentity = context.getSender().level.getBlockEntity(msg.hologramProjectorPos);
-                if (blockentity instanceof HologramProjectorEntity) {
-                    HologramProjectorEntity HPEntity = (HologramProjectorEntity) blockentity;
-                    HPEntity.getZones().get(msg.zoneId).setBattlePosition(msg.battlePosition);
+                if (blockentity instanceof HologramProjectorEntity HPEntity && HPEntity.getLevel() != null && !HPEntity.getLevel().isClientSide()) {
+                    ServerLevel serverLevel = (ServerLevel) HPEntity.getLevel();
+                    HPEntity.getZones().get(msg.zoneId).updateEntitiesAndSetBattlePosition(serverLevel, msg.battlePosition, HPEntity.getItemHandler().getStackInSlot(msg.zoneId));
+                    HPEntity.setChanged();
                 }
             });
             context.setPacketHandled(true);

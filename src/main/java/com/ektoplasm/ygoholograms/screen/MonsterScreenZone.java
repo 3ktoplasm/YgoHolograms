@@ -1,11 +1,12 @@
 package com.ektoplasm.ygoholograms.screen;
 
 import com.ektoplasm.ygoholograms.block.entity.BattlePosition;
-import com.ektoplasm.ygoholograms.block.entity.MonsterZone;
+import com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.core.BlockPos;
 
-public class ScreenMonsterZone extends ScreenCardZone{
+public class MonsterScreenZone extends ScreenZone {
     public int xUpAtkButton;
     public int yUpAtkButton;
     public int xUpDefButton;
@@ -20,8 +21,8 @@ public class ScreenMonsterZone extends ScreenCardZone{
     public ImageButton downAtkButton;
     public ImageButton downDefButton;
 
-    public ScreenMonsterZone(MonsterZone zone, int xSlot, int ySlot) {
-        super(zone, xSlot, ySlot);
+    public MonsterScreenZone(MonsterHologramZone zone, int xSlot, int ySlot, BlockPos blockEntityPos) {
+        super(zone, xSlot, ySlot, blockEntityPos);
         xUpAtkButton = xSlot - 1;
         yUpAtkButton = ySlot - 11;
         xUpDefButton = xSlot + 8;
@@ -34,14 +35,17 @@ public class ScreenMonsterZone extends ScreenCardZone{
 
     @Override
     public void onButtonClicked(Button button) {
+        BattlePosition battlePosition = BattlePosition.DOWN_ATTACK;
         if (button == upAtkButton) {
-            zone.setAndSyncBattlePosition(BattlePosition.UP_ATTACK);
+            battlePosition = BattlePosition.UP_ATTACK;
         } else if (button == upDefButton) {
-            zone.setAndSyncBattlePosition(BattlePosition.UP_DEFENSE);
+            battlePosition = BattlePosition.UP_DEFENSE;
         } else if (button == downAtkButton) {
-            zone.setAndSyncBattlePosition(BattlePosition.DOWN_ATTACK);
+            battlePosition = BattlePosition.DOWN_ATTACK;
         } else if (button == downDefButton) {
-            zone.setAndSyncBattlePosition(BattlePosition.DOWN_DEFENSE);
+            battlePosition = BattlePosition.DOWN_DEFENSE;
         }
+        zone.setBattlePosition(battlePosition);
+        syncBattlePosition(battlePosition);
     }
 }

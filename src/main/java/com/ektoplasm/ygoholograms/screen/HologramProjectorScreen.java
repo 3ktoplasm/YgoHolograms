@@ -35,16 +35,16 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
     protected void init() {
         super.init();
         getMenu().getScreenZones().forEach(screenZone -> {
-            if (screenZone instanceof ScreenMonsterZone screenMonsterZone) {
-                screenMonsterZone.upAtkButton = new ImageButton(this.leftPos + screenMonsterZone.xUpAtkButton, this.topPos + screenMonsterZone.yUpAtkButton, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, screenZone::onButtonClicked);
-                this.addRenderableWidget(screenMonsterZone.upAtkButton);
-                screenMonsterZone.upDefButton = new ImageButton(this.leftPos + screenMonsterZone.xUpDefButton, this.topPos + screenMonsterZone.yUpDefButton, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, screenZone::onButtonClicked);
-                this.addRenderableWidget(screenMonsterZone.upDefButton);
-                screenMonsterZone.downAtkButton = new ImageButton(this.leftPos + screenMonsterZone.xDownAtkButton, this.topPos + screenMonsterZone.yDownAtkButton, 9, 9, 0, 0, -1, DOWN_ATK_ICON, 9, 9, screenZone::onButtonClicked);
-                this.addRenderableWidget(screenMonsterZone.downAtkButton);
-                screenMonsterZone.downDefButton = new ImageButton(this.leftPos + screenMonsterZone.xDownDefButton, this.topPos + screenMonsterZone.yDownDefButton, 9, 9, 0, 0, -1, DOWN_DEF_ICON, 9, 9, screenZone::onButtonClicked);
-                this.addRenderableWidget(screenMonsterZone.downDefButton);
-            } else if (screenZone instanceof ScreenSpellTrapZone screenSTZone) {
+            if (screenZone instanceof MonsterScreenZone monsterScreenZone) {
+                monsterScreenZone.upAtkButton = new ImageButton(this.leftPos + monsterScreenZone.xUpAtkButton, this.topPos + monsterScreenZone.yUpAtkButton, 9, 9, 0, 0, -1, UP_ATK_ICON, 9, 9, screenZone::onButtonClicked);
+                this.addRenderableWidget(monsterScreenZone.upAtkButton);
+                monsterScreenZone.upDefButton = new ImageButton(this.leftPos + monsterScreenZone.xUpDefButton, this.topPos + monsterScreenZone.yUpDefButton, 9, 9, 0, 0, -1, UP_DEF_ICON, 9, 9, screenZone::onButtonClicked);
+                this.addRenderableWidget(monsterScreenZone.upDefButton);
+                monsterScreenZone.downAtkButton = new ImageButton(this.leftPos + monsterScreenZone.xDownAtkButton, this.topPos + monsterScreenZone.yDownAtkButton, 9, 9, 0, 0, -1, DOWN_ATK_ICON, 9, 9, screenZone::onButtonClicked);
+                this.addRenderableWidget(monsterScreenZone.downAtkButton);
+                monsterScreenZone.downDefButton = new ImageButton(this.leftPos + monsterScreenZone.xDownDefButton, this.topPos + monsterScreenZone.yDownDefButton, 9, 9, 0, 0, -1, DOWN_DEF_ICON, 9, 9, screenZone::onButtonClicked);
+                this.addRenderableWidget(monsterScreenZone.downDefButton);
+            } else if (screenZone instanceof SpellTrapScreenZone screenSTZone) {
                 screenSTZone.upButton = new ImageButton(this.leftPos + screenSTZone.xUpButton, this.topPos + screenSTZone.yUpButton, 9, 9, 0, 0, -1, ST_UP_ICON, 9, 9, screenZone::onButtonClicked);
                 this.addRenderableWidget(screenSTZone.upButton);
                 screenSTZone.downButton = new ImageButton(this.leftPos + screenSTZone.xDownButton, this.topPos + screenSTZone.yDownButton, 9, 9, 0, 0, -1, DOWN_ATK_ICON, 9, 9, screenZone::onButtonClicked);
@@ -63,18 +63,18 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
 
         this.blit(pPoseStack, x, y, 0, 0, imageWidth, imageHeight);
         getMenu().getScreenZones().forEach(screenZone -> {
-            if (screenZone instanceof ScreenMonsterZone screenMonsterZone) {
-                switch (screenMonsterZone.getZone().getBattlePosition()) {
+            if (screenZone instanceof MonsterScreenZone monsterScreenZone) {
+                switch (monsterScreenZone.getZone().getBattlePosition()) {
                     case UP_ATTACK ->
-                            this.blit(pPoseStack, x + screenMonsterZone.xUpAtkButton, y + screenMonsterZone.yUpAtkButton, 176, 0, 9, 9);
+                            this.blit(pPoseStack, x + monsterScreenZone.xUpAtkButton, y + monsterScreenZone.yUpAtkButton, 176, 0, 9, 9);
                     case UP_DEFENSE ->
-                            this.blit(pPoseStack, x + screenMonsterZone.xUpDefButton, y + screenMonsterZone.yUpDefButton, 176, 0, 9, 9);
+                            this.blit(pPoseStack, x + monsterScreenZone.xUpDefButton, y + monsterScreenZone.yUpDefButton, 176, 0, 9, 9);
                     case DOWN_ATTACK ->
-                            this.blit(pPoseStack, x + screenMonsterZone.xDownAtkButton, y + screenMonsterZone.yDownAtkButton, 176, 0, 9, 9);
+                            this.blit(pPoseStack, x + monsterScreenZone.xDownAtkButton, y + monsterScreenZone.yDownAtkButton, 176, 0, 9, 9);
                     case DOWN_DEFENSE ->
-                            this.blit(pPoseStack, x + screenMonsterZone.xDownDefButton, y + screenMonsterZone.yDownDefButton, 176, 0, 9, 9);
+                            this.blit(pPoseStack, x + monsterScreenZone.xDownDefButton, y + monsterScreenZone.yDownDefButton, 176, 0, 9, 9);
                 }
-            } else if (screenZone instanceof ScreenSpellTrapZone screenSTZone) {
+            } else if (screenZone instanceof SpellTrapScreenZone screenSTZone) {
                 if (screenSTZone.getZone().getBattlePosition().isFaceUp()) {
                     this.blit(pPoseStack, x + screenSTZone.xUpButton, y + screenSTZone.yUpButton, 176, 0, 9, 9);
                 } else {

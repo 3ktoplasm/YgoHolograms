@@ -1,5 +1,7 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
+import com.ektoplasm.ygoholograms.YGOHolograms;
+import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +26,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -44,11 +47,11 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         return itemHandler;
     }
 
-    private ArrayList<CardZone> zones;
+    private ArrayList<HologramZone> zones;
 
     private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
 
-    public ArrayList<CardZone> getZones() {
+    public ArrayList<HologramZone> getZones() {
         return zones;
     }
 
@@ -60,20 +63,22 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         Vec3i lateralDisplacement;
         zones = new ArrayList<>(11);
         // Add Monster zones
-        for (int i = 0; i < 5; i++) {
+        for (byte i = 0; i < 5; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-2)); // Shift hologram laterally according to the zone index
-            zones.add(i, new MonsterZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), this));
+            byte finalI = i;
+            zones.add(i, new MonsterHologramZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), getBlockState().getValue(FACING).toYRot()));
         }
         // Add Spell&Trap zones
         frontalDisplacement = facingDirection.getNormal().multiply(3);
-        for (int i = 5; i < 10; i++) {
+        for (byte i = 5; i < 10; i++) {
+            byte finalI = i;
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-7)); // Shift hologram laterally according to the zone index
-            zones.add(i, new SpellTrapZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), this));
+            zones.add(i, new SpellTrapHologramZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), getBlockState().getValue(FACING).toYRot()));
         }
         // Add Field zone
         frontalDisplacement = facingDirection.getNormal().multiply(9);
         lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (-3));
-        zones.add(10, new FieldZone(10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), this));
+        zones.add(10, new FieldHologramZone((byte) 10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), getBlockState().getValue(FACING).getClockWise().toYRot()));
     }
 
     @Override
@@ -145,7 +150,10 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         if (level.isClientSide()) {
             blockEntity.zones.forEach(zone -> {});
         } else {
-            blockEntity.zones.forEach(zone -> zone.syncEntitiesWithItem((ServerLevel) level));
+            blockEntity.zones.forEach(zone -> {
+                if (zone.updateEntitiesWithItem((ServerLevel) level, blockEntity.getItemHandler().getStackInSlot(zone.getZoneId())))
+                    blockEntity.setChanged();
+            });
         }
     }
 }

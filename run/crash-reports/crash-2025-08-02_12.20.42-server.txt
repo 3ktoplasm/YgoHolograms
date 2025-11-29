@@ -5,7 +5,7 @@ Time: 2025-08-02 12:20:42
 Description: Exception ticking world
 
 java.lang.NullPointerException: Cannot invoke "com.ektoplasm.ygoholograms.block.entity.BattlePosition.ordinal()" because "this.battlePosition" is null
-	at com.ektoplasm.ygoholograms.block.entity.CardZone.saveAdditional(CardZone.java:122) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramZone.saveAdditional(CardZone.java:122) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$saveAdditional$1(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}
 	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.saveAdditional(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}
@@ -37,9 +37,9 @@ A detailed walkthrough of the error, its code path and all known details is as f
 Thread: Server thread
 Suspected Mod: 
 	YGO Holograms (ygoholograms), Version: 1.19.2-0.5
-		at TRANSFORMER/ygoholograms@1.19.2-0.5/com.ektoplasm.ygoholograms.block.entity.CardZone.saveAdditional(CardZone.java:122)
+		at TRANSFORMER/ygoholograms@1.19.2-0.5/com.ektoplasm.ygoholograms.block.entity.HologramZone.saveAdditional(CardZone.java:122)
 Stacktrace:
-	at com.ektoplasm.ygoholograms.block.entity.CardZone.saveAdditional(CardZone.java:122) ~[%23184!/:?] {re:classloading}
+	at com.ektoplasm.ygoholograms.block.entity.HologramZone.saveAdditional(CardZone.java:122) ~[%23184!/:?] {re:classloading}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.lambda$saveAdditional$1(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}
 	at java.util.ArrayList.forEach(ArrayList.java:1511) ~[?:?] {}
 	at com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity.saveAdditional(HologramProjectorEntity.java:117) ~[%23184!/:?] {re:classloading}

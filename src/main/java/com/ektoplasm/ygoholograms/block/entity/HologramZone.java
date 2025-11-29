@@ -1,8 +1,6 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
-import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.CardItem;
 import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
@@ -14,19 +12,16 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
-import static com.ektoplasm.ygoholograms.block.custom.HologramProjector.FACING;
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.TRAP_CARD;
 
-public abstract class CardZone {
-    protected int zoneId;
+public abstract class HologramZone {
+    protected final byte zoneId;
     protected BlockPos pos;
-    protected HologramProjectorEntity blockEntity;
     protected float yRot;
 
     protected boolean isSummoned = false;
@@ -64,24 +59,21 @@ public abstract class CardZone {
         return cardEntityType;
     }
 
-    public CardZone(int zoneId, BlockPos pos, HologramProjectorEntity blockEntity) {//, int xSlot, int ySlot) {
+    public HologramZone(byte zoneId, BlockPos pos, float yRot) {
         this.zoneId = zoneId;
         this.pos = pos;
-        this.blockEntity = blockEntity;
-        this.yRot = blockEntity.getBlockState().getValue(FACING).toYRot();
+        this.yRot = yRot;
     }
 
     public BattlePosition getBattlePosition() {
         return battlePosition;
     }
 
-    public abstract void setBattlePosition(BattlePosition battlePosition);
-
-    public void setAndSyncBattlePosition(BattlePosition battlePosition) {
-        setBattlePosition(battlePosition);
-        YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
-                new HologramProjectorMessages.ChangeBattlePosition(blockEntity.getBlockPos(), zoneId, battlePosition));
+    public void setBattlePosition(BattlePosition battlePosition) {
+        this.battlePosition = battlePosition;
     }
+
+    public abstract void updateEntitiesAndSetBattlePosition(ServerLevel serverLevel, BattlePosition battlePosition, ItemStack itemStack);
 
     public boolean isSummoned() {
         return isSummoned;
@@ -89,7 +81,6 @@ public abstract class CardZone {
 
     public void setSummoned(boolean summoned) {
         isSummoned = summoned;
-        this.blockEntity.setChanged();
     }
 
     public int getZoneId() {
@@ -102,7 +93,6 @@ public abstract class CardZone {
 
     public void setCardUUID(UUID cardUUID) {
         this.cardUUID = cardUUID;
-        this.blockEntity.setChanged();
     }
 
     public BlockPos getPos() {
@@ -128,27 +118,32 @@ public abstract class CardZone {
         }
     }
 
-    public void syncEntitiesWithItem(ServerLevel level) {
-        ItemStack itemstack = blockEntity.getItemHandler().getStackInSlot(this.zoneId);
+    // Return true if this function actually changed something
+    public boolean updateEntitiesWithItem(ServerLevel serverLevel, ItemStack itemstack) {
+//        ItemStack itemstack = blockEntity.getItemHandler().getStackInSlot(this.zoneId);
         if (!isSummoned) {
             if (itemstack.getItem() instanceof CardItem item) {
                 CardHolder holder = item.getCardHolder(itemstack);
-                spawnEntities(level, holder);
+                spawnEntities(serverLevel, holder);
                 cardHolderId = holder.getCard().getId();
+                return true;
             }
         } else {
             if (itemstack.isEmpty()) {
-                killEntities(level);
+                killEntities(serverLevel);
+                return true;
             } else if (itemstack.getItem() instanceof CardItem item) {
                 CardHolder holder = item.getCardHolder(itemstack);
                 // If entities are already summoned but the card item has changed, update entities
                 if (cardHolderId != holder.getCard().getId()) {
-                    killEntities(level);
-                    spawnEntities(level, holder);
+                    killEntities(serverLevel);
+                    spawnEntities(serverLevel, holder);
                     cardHolderId = holder.getCard().getId();
+                    return true;
                 }
             }
         }
+        return false;
     }
 
     public void killEntities(ServerLevel level) {
@@ -164,7 +159,7 @@ public abstract class CardZone {
     public <T extends Entity> T spawnHere(EntityType<T> entityType, ServerLevel level, float yRot, float xRot) {
         T entity = entityType.create(level);
         if (entity != null) {
-            entity.moveTo(pos, yRot, xRot);
+            entity.moveTo(getPos(), yRot, xRot);
             if (entity instanceof Mob mob) {
                 mob.yHeadRot = mob.getYRot();
                 mob.yBodyRot = mob.getYRot();
