@@ -64,18 +64,18 @@ public class HologramProjectorScreen extends AbstractContainerScreen<HologramPro
         this.blit(pPoseStack, x, y, 0, 0, imageWidth, imageHeight);
         getMenu().getScreenZones().forEach(screenZone -> {
             if (screenZone instanceof MonsterScreenZone monsterScreenZone) {
-                switch (monsterScreenZone.getZone().getBattlePosition()) {
-                    case UP_ATTACK ->
+                switch (monsterScreenZone.getZone().getCardPosition()) {
+                    case ATK ->
                             this.blit(pPoseStack, x + monsterScreenZone.xUpAtkButton, y + monsterScreenZone.yUpAtkButton, 176, 0, 9, 9);
-                    case UP_DEFENSE ->
+                    case DEF ->
                             this.blit(pPoseStack, x + monsterScreenZone.xUpDefButton, y + monsterScreenZone.yUpDefButton, 176, 0, 9, 9);
-                    case DOWN_ATTACK ->
+                    case FD ->
                             this.blit(pPoseStack, x + monsterScreenZone.xDownAtkButton, y + monsterScreenZone.yDownAtkButton, 176, 0, 9, 9);
-                    case DOWN_DEFENSE ->
+                    case SET ->
                             this.blit(pPoseStack, x + monsterScreenZone.xDownDefButton, y + monsterScreenZone.yDownDefButton, 176, 0, 9, 9);
                 }
             } else if (screenZone instanceof SpellTrapScreenZone screenSTZone) {
-                if (screenSTZone.getZone().getBattlePosition().isFaceUp()) {
+                if (screenSTZone.getZone().getCardPosition().isFaceUp) {
                     this.blit(pPoseStack, x + screenSTZone.xUpButton, y + screenSTZone.yUpButton, 176, 0, 9, 9);
                 } else {
                     this.blit(pPoseStack, x + screenSTZone.xDownButton, y + screenSTZone.yDownButton, 176, 0, 9, 9);

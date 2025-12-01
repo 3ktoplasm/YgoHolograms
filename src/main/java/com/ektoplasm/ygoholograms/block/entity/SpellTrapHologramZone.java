@@ -2,11 +2,11 @@ package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import de.cas_ual_ty.ydm.card.CardHolder;
+import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.ItemStack;
 
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
 
@@ -16,26 +16,26 @@ public class SpellTrapHologramZone extends HologramZone {
 
     public SpellTrapHologramZone(byte zoneId, BlockPos pos, float yRot) {
         super(zoneId, pos, yRot);
-        this.setBattlePosition(BattlePosition.DOWN_ATTACK);
+        this.setCardPosition(CardPosition.FD);
     }
 
     @Override
-    public void updateEntitiesAndSetBattlePosition(ServerLevel serverLevel, BattlePosition battlePosition, ItemStack itemStack) {
-        BattlePosition prevBattlePosition = this.battlePosition;
-        setBattlePosition(battlePosition);
+    public void updateEntitiesAndSetCardPosition(ServerLevel serverLevel, CardPosition cardPosition, CardHolder holder) {
+        CardPosition prevBattlePosition = this.cardPosition;
+        setCardPosition(cardPosition);
         Entity card;
         if ((card = serverLevel.getEntity(getCardUUID())) != null) {
-            if ((prevBattlePosition.isFaceUp() && battlePosition.isFaceDown()) || (prevBattlePosition.isFaceDown() && battlePosition.isFaceUp())) {
+            if ((prevBattlePosition.isFaceUp && !cardPosition.isFaceUp) || (!prevBattlePosition.isFaceUp && cardPosition.isFaceUp)) {
                 card.remove(Entity.RemovalReason.DISCARDED);
                 setSummoned(false);
             }
-            updateEntitiesWithItem(serverLevel, itemStack);
+            updateEntitiesWithItem(serverLevel, holder);
         }
     }
 
     @Override
     public void spawnEntities(ServerLevel level, CardHolder holder) {
-        if (getBattlePosition().isFaceUp()) {
+        if (getCardPosition().isFaceUp) {
             EntityType<CardHologramEntity> cardEntityType = VerticalCardEntityTypeFromHolder(holder);
             CardHologramEntity cardEntity = spawnHere(cardEntityType, level, yRot, 0.0f);
             cardEntity.setHolder(holder);

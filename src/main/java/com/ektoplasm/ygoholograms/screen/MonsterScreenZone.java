@@ -1,7 +1,7 @@
 package com.ektoplasm.ygoholograms.screen;
 
-import com.ektoplasm.ygoholograms.block.entity.BattlePosition;
 import com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone;
+import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.core.BlockPos;
@@ -35,17 +35,17 @@ public class MonsterScreenZone extends ScreenZone {
 
     @Override
     public void onButtonClicked(Button button) {
-        BattlePosition battlePosition = BattlePosition.DOWN_ATTACK;
+        CardPosition cardPosition = CardPosition.FD;
         if (button == upAtkButton) {
-            battlePosition = BattlePosition.UP_ATTACK;
+            cardPosition = CardPosition.ATK;
         } else if (button == upDefButton) {
-            battlePosition = BattlePosition.UP_DEFENSE;
+            cardPosition = CardPosition.DEF;
         } else if (button == downAtkButton) {
-            battlePosition = BattlePosition.DOWN_ATTACK;
+            cardPosition = CardPosition.FD;
         } else if (button == downDefButton) {
-            battlePosition = BattlePosition.DOWN_DEFENSE;
+            cardPosition = CardPosition.SET;
         }
-        zone.setBattlePosition(battlePosition);
-        syncBattlePosition(battlePosition);
+        zone.setCardPosition(cardPosition);
+        syncBattlePosition(cardPosition);
     }
 }

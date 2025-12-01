@@ -15,10 +15,15 @@ public class ModMenuTypes {
             DeferredRegister.create(ForgeRegistries.MENU_TYPES, YGOHolograms.MODID);
 
     public static final RegistryObject<MenuType<HologramProjectorMenu>> HOLOGRAM_PROJECTOR_MENU =
-            registerMenuType(HologramProjectorMenu::new, "hologram_projector_menu");
+            registerMenuType("hologram_projector_menu", HologramProjectorMenu::new);
 
-    private static <T extends AbstractContainerMenu> RegistryObject<MenuType<T>> registerMenuType(IContainerFactory<T> factory,
-                                                                                                  String name) {
+//    public static final RegistryObject<MenuType<HoloDuelBlockContainer>> HOLO_DUEL_BLOCK_CONTAINER =
+//            registerMenuType("holo_duel_block_container",
+//                    (IContainerFactory<HoloDuelBlockContainer>) (id, playerInv, extraData) ->
+//                            new HoloDuelBlockContainer(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), id, playerInv, extraData));
+
+
+    private static <T extends AbstractContainerMenu> RegistryObject<MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory) {
         return MENUS.register(name, () -> IForgeMenuType.create(factory));
     }
 

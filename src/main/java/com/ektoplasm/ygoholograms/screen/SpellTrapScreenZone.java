@@ -1,7 +1,7 @@
 package com.ektoplasm.ygoholograms.screen;
 
-import com.ektoplasm.ygoholograms.block.entity.BattlePosition;
 import com.ektoplasm.ygoholograms.block.entity.SpellTrapHologramZone;
+import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.core.BlockPos;
@@ -25,13 +25,13 @@ public class SpellTrapScreenZone extends ScreenZone {
 
     @Override
     public void onButtonClicked(Button button) {
-        BattlePosition battlePosition = BattlePosition.DOWN_ATTACK;
+        CardPosition cardPosition = CardPosition.FD;
         if (button == upButton) {
-            battlePosition = BattlePosition.UP_ATTACK;
+            cardPosition = CardPosition.ATK;
         } else if (button == downButton) {
-            battlePosition = BattlePosition.DOWN_ATTACK;
+            cardPosition = CardPosition.FD;
         }
-        zone.setBattlePosition(battlePosition);
-        syncBattlePosition(battlePosition);
+        zone.setCardPosition(cardPosition);
+        syncBattlePosition(cardPosition);
     }
 }

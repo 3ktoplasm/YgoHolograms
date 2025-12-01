@@ -2,6 +2,8 @@ package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.block.ModBlocks;
+import de.cas_ual_ty.ydm.YdmEntityTypes;
+import de.cas_ual_ty.ydm.YdmTileEntityTypes;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -16,6 +18,11 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("hologram_projector", () ->
             BlockEntityType.Builder.of(HologramProjectorEntity::new,
                     ModBlocks.HOLOGRAM_PROJECTOR.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<HoloDuelTileEntity>> HOLO_DUEL =
+            BLOCK_ENTITIES.register("holo_duel",
+                    () -> BlockEntityType.Builder.of((pos, state) ->
+                            new HoloDuelTileEntity(ModBlockEntities.HOLO_DUEL.get(), pos, state), ModBlocks.HOLO_DUEL_TABLE.get()).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

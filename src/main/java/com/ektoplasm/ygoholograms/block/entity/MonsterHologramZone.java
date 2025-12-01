@@ -2,12 +2,12 @@ package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import de.cas_ual_ty.ydm.card.CardHolder;
+import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -21,7 +21,7 @@ public class MonsterHologramZone extends HologramZone {
 
     public MonsterHologramZone(byte zoneId, BlockPos pos, float yRot) {
         super(zoneId, pos, yRot);
-        this.setBattlePosition(BattlePosition.DOWN_DEFENSE);
+        this.setCardPosition(CardPosition.SET);
     }
 
     public void setSummoned(boolean summoned) {
@@ -47,12 +47,12 @@ public class MonsterHologramZone extends HologramZone {
     }
 
     @Override
-    public void updateEntitiesAndSetBattlePosition(ServerLevel serverLevel, BattlePosition battlePosition, ItemStack itemStack) {
-        BattlePosition prevBattlePosition = this.battlePosition;
-        setBattlePosition(battlePosition);
+    public void updateEntitiesAndSetCardPosition(ServerLevel serverLevel, CardPosition cardPosition, CardHolder holder) {
+        CardPosition prevCardPosition = this.cardPosition;
+        setCardPosition(cardPosition);
         Entity card;
         if ((card = serverLevel.getEntity(getCardUUID())) != null) {
-            if (prevBattlePosition.isFaceUp() && battlePosition.isFaceDown()) {
+            if (prevCardPosition.isFaceUp && !cardPosition.isFaceUp) {
                 if (isMonsterSpawned()) {
                     Entity monster;
                     if ((monster = serverLevel.getEntity(getMonsterUUID())) != null) {
@@ -62,11 +62,11 @@ public class MonsterHologramZone extends HologramZone {
                 }
                 card.remove(Entity.RemovalReason.DISCARDED);
                 setSummoned(false);
-            } else if (prevBattlePosition.isFaceDown() && battlePosition.isFaceUp()) {
+            } else if (!prevCardPosition.isFaceUp && cardPosition.isFaceUp) {
                 card.remove(Entity.RemovalReason.DISCARDED);
                 setSummoned(false);
             }
-            updateEntitiesWithItem(serverLevel, itemStack);
+            updateEntitiesWithItem(serverLevel, holder);
             if (isSummoned()) {
                 card.setYRot(getCardYRot());
                 card.setYHeadRot(getCardYRot());
@@ -85,7 +85,7 @@ public class MonsterHologramZone extends HologramZone {
     }
 
     public float getCardYRot() {
-        return yRot - (battlePosition.isAttack() ? 0.0f : 90.0f);
+        return yRot - (cardPosition.isStraight ? 0.0f : 90.0f);
     }
 
     // This function converts the original name of a card (with uppercase letters, spaces, and special symbols)
@@ -105,7 +105,7 @@ public class MonsterHologramZone extends HologramZone {
     }
 
     public void spawnEntities(ServerLevel level, CardHolder holder) {
-        if (getBattlePosition().isFaceUp()) {
+        if (getCardPosition().isFaceUp) {
             EntityType<CardHologramEntity> cardEntityType = cardEntityTypeFromHolder(holder);
             CardHologramEntity cardEntity = spawnHere(cardEntityType, level, getCardYRot(), 0.0f);
 

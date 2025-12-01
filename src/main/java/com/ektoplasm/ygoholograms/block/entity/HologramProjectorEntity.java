@@ -3,6 +3,8 @@ package com.ektoplasm.ygoholograms.block.entity;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorMenu;
+import de.cas_ual_ty.ydm.card.CardHolder;
+import de.cas_ual_ty.ydm.card.CardItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -18,6 +20,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -65,20 +68,18 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         // Add Monster zones
         for (byte i = 0; i < 5; i++) {
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-2)); // Shift hologram laterally according to the zone index
-            byte finalI = i;
-            zones.add(i, new MonsterHologramZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), getBlockState().getValue(FACING).toYRot()));
+            zones.add(i, new MonsterHologramZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.toYRot()));
         }
         // Add Spell&Trap zones
         frontalDisplacement = facingDirection.getNormal().multiply(3);
         for (byte i = 5; i < 10; i++) {
-            byte finalI = i;
             lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (i-7)); // Shift hologram laterally according to the zone index
-            zones.add(i, new SpellTrapHologramZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), getBlockState().getValue(FACING).toYRot()));
+            zones.add(i, new SpellTrapHologramZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.toYRot()));
         }
         // Add Field zone
         frontalDisplacement = facingDirection.getNormal().multiply(9);
         lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (-3));
-        zones.add(10, new FieldHologramZone((byte) 10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), getBlockState().getValue(FACING).getClockWise().toYRot()));
+        zones.add(10, new FieldHologramZone((byte) 10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.getClockWise().toYRot()));
     }
 
     @Override
@@ -146,13 +147,21 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         Containers.dropContents(this.level, this.worldPosition, inventory);
     }
 
+    public CardHolder getCardHolderFromZoneId(byte zoneId) {
+        ItemStack itemStack = getItemHandler().getStackInSlot(zoneId);
+        if (!itemStack.isEmpty() && itemStack.getItem() instanceof CardItem item) {
+            return item.getCardHolder(itemStack);
+        }
+        return null;
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, HologramProjectorEntity blockEntity) {
-        if (level.isClientSide()) {
-            blockEntity.zones.forEach(zone -> {});
-        } else {
+        if (!level.isClientSide()) {
             blockEntity.zones.forEach(zone -> {
-                if (zone.updateEntitiesWithItem((ServerLevel) level, blockEntity.getItemHandler().getStackInSlot(zone.getZoneId())))
+                CardHolder holder = blockEntity.getCardHolderFromZoneId(zone.getZoneId());
+                if (zone.updateEntitiesWithItem((ServerLevel) level, holder)) {
                     blockEntity.setChanged();
+                }
             });
         }
     }

@@ -2,16 +2,15 @@ package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import de.cas_ual_ty.ydm.card.CardHolder;
-import de.cas_ual_ty.ydm.card.CardItem;
 import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
 import de.cas_ual_ty.ydm.card.properties.MonsterType;
+import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -25,7 +24,7 @@ public abstract class HologramZone {
     protected float yRot;
 
     protected boolean isSummoned = false;
-    protected BattlePosition battlePosition;
+    protected CardPosition cardPosition;
     protected UUID cardUUID = null;
     protected long cardHolderId;
 
@@ -65,15 +64,15 @@ public abstract class HologramZone {
         this.yRot = yRot;
     }
 
-    public BattlePosition getBattlePosition() {
-        return battlePosition;
+    public CardPosition getCardPosition() {
+        return cardPosition;
     }
 
-    public void setBattlePosition(BattlePosition battlePosition) {
-        this.battlePosition = battlePosition;
+    public void setCardPosition(CardPosition cardPosition) {
+        this.cardPosition = cardPosition;
     }
 
-    public abstract void updateEntitiesAndSetBattlePosition(ServerLevel serverLevel, BattlePosition battlePosition, ItemStack itemStack);
+    public abstract void updateEntitiesAndSetCardPosition(ServerLevel serverLevel, CardPosition battlePosition, CardHolder holder);
 
     public boolean isSummoned() {
         return isSummoned;
@@ -83,7 +82,7 @@ public abstract class HologramZone {
         isSummoned = summoned;
     }
 
-    public int getZoneId() {
+    public byte getZoneId() {
         return zoneId;
     }
 
@@ -105,35 +104,32 @@ public abstract class HologramZone {
 
     public void saveAdditional(@NotNull CompoundTag pTag) {
         pTag.putBoolean(zoneId + "isSummoned", isSummoned);
-        pTag.putInt(zoneId + "battlePosition", battlePosition.ordinal());
+        pTag.putByte(zoneId + "cardPosition", cardPosition.getIndex());
         if (isSummoned && cardUUID != null) {
             pTag.putUUID(zoneId + "cardUUID", cardUUID);
         }
     }
     public void load(@NotNull CompoundTag pTag) {
         setSummoned(pTag.getBoolean(zoneId + "isSummoned"));
-        setBattlePosition(BattlePosition.fromOrdinal(pTag.getInt(zoneId + "battlePosition")));
+        setCardPosition(CardPosition.getFromIndex(pTag.getByte(zoneId + "cardPosition")));
         if (isSummoned) {
             setCardUUID(pTag.getUUID(zoneId + "cardUUID"));
         }
     }
 
     // Return true if this function actually changed something
-    public boolean updateEntitiesWithItem(ServerLevel serverLevel, ItemStack itemstack) {
-//        ItemStack itemstack = blockEntity.getItemHandler().getStackInSlot(this.zoneId);
+    public boolean updateEntitiesWithItem(ServerLevel serverLevel, CardHolder holder) {
         if (!isSummoned) {
-            if (itemstack.getItem() instanceof CardItem item) {
-                CardHolder holder = item.getCardHolder(itemstack);
+            if (holder != null) {
                 spawnEntities(serverLevel, holder);
                 cardHolderId = holder.getCard().getId();
                 return true;
             }
         } else {
-            if (itemstack.isEmpty()) {
+            if (holder == null) {
                 killEntities(serverLevel);
                 return true;
-            } else if (itemstack.getItem() instanceof CardItem item) {
-                CardHolder holder = item.getCardHolder(itemstack);
+            } else {
                 // If entities are already summoned but the card item has changed, update entities
                 if (cardHolderId != holder.getCard().getId()) {
                     killEntities(serverLevel);
