@@ -12,11 +12,14 @@ import de.cas_ual_ty.ydm.duel.playfield.DuelCard;
 import de.cas_ual_ty.ydm.duel.playfield.Zone;
 import de.cas_ual_ty.ydm.duel.playfield.ZoneOwner;
 import de.cas_ual_ty.ydm.duel.playfield.ZoneTypes;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -34,6 +37,7 @@ public class HoloDuelTileEntity extends DuelTileEntity { //BlockEntity implement
     public DuelManager duelManager;
     public List<HologramZone> holoZones;
     public List<Byte> matchingZoneIds;
+    public boolean test = false;
 
     public HoloDuelTileEntity(BlockEntityType<? extends HoloDuelTileEntity> tileEntityType, BlockPos pos, BlockState state)
     {
@@ -60,14 +64,14 @@ public class HoloDuelTileEntity extends DuelTileEntity { //BlockEntity implement
         for (Zone zone : duelManager.getPlayField().getZones()) {
             if (zone.getOwner() != ZoneOwner.PLAYER1) continue;
             if (zone.getType() == ZoneTypes.SPELL_TRAP.get()) {
-                Vec3i frontalDisplacement = facingDirection.getNormal().multiply(-6);
+                Vec3i frontalDisplacement = facingDirection.getNormal().multiply(6);
                 Vec3i lateralDisplacement = facingDirection.getCounterClockWise().getNormal().multiply(3 * (stI++ - 2));
                 holoZones.add(new SpellTrapHologramZone(zoneId++, getBlockPos().offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.toYRot()));
                 matchingZoneIds.add(zone.index);
             } else if (zone.getType() == ZoneTypes.MONSTER.get()) {
-                Vec3i frontalDisplacement = facingDirection.getNormal().multiply(-3);
+                Vec3i frontalDisplacement = facingDirection.getNormal().multiply(3);
                 Vec3i lateralDisplacement = facingDirection.getCounterClockWise().getNormal().multiply(3 * (mI++ - 2));
-                holoZones.add(new SpellTrapHologramZone(zoneId++, getBlockPos().offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.toYRot()));
+                holoZones.add(new MonsterHologramZone(zoneId++, getBlockPos().offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.toYRot()));
                 matchingZoneIds.add(zone.index);
             }
         }
@@ -105,17 +109,55 @@ public class HoloDuelTileEntity extends DuelTileEntity { //BlockEntity implement
 
     public static void tick(Level level, BlockPos pos, BlockState state, HoloDuelTileEntity blockEntity) {
         if (!level.isClientSide()) {
+            ServerLevel serverLevel = (ServerLevel) level;
+//            serverLevel.getPlayers(p -> true).forEach(p -> {
+//                        blockEntity.duelManager.getPlayField().getZones().forEach(zone -> {
+//                            p.displayClientMessage(Component.literal(String.valueOf(zone.index)), false);
+//                            zone.cardsList.forEach(c -> {
+//                                p.displayClientMessage(Component.literal(c.getCardHolder().getCard().name), false);
+//                            });
+//                        });
+//                    });
+//            blockEntity.test = !blockEntity.test;
+//            serverLevel.getPlayers(p -> true).forEach(p -> {
+//                p.displayClientMessage(Component.literal(String.valueOf(blockEntity.test)), false);
+//                    });
             blockEntity.getHoloZones().forEach(holoZone -> {
                 byte zoneId = blockEntity.getMatchingZoneIds().get(holoZone.getZoneId());
                 DuelCard duelCard = blockEntity.duelManager.getPlayField().getZones().get(zoneId).getTopCardSafely();
-                CardHolder holder = null;
+                CardHolder holder;
                 if (duelCard != null) {
                     holder = duelCard.getCardHolder();
+                } else {
+                    holder = null;
                 }
+//                serverLevel.getPlayers(p -> true).forEach(p -> {
+//                    p.displayClientMessage(Component.literal(holoZone.getPos().toString()), false);
+//                    p.displayClientMessage(Component.literal(String.valueOf(holoZone.getZoneId())), false);
+//                    p.displayClientMessage(Component.literal(String.valueOf(zoneId)), false);
+//                    p.displayClientMessage(Component.literal(blockEntity.duelManager.getPlayField().getZones().get(zoneId).getType().toString()), false);
+//                    if (duelCard == null)
+//                        p.displayClientMessage(Component.literal("duelCard = null"), false);
+//                    else
+//                        p.displayClientMessage(Component.literal(holder.getCard().name), false);
+//                });
                 if (holoZone.updateEntitiesWithItem((ServerLevel) level, holder)) {
                     blockEntity.setChanged();
                 }
             });
-        }
-    }
+        } else {
+            blockEntity.getHoloZones().forEach(holoZone -> {
+                byte zoneId = blockEntity.getMatchingZoneIds().get(holoZone.getZoneId());
+                DuelCard duelCard = blockEntity.duelManager.getPlayField().getZones().get(zoneId).getTopCardSafely();
+                CardHolder holder;
+                if (duelCard != null) {
+                    holder = duelCard.getCardHolder();
+                    System.out.println(holder.getCard().name);
+                } else {
+                    holder = null;
+                    System.out.println("null");
+                }
+            });
+
+        }}
 }
