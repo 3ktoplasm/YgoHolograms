@@ -20,17 +20,18 @@ public class SpellTrapHologramZone extends HologramZone {
     }
 
     @Override
-    public void updateEntitiesAndSetCardPosition(ServerLevel serverLevel, CardPosition cardPosition, CardHolder holder) {
-        CardPosition prevBattlePosition = this.cardPosition;
+    public boolean updateEntitiesWithCardPosition(ServerLevel serverLevel, CardHolder holder, CardPosition cardPosition) {
+        CardPosition prevCardPosition = this.cardPosition;
         setCardPosition(cardPosition);
         Entity card;
-        if ((card = serverLevel.getEntity(getCardUUID())) != null) {
-            if ((prevBattlePosition.isFaceUp && !cardPosition.isFaceUp) || (!prevBattlePosition.isFaceUp && cardPosition.isFaceUp)) {
+        if (isSummoned && getCardUUID() != null && (card = serverLevel.getEntity(getCardUUID())) != null) {
+            // If the card is flipped
+            if ((prevCardPosition.isFaceUp && !cardPosition.isFaceUp) || (!prevCardPosition.isFaceUp && cardPosition.isFaceUp)) {
                 card.remove(Entity.RemovalReason.DISCARDED);
                 setSummoned(false);
             }
-            updateEntitiesWithItem(serverLevel, holder);
         }
+        return updateEntities(serverLevel, holder);
     }
 
     @Override

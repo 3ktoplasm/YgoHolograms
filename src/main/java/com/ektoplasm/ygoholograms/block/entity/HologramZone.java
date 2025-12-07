@@ -72,8 +72,6 @@ public abstract class HologramZone {
         this.cardPosition = cardPosition;
     }
 
-    public abstract void updateEntitiesAndSetCardPosition(ServerLevel serverLevel, CardPosition battlePosition, CardHolder holder);
-
     public boolean isSummoned() {
         return isSummoned;
     }
@@ -118,8 +116,11 @@ public abstract class HologramZone {
     }
 
     // Return true if this function actually changed something
-    public boolean updateEntitiesWithItem(ServerLevel serverLevel, CardHolder holder) {
-        if (!isSummoned) {
+    public abstract boolean updateEntitiesWithCardPosition(ServerLevel serverLevel, CardHolder holder, CardPosition battlePosition);
+
+    // Return true if this function actually changed something
+    public boolean updateEntities(ServerLevel serverLevel, CardHolder holder) {
+        if (!isSummoned()) {
             if (holder != null) {
                 spawnEntities(serverLevel, holder);
                 cardHolderId = holder.getCard().getId();
@@ -130,7 +131,7 @@ public abstract class HologramZone {
                 killEntities(serverLevel);
                 return true;
             } else {
-                // If entities are already summoned but the card item has changed, update entities
+                // If entities are already summoned but the card holder has changed, update entities
                 if (cardHolderId != holder.getCard().getId()) {
                     killEntities(serverLevel);
                     spawnEntities(serverLevel, holder);
@@ -144,7 +145,7 @@ public abstract class HologramZone {
 
     public void killEntities(ServerLevel level) {
         Entity card;
-        if ((card = level.getEntity(cardUUID)) != null) {
+        if (isSummoned() && getCardUUID() != null && (card = level.getEntity(getCardUUID())) != null) {
             card.remove(Entity.RemovalReason.DISCARDED);
         }
         setSummoned(false);

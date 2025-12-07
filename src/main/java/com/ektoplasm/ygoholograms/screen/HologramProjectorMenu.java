@@ -43,15 +43,15 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
                 int ySlot = 36;
                 MonsterScreenZone screenZone = new MonsterScreenZone(monsterZone, xSlot, ySlot, getBlockEntity().getBlockPos());
                 screenZones.add(screenZone);
-            } else if (zone instanceof SpellTrapHologramZone stZone) {
-                int xSlot = 80 + 18 * (stZone.getZoneId() - 7);
-                int ySlot = 54;
-                SpellTrapScreenZone screenZone = new SpellTrapScreenZone(stZone, xSlot, ySlot, getBlockEntity().getBlockPos());
-                screenZones.add(screenZone);
             } else if (zone instanceof FieldHologramZone fieldZone) {
                 int xSlot = 80 + 18 * (-3);
                 int ySlot = 36;
                 FieldScreenZone screenZone = new FieldScreenZone(fieldZone, xSlot, ySlot, getBlockEntity().getBlockPos());
+                screenZones.add(screenZone);
+            } else if (zone instanceof SpellTrapHologramZone stZone) {
+                int xSlot = 80 + 18 * (stZone.getZoneId() - 7);
+                int ySlot = 54;
+                SpellTrapScreenZone screenZone = new SpellTrapScreenZone(stZone, xSlot, ySlot, getBlockEntity().getBlockPos());
                 screenZones.add(screenZone);
             }
         });

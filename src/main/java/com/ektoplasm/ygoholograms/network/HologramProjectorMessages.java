@@ -42,7 +42,7 @@ public class HologramProjectorMessages {
                 final BlockEntity blockentity = context.getSender().level.getBlockEntity(msg.hologramProjectorPos);
                 if (blockentity instanceof HologramProjectorEntity HPEntity && HPEntity.getLevel() != null && !HPEntity.getLevel().isClientSide()) {
                     ServerLevel serverLevel = (ServerLevel) HPEntity.getLevel();
-                    HPEntity.getZones().get(msg.zoneId).updateEntitiesAndSetCardPosition(serverLevel, msg.cardPosition, HPEntity.getCardHolderFromZoneId(msg.zoneId));
+                    HPEntity.getZones().get(msg.zoneId).updateEntitiesWithCardPosition(serverLevel, HPEntity.getCardHolderFromZoneId(msg.zoneId), msg.cardPosition);
                     HPEntity.setChanged();
                 }
             });

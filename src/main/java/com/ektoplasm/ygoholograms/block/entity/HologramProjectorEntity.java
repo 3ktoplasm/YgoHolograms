@@ -1,7 +1,5 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorMenu;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.CardItem;
@@ -29,7 +27,6 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -77,9 +74,9 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
             zones.add(i, new SpellTrapHologramZone(i, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.toYRot()));
         }
         // Add Field zone
-        frontalDisplacement = facingDirection.getNormal().multiply(9);
+        frontalDisplacement = facingDirection.getNormal().multiply(6);
         lateralDisplacement = facingDirection.getClockWise().getNormal().multiply(3 * (-3));
-        zones.add(10, new FieldHologramZone((byte) 10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.getClockWise().toYRot()));
+        zones.add(10, new FieldHologramZone((byte) 10, pPos.offset(verticalDisplacement).offset(frontalDisplacement).offset(lateralDisplacement), facingDirection.toYRot()));
     }
 
     @Override
@@ -159,7 +156,7 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         if (!level.isClientSide()) {
             blockEntity.zones.forEach(zone -> {
                 CardHolder holder = blockEntity.getCardHolderFromZoneId(zone.getZoneId());
-                if (zone.updateEntitiesWithItem((ServerLevel) level, holder)) {
+                if (zone.updateEntities((ServerLevel) level, holder)) {
                     blockEntity.setChanged();
                 }
             });

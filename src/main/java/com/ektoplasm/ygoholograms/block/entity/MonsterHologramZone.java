@@ -47,32 +47,38 @@ public class MonsterHologramZone extends HologramZone {
     }
 
     @Override
-    public void updateEntitiesAndSetCardPosition(ServerLevel serverLevel, CardPosition cardPosition, CardHolder holder) {
+    public boolean updateEntitiesWithCardPosition(ServerLevel serverLevel, CardHolder holder, CardPosition cardPosition) {
         CardPosition prevCardPosition = this.cardPosition;
         setCardPosition(cardPosition);
         Entity card;
-        if ((card = serverLevel.getEntity(getCardUUID())) != null) {
+        boolean change = false;
+        if (isSummoned() && getCardUUID() != null && (card = serverLevel.getEntity(getCardUUID())) != null) {
+            // If the card is flipped face-down
             if (prevCardPosition.isFaceUp && !cardPosition.isFaceUp) {
                 if (isMonsterSpawned()) {
                     Entity monster;
-                    if ((monster = serverLevel.getEntity(getMonsterUUID())) != null) {
+                    if (getMonsterUUID() != null && (monster = serverLevel.getEntity(getMonsterUUID())) != null) {
                         monster.remove(Entity.RemovalReason.DISCARDED);
                     }
                     setMonsterSpawned(false);
                 }
                 card.remove(Entity.RemovalReason.DISCARDED);
                 setSummoned(false);
+            // If the card is flipped face-up
             } else if (!prevCardPosition.isFaceUp && cardPosition.isFaceUp) {
                 card.remove(Entity.RemovalReason.DISCARDED);
                 setSummoned(false);
             }
-            updateEntitiesWithItem(serverLevel, holder);
+            change = updateEntities(serverLevel, holder);
             if (isSummoned()) {
                 card.setYRot(getCardYRot());
                 card.setYHeadRot(getCardYRot());
                 card.setYBodyRot(getCardYRot());
             }
+        } else {
+            change = updateEntities(serverLevel, holder);
         }
+        return change || prevCardPosition != cardPosition;
     }
 
     @Override
