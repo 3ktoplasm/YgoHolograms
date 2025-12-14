@@ -100,6 +100,14 @@ public abstract class HologramZone {
         this.pos = pos;
     }
 
+    public float getyRot() {
+        return yRot;
+    }
+
+    public void setyRot(float yRot) {
+        this.yRot = yRot;
+    }
+
     public void saveAdditional(@NotNull CompoundTag pTag) {
         pTag.putBoolean(zoneId + "isSummoned", isSummoned);
         pTag.putByte(zoneId + "cardPosition", cardPosition.getIndex());

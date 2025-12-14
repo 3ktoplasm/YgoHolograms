@@ -7,12 +7,14 @@ import de.cas_ual_ty.ydm.YdmTileEntityTypes;
 import de.cas_ual_ty.ydm.duel.block.DuelBlock;
 import de.cas_ual_ty.ydm.duel.block.DuelTileEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -38,6 +40,17 @@ public class HoloDuelBlock extends DuelBlock {
     {
         if(!worldIn.isClientSide && player instanceof ServerPlayer)
         {
+            // Check which HoloDuelBlock will actually handle the duel
+            Direction facingDirection = state.getValue(HorizontalDirectionalBlock.FACING).getOpposite();
+            BlockPos linkPos = pos.offset(facingDirection.getNormal().multiply(18));
+            if (pos.getX() >= linkPos.getX() && pos.getZ() >= linkPos.getZ()) {
+                // I delegate to the other one
+                BlockState linkState = worldIn.getBlockState(linkPos);
+                if (linkState != null && linkState.getBlock() instanceof HoloDuelBlock linkDuelBlock) {
+                    return linkDuelBlock.use(linkState, worldIn, linkPos, player, handIn, hit);
+                }
+            }
+            // I handle it myself
             NetworkHooks.openScreen((ServerPlayer) player, getHTE(worldIn, pos), pos);
         }
 

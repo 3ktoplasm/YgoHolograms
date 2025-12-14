@@ -21,6 +21,9 @@ public class ModMenuTypes {
 //            registerMenuType("holo_duel_block_container",
 //                    (IContainerFactory<HoloDuelBlockContainer>) (id, playerInv, extraData) ->
 //                            new HoloDuelBlockContainer(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), id, playerInv, extraData));
+    public static final RegistryObject<MenuType<HoloDuelBlockContainer>> HOLO_DUEL_BLOCK_CONTAINER =
+        MENUS.register("holo_duel_block_container", () -> new MenuType<>((IContainerFactory<HoloDuelBlockContainer>) (id, playerInv, extraData) ->
+                new HoloDuelBlockContainer(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), id, playerInv, extraData)));
 
 
     private static <T extends AbstractContainerMenu> RegistryObject<MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory) {

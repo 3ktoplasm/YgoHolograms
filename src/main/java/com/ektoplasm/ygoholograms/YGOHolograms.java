@@ -13,6 +13,9 @@ import com.ektoplasm.ygoholograms.screen.ModMenuTypes;
 import com.mojang.logging.LogUtils;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.clientutil.CardRenderUtil;
+import de.cas_ual_ty.ydm.duel.DuelContainer;
+import de.cas_ual_ty.ydm.duel.screen.DuelContainerScreen;
+import de.cas_ual_ty.ydm.duel.screen.DuelScreenBase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -162,6 +165,7 @@ public class YGOHolograms
             }
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
+            MenuScreens.<DuelContainer, DuelContainerScreen<DuelContainer>>register(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), DuelScreenBase::new);
 
         }
     }

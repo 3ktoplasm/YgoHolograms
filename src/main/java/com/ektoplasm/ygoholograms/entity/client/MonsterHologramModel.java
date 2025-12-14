@@ -19,7 +19,7 @@ public class MonsterHologramModel extends AnimatedGeoModel<MonsterHologramEntity
 
     @Override
     public ResourceLocation getModelResource(MonsterHologramEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "geo/" + getName() + ".geo.json");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "geo/monster/" + getName() + ".geo.json");
     }
 
     @Override
@@ -29,6 +29,6 @@ public class MonsterHologramModel extends AnimatedGeoModel<MonsterHologramEntity
 
     @Override
     public ResourceLocation getAnimationResource(MonsterHologramEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "animations/" + getName() + ".animation.json");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "animations/monster/" + getName() + ".animation.json");
     }
 }

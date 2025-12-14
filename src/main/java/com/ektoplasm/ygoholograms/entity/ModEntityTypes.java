@@ -66,16 +66,17 @@ public class ModEntityTypes {
                     "two_mouth_darkruler", "dissolverock", "root_water", "the_furious_sea_king", "green_phantom_king",
                     "ray___temperature", "king_fog", "mystical_sheep__2", "masaki_the_legendary_swordsman", "kurama",
                     "mystical_elf", "tyhone", "beaver_warrior", "curse_of_dragon", "karbonala_warrior",
-                    "giant_soldier_of_stone", "uraby", "red_eyes_black_dragon", "reaper_of_the_cards", "witty_phantom",
-                    "larvas", "hard_armor", "man_eater", "m_warrior__1", "m_warrior__2",
-                    "spirit_of_the_harp", "armaill", "terra_the_terrible", "frenzied_panda", "kumootoko",
-                    "meda_bat", "enchanting_mermaid", "fireyarou", "dragoness_the_wicked_knight", "one_eyed_shield_dragon",
-                    "metal_dragon", "spike_seadra", "tripwire_beast", "skull_red_bird", "armed_ninja",
-                    "flower_wolf", "man_eater_bug", "sand_stone", "hane_hane", "misairuzame",
-                    "steel_ogre_grotto__1", "lesser_dragon", "darkworld_thorns", "drooling_lizard", "armored_starfish",
-                    "succubus_knight", "right_leg_of_the_forbidden_one", "left_leg_of_the_forbidden_one", "right_arm_of_the_forbidden_one",
-                    "left_arm_of_the_forbidden_one", "exodia_the_forbidden_one", "gaia_the_dragon_champion",
-                    "big_eye", "zera_the_mant"
+//                    "giant_soldier_of_stone", "uraby", "red_eyes_black_dragon", "reaper_of_the_cards", "witty_phantom",
+//                    "larvas", "hard_armor", "man_eater", "m_warrior__1", "m_warrior__2",
+//                    "spirit_of_the_harp", "armaill", "terra_the_terrible", "frenzied_panda", "kumootoko",
+//                    "meda_bat", "enchanting_mermaid", "fireyarou", "dragoness_the_wicked_knight", "one_eyed_shield_dragon",
+//                    "metal_dragon", "spike_seadra", "tripwire_beast", "skull_red_bird", "armed_ninja",
+//                    "flower_wolf", "man_eater_bug", "sand_stone", "hane_hane", "misairuzame",
+//                    "steel_ogre_grotto__1", "lesser_dragon", "darkworld_thorns", "drooling_lizard", "armored_starfish",
+//                    "succubus_knight", "right_leg_of_the_forbidden_one", "left_leg_of_the_forbidden_one", "right_arm_of_the_forbidden_one",
+//                    "left_arm_of_the_forbidden_one", "exodia_the_forbidden_one", "gaia_the_dragon_champion",
+//                    "feral_imp", "summoned_skull", "armored_lizard",
+//                    "big_eye", "zera_the_mant",
             };
 
     public static final String[] cardNames = {

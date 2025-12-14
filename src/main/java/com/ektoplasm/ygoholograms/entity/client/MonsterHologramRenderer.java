@@ -35,6 +35,6 @@ public class MonsterHologramRenderer extends GeoEntityRenderer<MonsterHologramEn
                                     @Nullable MultiBufferSource bufferSource,
                                     @Nullable VertexConsumer buffer, int packedLight,
                                     ResourceLocation texture) {
-        return super.getRenderType(animatable, partialTick, poseStack, bufferSource, buffer, packedLight, texture);
+        return RenderType.entityTranslucent(texture);
     }
 }
