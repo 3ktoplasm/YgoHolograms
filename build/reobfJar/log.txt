@@ -129,6 +129,7 @@ Conflicting propagated mapping for software/bernie/geckolib3/renderers/geo/GeoEn
 Conflicting propagated mapping for software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V from net/minecraft/client/renderer/entity/EntityRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V: render -> m_7392_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/client/MonsterHologramRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation; from software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation;: getTextureLocation -> m_5478_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/client/CardHologramRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation; from software/bernie/geckolib3/renderers/geo/GeoEntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation;: getTextureLocation -> m_5478_
+Conflicting propagated mapping for net/minecraft/world/entity/LivingEntity/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V from net/minecraft/world/entity/player/Player/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V: lambda$addAdditionalSaveData$3 -> m_219754_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/HologramEntity/isAffectedByPotions()Z from net/minecraft/world/entity/LivingEntity/isAffectedByPotions()Z: isAffectedByPotions -> m_5801_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/HologramEntity/isAffectedByFluids()Z from net/minecraft/world/entity/LivingEntity/isAffectedByFluids()Z: isAffectedByFluids -> m_6129_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/HologramEntity/isPushable()Z from net/minecraft/world/entity/LivingEntity/isPushable()Z: isPushable -> m_6094_
@@ -136,18 +137,39 @@ Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/Holo
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/CardHologramEntity/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/CardHologramEntity/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/entity/custom/CardHologramEntity/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
-Conflicting propagated mapping for net/minecraft/world/entity/LivingEntity/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V from net/minecraft/world/entity/player/Player/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V: lambda$addAdditionalSaveData$3 -> m_219754_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/DuelContainer/removed(Lnet/minecraft/world/entity/player/Player;)V from net/minecraft/world/inventory/AbstractContainerMenu/removed(Lnet/minecraft/world/entity/player/Player;)V: removed -> m_6877_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/DuelContainer/stillValid(Lnet/minecraft/world/entity/player/Player;)Z from net/minecraft/world/inventory/AbstractContainerMenu/stillValid(Lnet/minecraft/world/entity/player/Player;)Z: stillValid -> m_6875_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlockContainer/stillValid(Lnet/minecraft/world/entity/player/Player;)Z from de/cas_ual_ty/ydm/duel/DuelContainer/stillValid(Lnet/minecraft/world/entity/player/Player;)Z: stillValid -> m_6875_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlockContainer/quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/inventory/AbstractContainerMenu/quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;: quickMoveStack -> m_7648_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HoloDuelBlockContainer/stillValid(Lnet/minecraft/world/entity/player/Player;)Z from de/cas_ual_ty/ydm/duel/block/DuelBlockContainer/stillValid(Lnet/minecraft/world/entity/player/Player;)Z: stillValid -> m_6875_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/init()V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/init()V: init -> m_7856_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/render(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/render(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V: render -> m_6305_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V: renderBg -> m_7286_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorMenu/stillValid(Lnet/minecraft/world/entity/player/Player;)Z from net/minecraft/world/inventory/AbstractContainerMenu/stillValid(Lnet/minecraft/world/entity/player/Player;)Z: stillValid -> m_6875_
 Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorMenu/quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/inventory/AbstractContainerMenu/quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;: quickMoveStack -> m_7648_
 Conflicting propagated mapping for net/minecraftforge/network/IContainerFactory/create(ILnet/minecraft/world/entity/player/Inventory;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from net/minecraft/world/inventory/MenuType$MenuSupplier/create(ILnet/minecraft/world/entity/player/Inventory;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: create -> m_39994_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getUpdateTag()Lnet/minecraft/nbt/CompoundTag; from net/minecraft/world/level/block/entity/BlockEntity/getUpdateTag()Lnet/minecraft/nbt/CompoundTag;: getUpdateTag -> m_5995_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/load(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/level/block/entity/BlockEntity/load(Lnet/minecraft/nbt/CompoundTag;)V: load -> m_142466_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/saveAdditional(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/level/block/entity/BlockEntity/saveAdditional(Lnet/minecraft/nbt/CompoundTag;)V: saveAdditional -> m_183515_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getUpdatePacket()Lnet/minecraft/network/protocol/Packet; from net/minecraft/world/level/block/entity/BlockEntity/getUpdatePacket()Lnet/minecraft/network/protocol/Packet;: getUpdatePacket -> m_58483_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from net/minecraft/world/inventory/MenuConstructor/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: createMenu -> m_7208_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getDisplayName()Lnet/minecraft/network/chat/Component; from net/minecraft/world/MenuProvider/getDisplayName()Lnet/minecraft/network/chat/Component;: getDisplayName -> m_5446_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/init()V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/init()V: init -> m_7856_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/render(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/render(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V: render -> m_6305_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/screen/HologramProjectorScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V: renderBg -> m_7286_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState; from net/minecraft/world/level/block/Block/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;: getStateForPlacement -> m_5573_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/onRemove(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V from net/minecraft/world/level/block/state/BlockBehaviour/onRemove(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V: onRemove -> m_6810_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape; from net/minecraft/world/level/block/state/BlockBehaviour/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape;: getRenderShape -> m_7514_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker; from net/minecraft/world/level/block/EntityBlock/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;: getTicker -> m_142354_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState; from net/minecraft/world/level/block/Block/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;: getStateForPlacement -> m_5573_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity; from net/minecraft/world/level/block/EntityBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity;: newBlockEntity -> m_142194_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/getShape(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape; from net/minecraft/world/level/block/state/BlockBehaviour/getShape(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape -> m_5940_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape; from net/minecraft/world/level/block/BaseEntityBlock/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape;: getRenderShape -> m_7514_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V from net/minecraft/world/level/block/Block/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V: createBlockStateDefinition -> m_7926_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult; from net/minecraft/world/level/block/state/BlockBehaviour/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;: use -> m_6227_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V from net/minecraft/world/level/block/Block/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V: createBlockStateDefinition -> m_7926_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity; from net/minecraft/world/level/block/EntityBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity;: newBlockEntity -> m_142194_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult; from net/minecraft/world/level/block/state/BlockBehaviour/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;: use -> m_6227_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HoloDuelBlock/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker; from net/minecraft/world/level/block/EntityBlock/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;: getTicker -> m_142354_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HoloDuelBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity; from de/cas_ual_ty/ydm/duel/block/DuelBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity;: newBlockEntity -> m_142194_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HoloDuelBlock/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult; from de/cas_ual_ty/ydm/duel/block/DuelBlock/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;: use -> m_6227_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/clientutil/SwitchableContainerScreen/removed()V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/removed()V: removed -> m_7861_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/screen/DuelContainerScreen/keyPressed(III)Z from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/keyPressed(III)Z: keyPressed -> m_7933_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/screen/DuelContainerScreen/mouseClicked(DDI)Z from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/mouseClicked(DDI)Z: mouseClicked -> m_6375_
@@ -155,34 +177,6 @@ Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/screen/DuelContainerSc
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/screen/DuelContainerScreen/renderTooltip(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/network/chat/Component;II)V from net/minecraft/client/gui/screens/Screen/renderTooltip(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/network/chat/Component;II)V: renderTooltip -> m_96602_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/screen/DuelContainerScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/renderBg(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V: renderBg -> m_7286_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/screen/DuelScreenBase/renderLabels(Lcom/mojang/blaze3d/vertex/PoseStack;II)V from net/minecraft/client/gui/screens/inventory/AbstractContainerScreen/renderLabels(Lcom/mojang/blaze3d/vertex/PoseStack;II)V: renderLabels -> m_7027_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getUpdateTag()Lnet/minecraft/nbt/CompoundTag; from net/minecraft/world/level/block/entity/BlockEntity/getUpdateTag()Lnet/minecraft/nbt/CompoundTag;: getUpdateTag -> m_5995_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/load(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/level/block/entity/BlockEntity/load(Lnet/minecraft/nbt/CompoundTag;)V: load -> m_142466_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/saveAdditional(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/level/block/entity/BlockEntity/saveAdditional(Lnet/minecraft/nbt/CompoundTag;)V: saveAdditional -> m_183515_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getUpdatePacket()Lnet/minecraft/network/protocol/Packet; from net/minecraft/world/level/block/entity/BlockEntity/getUpdatePacket()Lnet/minecraft/network/protocol/Packet;: getUpdatePacket -> m_58483_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from net/minecraft/world/inventory/MenuConstructor/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: createMenu -> m_7208_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HologramProjectorEntity/getDisplayName()Lnet/minecraft/network/chat/Component; from net/minecraft/world/MenuProvider/getDisplayName()Lnet/minecraft/network/chat/Component;: getDisplayName -> m_5446_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState; from net/minecraft/world/level/block/Block/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;: getStateForPlacement -> m_5573_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape; from net/minecraft/world/level/block/state/BlockBehaviour/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape;: getRenderShape -> m_7514_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/getShape(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape; from net/minecraft/world/level/block/state/BlockBehaviour/getShape(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;: getShape -> m_5940_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V from net/minecraft/world/level/block/Block/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V: createBlockStateDefinition -> m_7926_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult; from net/minecraft/world/level/block/state/BlockBehaviour/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;: use -> m_6227_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity; from net/minecraft/world/level/block/EntityBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity;: newBlockEntity -> m_142194_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HoloDuelBlock/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker; from net/minecraft/world/level/block/EntityBlock/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;: getTicker -> m_142354_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HoloDuelBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity; from de/cas_ual_ty/ydm/duel/block/DuelBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity;: newBlockEntity -> m_142194_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HoloDuelBlock/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult; from de/cas_ual_ty/ydm/duel/block/DuelBlock/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;: use -> m_6227_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/onRemove(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V from net/minecraft/world/level/block/state/BlockBehaviour/onRemove(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V: onRemove -> m_6810_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker; from net/minecraft/world/level/block/EntityBlock/getTicker(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BlockEntityType;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;: getTicker -> m_142354_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState; from net/minecraft/world/level/block/Block/getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;: getStateForPlacement -> m_5573_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity; from net/minecraft/world/level/block/EntityBlock/newBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/entity/BlockEntity;: newBlockEntity -> m_142194_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape; from net/minecraft/world/level/block/BaseEntityBlock/getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/RenderShape;: getRenderShape -> m_7514_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V from net/minecraft/world/level/block/Block/createBlockStateDefinition(Lnet/minecraft/world/level/block/state/StateDefinition$Builder;)V: createBlockStateDefinition -> m_7926_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/custom/HologramProjector/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult; from net/minecraft/world/level/block/state/BlockBehaviour/use(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;: use -> m_6227_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelTileEntity/setLevel(Lnet/minecraft/world/level/Level;)V from net/minecraft/world/level/block/entity/BlockEntity/setLevel(Lnet/minecraft/world/level/Level;)V: setLevel -> m_142339_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelTileEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from net/minecraft/world/inventory/MenuConstructor/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: createMenu -> m_7208_
-Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelTileEntity/getDisplayName()Lnet/minecraft/network/chat/Component; from net/minecraft/world/MenuProvider/getDisplayName()Lnet/minecraft/network/chat/Component;: getDisplayName -> m_5446_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HoloDuelTileEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from de/cas_ual_ty/ydm/duel/block/DuelTileEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: createMenu -> m_7208_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HoloDuelTileEntity/setLevel(Lnet/minecraft/world/level/Level;)V from de/cas_ual_ty/ydm/duel/block/DuelTileEntity/setLevel(Lnet/minecraft/world/level/Level;)V: setLevel -> m_142339_
-Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HoloDuelTileEntity/getDisplayName()Lnet/minecraft/network/chat/Component; from de/cas_ual_ty/ydm/duel/block/DuelTileEntity/getDisplayName()Lnet/minecraft/network/chat/Component;: getDisplayName -> m_5446_
 Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/set(Lnet/minecraft/world/item/ItemStack;)V from net/minecraft/world/inventory/Slot/set(Lnet/minecraft/world/item/ItemStack;)V: set -> m_5852_
 Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/mayPlace(Lnet/minecraft/world/item/ItemStack;)Z from net/minecraft/world/inventory/Slot/mayPlace(Lnet/minecraft/world/item/ItemStack;)Z: mayPlace -> m_5857_
 Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/initialize(Lnet/minecraft/world/item/ItemStack;)V from net/minecraft/world/inventory/Slot/initialize(Lnet/minecraft/world/item/ItemStack;)V: initialize -> m_219996_
@@ -192,6 +186,12 @@ Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/getI
 Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/getMaxStackSize(Lnet/minecraft/world/item/ItemStack;)I from net/minecraft/world/inventory/Slot/getMaxStackSize(Lnet/minecraft/world/item/ItemStack;)I: getMaxStackSize -> m_5866_
 Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/mayPickup(Lnet/minecraft/world/entity/player/Player;)Z from net/minecraft/world/inventory/Slot/mayPickup(Lnet/minecraft/world/entity/player/Player;)Z: mayPickup -> m_8010_
 Conflicting propagated mapping for net/minecraftforge/items/SlotItemHandler/getMaxStackSize()I from net/minecraft/world/inventory/Slot/getMaxStackSize()I: getMaxStackSize -> m_6641_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelTileEntity/setLevel(Lnet/minecraft/world/level/Level;)V from net/minecraft/world/level/block/entity/BlockEntity/setLevel(Lnet/minecraft/world/level/Level;)V: setLevel -> m_142339_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelTileEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from net/minecraft/world/inventory/MenuConstructor/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: createMenu -> m_7208_
+Conflicting propagated mapping for de/cas_ual_ty/ydm/duel/block/DuelTileEntity/getDisplayName()Lnet/minecraft/network/chat/Component; from net/minecraft/world/MenuProvider/getDisplayName()Lnet/minecraft/network/chat/Component;: getDisplayName -> m_5446_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HoloDuelTileEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu; from de/cas_ual_ty/ydm/duel/block/DuelTileEntity/createMenu(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/inventory/AbstractContainerMenu;: createMenu -> m_7208_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HoloDuelTileEntity/setLevel(Lnet/minecraft/world/level/Level;)V from de/cas_ual_ty/ydm/duel/block/DuelTileEntity/setLevel(Lnet/minecraft/world/level/Level;)V: setLevel -> m_142339_
+Conflicting propagated mapping for com/ektoplasm/ygoholograms/block/entity/HoloDuelTileEntity/getDisplayName()Lnet/minecraft/network/chat/Component; from de/cas_ual_ty/ydm/duel/block/DuelTileEntity/getDisplayName()Lnet/minecraft/network/chat/Component;: getDisplayName -> m_5446_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V from net/minecraft/world/item/Item/appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)V: appendHoverText -> m_7373_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/shouldOverrideMultiplayerNbt()Z from net/minecraft/world/item/Item/shouldOverrideMultiplayerNbt()Z: shouldOverrideMultiplayerNbt -> m_41468_
 Conflicting propagated mapping for de/cas_ual_ty/ydm/card/CardItem/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component; from net/minecraft/world/item/Item/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;: getName -> m_7626_
@@ -207,51 +207,138 @@ Writing Output: /home/anthony/Work/java/YGOHolograms/build/reobfJar/output.jar
   assets/ygoholograms/
   assets/ygoholograms/animations/
   assets/ygoholograms/animations/monster/
+  assets/ygoholograms/animations/monster/ancient_elf.animation.json
   assets/ygoholograms/animations/monster/aqua_madoor.animation.json
+  assets/ygoholograms/animations/monster/armaill.animation.json
+  assets/ygoholograms/animations/monster/armed_ninja.animation.json
+  assets/ygoholograms/animations/monster/armored_lizard.animation.json
+  assets/ygoholograms/animations/monster/armored_starfish.animation.json
+  assets/ygoholograms/animations/monster/armored_zombie.animation.json
   assets/ygoholograms/animations/monster/basic_insect.animation.json
   assets/ygoholograms/animations/monster/beaver_warrior.animation.json
+  assets/ygoholograms/animations/monster/big_eye.animation.json
+  assets/ygoholograms/animations/monster/black_skull_dragon.animation.json
+  assets/ygoholograms/animations/monster/blast_juggler.animation.json
   assets/ygoholograms/animations/monster/blue_eyes_white_dragon.animation.json
+  assets/ygoholograms/animations/monster/bottom_dweller.animation.json
   assets/ygoholograms/animations/monster/celtic_guardian.animation.json
   assets/ygoholograms/animations/monster/charubin_the_fire_knight.animation.json
+  assets/ygoholograms/animations/monster/cocoon_of_evolution.animation.json
+  assets/ygoholograms/animations/monster/crawling_dragon.animation.json
   assets/ygoholograms/animations/monster/curse_of_dragon.animation.json
   assets/ygoholograms/animations/monster/dark_gray.animation.json
   assets/ygoholograms/animations/monster/dark_king_of_the_abyss.animation.json
   assets/ygoholograms/animations/monster/dark_magician.animation.json
   assets/ygoholograms/animations/monster/darkfire_dragon.animation.json
+  assets/ygoholograms/animations/monster/darkworld_thorns.animation.json
+  assets/ygoholograms/animations/monster/deepsea_shark.animation.json
+  assets/ygoholograms/animations/monster/destroyer_golem.animation.json
   assets/ygoholograms/animations/monster/dissolverock.animation.json
+  assets/ygoholograms/animations/monster/doma_the_angel_of_silence.animation.json
+  assets/ygoholograms/animations/monster/dragoness_the_wicked_knight.animation.json
+  assets/ygoholograms/animations/monster/drooling_lizard.animation.json
+  assets/ygoholograms/animations/monster/enchanting_mermaid.animation.json
+  assets/ygoholograms/animations/monster/exodia_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/monster/feral_imp.animation.json
   assets/ygoholograms/animations/monster/fiend_reflection__2.animation.json
   assets/ygoholograms/animations/monster/firegrass.animation.json
+  assets/ygoholograms/animations/monster/fireyarou.animation.json
   assets/ygoholograms/animations/monster/flame_ghost.animation.json
   assets/ygoholograms/animations/monster/flame_manipulator.animation.json
   assets/ygoholograms/animations/monster/flame_swordsman.animation.json
+  assets/ygoholograms/animations/monster/flower_wolf.animation.json
+  assets/ygoholograms/animations/monster/frenzied_panda.animation.json
   assets/ygoholograms/animations/monster/fusionist.animation.json
+  assets/ygoholograms/animations/monster/gaia_the_dragon_champion.animation.json
   assets/ygoholograms/animations/monster/gaia_the_fierce_knight.animation.json
+  assets/ygoholograms/animations/monster/gate_guardian.animation.json
+  assets/ygoholograms/animations/monster/giant_soldier_of_stone.animation.json
   assets/ygoholograms/animations/monster/green_phantom_king.animation.json
+  assets/ygoholograms/animations/monster/ground_attacker_bugroth.animation.json
+  assets/ygoholograms/animations/monster/hane_hane.animation.json
+  assets/ygoholograms/animations/monster/hard_armor.animation.json
+  assets/ygoholograms/animations/monster/harpie_lady.animation.json
+  assets/ygoholograms/animations/monster/harpie_lady_sisters.animation.json
   assets/ygoholograms/animations/monster/hinotama_soul.animation.json
   assets/ygoholograms/animations/monster/hitotsu_me_giant.animation.json
+  assets/ygoholograms/animations/monster/jinzo__7.animation.json
   assets/ygoholograms/animations/monster/kagemusha_of_the_blue_flame.animation.json
+  assets/ygoholograms/animations/monster/kaminari_attack.animation.json
   assets/ygoholograms/animations/monster/karbonala_warrior.animation.json
+  assets/ygoholograms/animations/monster/kazejin.animation.json
+  assets/ygoholograms/animations/monster/killer_needle.animation.json
   assets/ygoholograms/animations/monster/king_fog.animation.json
+  assets/ygoholograms/animations/monster/kojikocy.animation.json
+  assets/ygoholograms/animations/monster/kumootoko.animation.json
   assets/ygoholograms/animations/monster/kurama.animation.json
+  assets/ygoholograms/animations/monster/larvae_moth.animation.json
+  assets/ygoholograms/animations/monster/larvas.animation.json
+  assets/ygoholograms/animations/monster/left_arm_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/monster/left_leg_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/monster/leghul.animation.json
+  assets/ygoholograms/animations/monster/leogun.animation.json
+  assets/ygoholograms/animations/monster/lesser_dragon.animation.json
+  assets/ygoholograms/animations/monster/m_warrior__1.animation.json
+  assets/ygoholograms/animations/monster/m_warrior__2.animation.json
+  assets/ygoholograms/animations/monster/magician_of_faith.animation.json
   assets/ygoholograms/animations/monster/mammoth_graveyard.animation.json
+  assets/ygoholograms/animations/monster/man_eater.animation.json
+  assets/ygoholograms/animations/monster/man_eater_bug.animation.json
   assets/ygoholograms/animations/monster/masaki_the_legendary_swordsman.animation.json
+  assets/ygoholograms/animations/monster/mask_of_darkness.animation.json
+  assets/ygoholograms/animations/monster/masked_sorcerer.animation.json
+  assets/ygoholograms/animations/monster/meda_bat.animation.json
+  assets/ygoholograms/animations/monster/mega_thunderball.animation.json
+  assets/ygoholograms/animations/monster/metal_dragon.animation.json
+  assets/ygoholograms/animations/monster/misairuzame.animation.json
   assets/ygoholograms/animations/monster/monster_egg.animation.json
+  assets/ygoholograms/animations/monster/morinphen.animation.json
+  assets/ygoholograms/animations/monster/mystic_lamp.animation.json
   assets/ygoholograms/animations/monster/mystical_elf.animation.json
   assets/ygoholograms/animations/monster/mystical_sheep__2.animation.json
   assets/ygoholograms/animations/monster/nemuriko.animation.json
+  assets/ygoholograms/animations/monster/ocubeam.animation.json
+  assets/ygoholograms/animations/monster/one_eyed_shield_dragon.animation.json
+  assets/ygoholograms/animations/monster/ooguchi.animation.json
   assets/ygoholograms/animations/monster/petit_angel.animation.json
   assets/ygoholograms/animations/monster/petit_dragon.animation.json
+  assets/ygoholograms/animations/monster/petit_moth.animation.json
+  assets/ygoholograms/animations/monster/rainbow_flower.animation.json
   assets/ygoholograms/animations/monster/ray___temperature.animation.json
+  assets/ygoholograms/animations/monster/reaper_of_the_cards.animation.json
+  assets/ygoholograms/animations/monster/red_eyes_black_dragon.animation.json
+  assets/ygoholograms/animations/monster/right_arm_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/monster/right_leg_of_the_forbidden_one.animation.json
+  assets/ygoholograms/animations/monster/roaring_ocean_snake.animation.json
+  assets/ygoholograms/animations/monster/rock_ogre_grotto__1.animation.json
   assets/ygoholograms/animations/monster/root_water.animation.json
+  assets/ygoholograms/animations/monster/sand_stone.animation.json
+  assets/ygoholograms/animations/monster/sanga_of_the_thunder.animation.json
   assets/ygoholograms/animations/monster/silver_fang.animation.json
+  assets/ygoholograms/animations/monster/skull_red_bird.animation.json
   assets/ygoholograms/animations/monster/skull_servant.animation.json
+  assets/ygoholograms/animations/monster/spike_seadra.animation.json
+  assets/ygoholograms/animations/monster/spirit_of_the_harp.animation.json
+  assets/ygoholograms/animations/monster/steel_ogre_grotto__1.animation.json
+  assets/ygoholograms/animations/monster/steel_scorpion.animation.json
+  assets/ygoholograms/animations/monster/succubus_knight.animation.json
+  assets/ygoholograms/animations/monster/suijin.animation.json
+  assets/ygoholograms/animations/monster/summoned_skull.animation.json
+  assets/ygoholograms/animations/monster/terra_the_terrible.animation.json
   assets/ygoholograms/animations/monster/the_13th_grave.animation.json
   assets/ygoholograms/animations/monster/the_furious_sea_king.animation.json
+  assets/ygoholograms/animations/monster/tongyo.animation.json
   assets/ygoholograms/animations/monster/tri_horned_dragon.animation.json
   assets/ygoholograms/animations/monster/trial_of_nightmare.animation.json
+  assets/ygoholograms/animations/monster/tripwire_beast.animation.json
   assets/ygoholograms/animations/monster/turtle_tiger.animation.json
   assets/ygoholograms/animations/monster/two_mouth_darkruler.animation.json
   assets/ygoholograms/animations/monster/tyhone.animation.json
+  assets/ygoholograms/animations/monster/uraby.animation.json
+  assets/ygoholograms/animations/monster/water_omotics.animation.json
+  assets/ygoholograms/animations/monster/white_magical_hat.animation.json
+  assets/ygoholograms/animations/monster/winged_dragon__guardian_of_the_fortress__1.animation.json
+  assets/ygoholograms/animations/monster/witty_phantom.animation.json
   assets/ygoholograms/blockstates/
   assets/ygoholograms/blockstates/holo_duel_table.json
   assets/ygoholograms/blockstates/hologram_projector.json
@@ -268,51 +355,147 @@ Writing Output: /home/anthony/Work/java/YGOHolograms/build/reobfJar/output.jar
   assets/ygoholograms/geo/card/trap_card.geo.json
   assets/ygoholograms/geo/card/trap_card_vertical.geo.json
   assets/ygoholograms/geo/monster/
+  assets/ygoholograms/geo/monster/ancient_elf.geo.json
   assets/ygoholograms/geo/monster/aqua_madoor.geo.json
+  assets/ygoholograms/geo/monster/armaill.geo.json
+  assets/ygoholograms/geo/monster/armed_ninja.geo.json
+  assets/ygoholograms/geo/monster/armored_lizard.geo.json
+  assets/ygoholograms/geo/monster/armored_lizard_texture.png
+  assets/ygoholograms/geo/monster/armored_starfish.geo.json
+  assets/ygoholograms/geo/monster/armored_zombie.geo.json
   assets/ygoholograms/geo/monster/basic_insect.geo.json
   assets/ygoholograms/geo/monster/beaver_warrior.geo.json
+  assets/ygoholograms/geo/monster/big_eye.geo.json
+  assets/ygoholograms/geo/monster/black_skull_dragon.geo.json
+  assets/ygoholograms/geo/monster/blast_juggler.geo.json
   assets/ygoholograms/geo/monster/blue_eyes_white_dragon.geo.json
+  assets/ygoholograms/geo/monster/bottom_dweller.geo.json
   assets/ygoholograms/geo/monster/celtic_guardian.geo.json
   assets/ygoholograms/geo/monster/charubin_the_fire_knight.geo.json
+  assets/ygoholograms/geo/monster/cocoon_of_evolution.geo.json
+  assets/ygoholograms/geo/monster/crawling_dragon.geo.json
   assets/ygoholograms/geo/monster/curse_of_dragon.geo.json
   assets/ygoholograms/geo/monster/dark_gray.geo.json
   assets/ygoholograms/geo/monster/dark_king_of_the_abyss.geo.json
   assets/ygoholograms/geo/monster/dark_magician.geo.json
   assets/ygoholograms/geo/monster/darkfire_dragon.geo.json
+  assets/ygoholograms/geo/monster/darkworld_thorns.geo.json
+  assets/ygoholograms/geo/monster/deepsea_shark.geo.json
+  assets/ygoholograms/geo/monster/destroyer_golem.geo.json
   assets/ygoholograms/geo/monster/dissolverock.geo.json
+  assets/ygoholograms/geo/monster/doma_the_angel_of_silence.geo.json
+  assets/ygoholograms/geo/monster/dragoness_the_wicked_knight.geo.json
+  assets/ygoholograms/geo/monster/drooling_lizard.geo.json
+  assets/ygoholograms/geo/monster/enchanting_mermaid.geo.json
+  assets/ygoholograms/geo/monster/exodia_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/monster/feral_imp.geo.json
+  assets/ygoholograms/geo/monster/feral_imp_texture.png
   assets/ygoholograms/geo/monster/fiend_reflection__2.geo.json
   assets/ygoholograms/geo/monster/firegrass.geo.json
+  assets/ygoholograms/geo/monster/fireyarou.geo.json
   assets/ygoholograms/geo/monster/flame_ghost.geo.json
   assets/ygoholograms/geo/monster/flame_manipulator.geo.json
   assets/ygoholograms/geo/monster/flame_swordsman.geo.json
+  assets/ygoholograms/geo/monster/flower_wolf.geo.json
+  assets/ygoholograms/geo/monster/frenzied_panda.geo.json
   assets/ygoholograms/geo/monster/fusionist.geo.json
+  assets/ygoholograms/geo/monster/gaia_the_dragon_champion.geo.json
   assets/ygoholograms/geo/monster/gaia_the_fierce_knight.geo.json
+  assets/ygoholograms/geo/monster/gate_guardian.geo.json
+  assets/ygoholograms/geo/monster/gate_guardian_texture.png
+  assets/ygoholograms/geo/monster/giant_soldier_of_stone.geo.json
   assets/ygoholograms/geo/monster/green_phantom_king.geo.json
+  assets/ygoholograms/geo/monster/ground_attacker_bugroth.geo.json
+  assets/ygoholograms/geo/monster/hane_hane.geo.json
+  assets/ygoholograms/geo/monster/hard_armor.geo.json
+  assets/ygoholograms/geo/monster/harpie_lady.geo.json
+  assets/ygoholograms/geo/monster/harpie_lady_sisters.geo.json
+  assets/ygoholograms/geo/monster/harpie_lady_texture.png
   assets/ygoholograms/geo/monster/hinotama_soul.geo.json
   assets/ygoholograms/geo/monster/hitotsu_me_giant.geo.json
+  assets/ygoholograms/geo/monster/jinzo__7.geo.json
   assets/ygoholograms/geo/monster/kagemusha_of_the_blue_flame.geo.json
+  assets/ygoholograms/geo/monster/kaminari_attack.geo.json
   assets/ygoholograms/geo/monster/karbonala_warrior.geo.json
+  assets/ygoholograms/geo/monster/kazejin.geo.json
+  assets/ygoholograms/geo/monster/killer_needle.geo.json
+  assets/ygoholograms/geo/monster/killer_needle_texture.png
   assets/ygoholograms/geo/monster/king_fog.geo.json
+  assets/ygoholograms/geo/monster/kojikocy.geo.json
+  assets/ygoholograms/geo/monster/kumootoko.geo.json
   assets/ygoholograms/geo/monster/kurama.geo.json
+  assets/ygoholograms/geo/monster/larvae_moth.geo.json
+  assets/ygoholograms/geo/monster/larvae_moth_texture.png
+  assets/ygoholograms/geo/monster/larvas.geo.json
+  assets/ygoholograms/geo/monster/left_arm_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/monster/left_leg_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/monster/leghul.geo.json
+  assets/ygoholograms/geo/monster/leogun.geo.json
+  assets/ygoholograms/geo/monster/lesser_dragon.geo.json
+  assets/ygoholograms/geo/monster/m_warrior__1.geo.json
+  assets/ygoholograms/geo/monster/m_warrior__2.geo.json
+  assets/ygoholograms/geo/monster/magician_of_faith.geo.json
   assets/ygoholograms/geo/monster/mammoth_graveyard.geo.json
+  assets/ygoholograms/geo/monster/man_eater.geo.json
+  assets/ygoholograms/geo/monster/man_eater_bug.geo.json
   assets/ygoholograms/geo/monster/masaki_the_legendary_swordsman.geo.json
+  assets/ygoholograms/geo/monster/mask_of_darkness.geo.json
+  assets/ygoholograms/geo/monster/masked_sorcerer.geo.json
+  assets/ygoholograms/geo/monster/meda_bat.geo.json
+  assets/ygoholograms/geo/monster/mega_thunderball.geo.json
+  assets/ygoholograms/geo/monster/metal_dragon.geo.json
+  assets/ygoholograms/geo/monster/misairuzame.geo.json
   assets/ygoholograms/geo/monster/monster_egg.geo.json
+  assets/ygoholograms/geo/monster/morinphen.geo.json
+  assets/ygoholograms/geo/monster/mystic_lamp.geo.json
   assets/ygoholograms/geo/monster/mystical_elf.geo.json
   assets/ygoholograms/geo/monster/mystical_sheep__2.geo.json
   assets/ygoholograms/geo/monster/nemuriko.geo.json
+  assets/ygoholograms/geo/monster/ocubeam.geo.json
+  assets/ygoholograms/geo/monster/one_eyed_shield_dragon.geo.json
+  assets/ygoholograms/geo/monster/ooguchi.geo.json
   assets/ygoholograms/geo/monster/petit_angel.geo.json
   assets/ygoholograms/geo/monster/petit_dragon.geo.json
+  assets/ygoholograms/geo/monster/petit_moth.geo.json
+  assets/ygoholograms/geo/monster/rainbow_flower.geo.json
   assets/ygoholograms/geo/monster/ray___temperature.geo.json
+  assets/ygoholograms/geo/monster/reaper_of_the_cards.geo.json
+  assets/ygoholograms/geo/monster/red_eyes_black_dragon.geo.json
+  assets/ygoholograms/geo/monster/right_arm_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/monster/right_leg_of_the_forbidden_one.geo.json
+  assets/ygoholograms/geo/monster/roaring_ocean_snake.geo.json
+  assets/ygoholograms/geo/monster/rock_ogre_grotto__1.geo.json
+  assets/ygoholograms/geo/monster/rock_ogre_grotto__1_texture.png
   assets/ygoholograms/geo/monster/root_water.geo.json
+  assets/ygoholograms/geo/monster/sand_stone.geo.json
+  assets/ygoholograms/geo/monster/sanga_of_the_thunder.geo.json
   assets/ygoholograms/geo/monster/silver_fang.geo.json
+  assets/ygoholograms/geo/monster/skull_red_bird.geo.json
   assets/ygoholograms/geo/monster/skull_servant.geo.json
+  assets/ygoholograms/geo/monster/spike_seadra.geo.json
+  assets/ygoholograms/geo/monster/spirit_of_the_harp.geo.json
+  assets/ygoholograms/geo/monster/steel_ogre_grotto__1.geo.json
+  assets/ygoholograms/geo/monster/steel_scorpion.geo.json
+  assets/ygoholograms/geo/monster/succubus_knight.geo.json
+  assets/ygoholograms/geo/monster/suijin.geo.json
+  assets/ygoholograms/geo/monster/summoned_skull.geo.json
+  assets/ygoholograms/geo/monster/summoned_skull_texture.png
+  assets/ygoholograms/geo/monster/terra_the_terrible.geo.json
   assets/ygoholograms/geo/monster/the_13th_grave.geo.json
   assets/ygoholograms/geo/monster/the_furious_sea_king.geo.json
+  assets/ygoholograms/geo/monster/tongyo.geo.json
   assets/ygoholograms/geo/monster/tri_horned_dragon.geo.json
   assets/ygoholograms/geo/monster/trial_of_nightmare.geo.json
+  assets/ygoholograms/geo/monster/tripwire_beast.geo.json
   assets/ygoholograms/geo/monster/turtle_tiger.geo.json
   assets/ygoholograms/geo/monster/two_mouth_darkruler.geo.json
   assets/ygoholograms/geo/monster/tyhone.geo.json
+  assets/ygoholograms/geo/monster/uraby.geo.json
+  assets/ygoholograms/geo/monster/water_omotics.geo.json
+  assets/ygoholograms/geo/monster/white_magical_hat.geo.json
+  assets/ygoholograms/geo/monster/winged_dragon__guardian_of_the_fortress__1.geo.json
+  assets/ygoholograms/geo/monster/winged_dragon__guardian_of_the_fortress__1_texture.png
+  assets/ygoholograms/geo/monster/witty_phantom.geo.json
   assets/ygoholograms/lang/
   assets/ygoholograms/lang/en_us.json
   assets/ygoholograms/models/
@@ -337,51 +520,147 @@ Writing Output: /home/anthony/Work/java/YGOHolograms/build/reobfJar/output.jar
   assets/ygoholograms/textures/entity/card/trap_card_texture.png
   assets/ygoholograms/textures/entity/card/trap_card_vertical_texture.png
   assets/ygoholograms/textures/entity/monster/
+  assets/ygoholograms/textures/entity/monster/ancient_elf_texture.png
   assets/ygoholograms/textures/entity/monster/aqua_madoor_texture.png
+  assets/ygoholograms/textures/entity/monster/armaill_texture.png
+  assets/ygoholograms/textures/entity/monster/armed_ninja_texture.png
+  assets/ygoholograms/textures/entity/monster/armored_lizard.geo.json
+  assets/ygoholograms/textures/entity/monster/armored_lizard_texture.png
+  assets/ygoholograms/textures/entity/monster/armored_starfish_texture.png
+  assets/ygoholograms/textures/entity/monster/armored_zombie_texture.png
   assets/ygoholograms/textures/entity/monster/basic_insect_texture.png
   assets/ygoholograms/textures/entity/monster/beaver_warrior_texture.png
+  assets/ygoholograms/textures/entity/monster/big_eye_texture.png
+  assets/ygoholograms/textures/entity/monster/black_skull_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/blast_juggler_texture.png
   assets/ygoholograms/textures/entity/monster/blue_eyes_white_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/bottom_dweller_texture.png
   assets/ygoholograms/textures/entity/monster/celtic_guardian_texture.png
   assets/ygoholograms/textures/entity/monster/charubin_the_fire_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/cocoon_of_evolution_texture.png
+  assets/ygoholograms/textures/entity/monster/crawling_dragon_texture.png
   assets/ygoholograms/textures/entity/monster/curse_of_dragon_texture.png
   assets/ygoholograms/textures/entity/monster/dark_gray_texture.png
   assets/ygoholograms/textures/entity/monster/dark_king_of_the_abyss_texture.png
   assets/ygoholograms/textures/entity/monster/dark_magician_texture.png
   assets/ygoholograms/textures/entity/monster/darkfire_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/darkworld_thorns_texture.png
+  assets/ygoholograms/textures/entity/monster/deepsea_shark_texture.png
+  assets/ygoholograms/textures/entity/monster/destroyer_golem_texture.png
   assets/ygoholograms/textures/entity/monster/dissolverock_texture.png
+  assets/ygoholograms/textures/entity/monster/doma_the_angel_of_silence_texture.png
+  assets/ygoholograms/textures/entity/monster/dragoness_the_wicked_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/drooling_lizard_texture.png
+  assets/ygoholograms/textures/entity/monster/enchanting_mermaid_texture.png
+  assets/ygoholograms/textures/entity/monster/exodia_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/feral_imp.geo.json
+  assets/ygoholograms/textures/entity/monster/feral_imp_texture.png
   assets/ygoholograms/textures/entity/monster/fiend_reflection__2_texture.png
   assets/ygoholograms/textures/entity/monster/firegrass_texture.png
+  assets/ygoholograms/textures/entity/monster/fireyarou_texture.png
   assets/ygoholograms/textures/entity/monster/flame_ghost_texture.png
   assets/ygoholograms/textures/entity/monster/flame_manipulator_texture.png
   assets/ygoholograms/textures/entity/monster/flame_swordsman_texture.png
+  assets/ygoholograms/textures/entity/monster/flower_wolf_texture.png
+  assets/ygoholograms/textures/entity/monster/frenzied_panda_texture.png
   assets/ygoholograms/textures/entity/monster/fusionist_texture.png
+  assets/ygoholograms/textures/entity/monster/gaia_the_dragon_champion_texture.png
   assets/ygoholograms/textures/entity/monster/gaia_the_fierce_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/gate_guardian.geo.json
+  assets/ygoholograms/textures/entity/monster/gate_guardian_texture.png
+  assets/ygoholograms/textures/entity/monster/giant_soldier_of_stone_texture.png
   assets/ygoholograms/textures/entity/monster/green_phantom_king_texture.png
+  assets/ygoholograms/textures/entity/monster/ground_attacker_bugroth_texture.png
+  assets/ygoholograms/textures/entity/monster/hane_hane_texture.png
+  assets/ygoholograms/textures/entity/monster/hard_armor_texture.png
+  assets/ygoholograms/textures/entity/monster/harpie_lady.geo.json
+  assets/ygoholograms/textures/entity/monster/harpie_lady_sisters_texture.png
+  assets/ygoholograms/textures/entity/monster/harpie_lady_texture.png
   assets/ygoholograms/textures/entity/monster/hinotama_soul_texture.png
   assets/ygoholograms/textures/entity/monster/hitotsu_me_giant_texture.png
+  assets/ygoholograms/textures/entity/monster/jinzo__7_texture.png
   assets/ygoholograms/textures/entity/monster/kagemusha_of_the_blue_flame_texture.png
+  assets/ygoholograms/textures/entity/monster/kaminari_attack_texture.png
   assets/ygoholograms/textures/entity/monster/karbonala_warrior_texture.png
+  assets/ygoholograms/textures/entity/monster/kazejin_texture.png
+  assets/ygoholograms/textures/entity/monster/killer_needle.geo.json
+  assets/ygoholograms/textures/entity/monster/killer_needle_texture.png
   assets/ygoholograms/textures/entity/monster/king_fog_texture.png
+  assets/ygoholograms/textures/entity/monster/kojikocy_texture.png
+  assets/ygoholograms/textures/entity/monster/kumootoko_texture.png
   assets/ygoholograms/textures/entity/monster/kurama_texture.png
+  assets/ygoholograms/textures/entity/monster/larvae_moth.geo.json
+  assets/ygoholograms/textures/entity/monster/larvae_moth_texture.png
+  assets/ygoholograms/textures/entity/monster/larvas_texture.png
+  assets/ygoholograms/textures/entity/monster/left_arm_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/left_leg_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/leghul_texture.png
+  assets/ygoholograms/textures/entity/monster/leogun_texture.png
+  assets/ygoholograms/textures/entity/monster/lesser_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/m_warrior__1_texture.png
+  assets/ygoholograms/textures/entity/monster/m_warrior__2_texture.png
+  assets/ygoholograms/textures/entity/monster/magician_of_faith_texture.png
   assets/ygoholograms/textures/entity/monster/mammoth_graveyard_texture.png
+  assets/ygoholograms/textures/entity/monster/man_eater_bug_texture.png
+  assets/ygoholograms/textures/entity/monster/man_eater_texture.png
   assets/ygoholograms/textures/entity/monster/masaki_the_legendary_swordsman_texture.png
+  assets/ygoholograms/textures/entity/monster/mask_of_darkness_texture.png
+  assets/ygoholograms/textures/entity/monster/masked_sorcerer_texture.png
+  assets/ygoholograms/textures/entity/monster/meda_bat_texture.png
+  assets/ygoholograms/textures/entity/monster/mega_thunderball_texture.png
+  assets/ygoholograms/textures/entity/monster/metal_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/misairuzame_texture.png
   assets/ygoholograms/textures/entity/monster/monster_egg_texture.png
+  assets/ygoholograms/textures/entity/monster/morinphen_texture.png
+  assets/ygoholograms/textures/entity/monster/mystic_lamp_texture.png
   assets/ygoholograms/textures/entity/monster/mystical_elf_texture.png
   assets/ygoholograms/textures/entity/monster/mystical_sheep__2_texture.png
   assets/ygoholograms/textures/entity/monster/nemuriko_texture.png
+  assets/ygoholograms/textures/entity/monster/ocubeam_texture.png
+  assets/ygoholograms/textures/entity/monster/one_eyed_shield_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/ooguchi_texture.png
   assets/ygoholograms/textures/entity/monster/petit_angel_texture.png
   assets/ygoholograms/textures/entity/monster/petit_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/petit_moth_texture.png
+  assets/ygoholograms/textures/entity/monster/rainbow_flower_texture.png
   assets/ygoholograms/textures/entity/monster/ray___temperature_texture.png
+  assets/ygoholograms/textures/entity/monster/reaper_of_the_cards_texture.png
+  assets/ygoholograms/textures/entity/monster/red_eyes_black_dragon_texture.png
+  assets/ygoholograms/textures/entity/monster/right_arm_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/right_leg_of_the_forbidden_one_texture.png
+  assets/ygoholograms/textures/entity/monster/roaring_ocean_snake_texture.png
+  assets/ygoholograms/textures/entity/monster/rock_ogre_grotto__1.geo.json
+  assets/ygoholograms/textures/entity/monster/rock_ogre_grotto__1_texture.png
   assets/ygoholograms/textures/entity/monster/root_water_texture.png
+  assets/ygoholograms/textures/entity/monster/sand_stone_texture.png
+  assets/ygoholograms/textures/entity/monster/sanga_of_the_thunder_texture.png
   assets/ygoholograms/textures/entity/monster/silver_fang_texture.png
+  assets/ygoholograms/textures/entity/monster/skull_red_bird_texture.png
   assets/ygoholograms/textures/entity/monster/skull_servant_texture.png
+  assets/ygoholograms/textures/entity/monster/spike_seadra_texture.png
+  assets/ygoholograms/textures/entity/monster/spirit_of_the_harp_texture.png
+  assets/ygoholograms/textures/entity/monster/steel_ogre_grotto__1_texture.png
+  assets/ygoholograms/textures/entity/monster/steel_scorpion_texture.png
+  assets/ygoholograms/textures/entity/monster/succubus_knight_texture.png
+  assets/ygoholograms/textures/entity/monster/suijin_texture.png
+  assets/ygoholograms/textures/entity/monster/summoned_skull.geo.json
+  assets/ygoholograms/textures/entity/monster/summoned_skull_texture.png
+  assets/ygoholograms/textures/entity/monster/terra_the_terrible_texture.png
   assets/ygoholograms/textures/entity/monster/the_13th_grave_texture.png
   assets/ygoholograms/textures/entity/monster/the_furious_sea_king_texture.png
+  assets/ygoholograms/textures/entity/monster/tongyo_texture.png
   assets/ygoholograms/textures/entity/monster/tri_horned_dragon_texture.png
   assets/ygoholograms/textures/entity/monster/trial_of_nightmare_texture.png
+  assets/ygoholograms/textures/entity/monster/tripwire_beast_texture.png
   assets/ygoholograms/textures/entity/monster/turtle_tiger_texture.png
   assets/ygoholograms/textures/entity/monster/two_mouth_darkruler_texture.png
   assets/ygoholograms/textures/entity/monster/tyhone_texture.png
+  assets/ygoholograms/textures/entity/monster/uraby_texture.png
+  assets/ygoholograms/textures/entity/monster/water_omotics_texture.png
+  assets/ygoholograms/textures/entity/monster/white_magical_hat_texture.png
+  assets/ygoholograms/textures/entity/monster/winged_dragon__guardian_of_the_fortress__1.geo.json
+  assets/ygoholograms/textures/entity/monster/winged_dragon__guardian_of_the_fortress__1_texture.png
+  assets/ygoholograms/textures/entity/monster/witty_phantom_texture.png
   assets/ygoholograms/textures/gui/
   assets/ygoholograms/textures/gui/down_atk_icon.png
   assets/ygoholograms/textures/gui/down_def_icon.png

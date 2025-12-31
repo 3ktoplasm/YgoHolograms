@@ -24,7 +24,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HoloDuelTileEntity extends DuelTileEntity { //BlockEntity implements MenuProvider {
+public class HoloDuelTileEntity extends DuelTileEntity {
     private List<HologramZone> holoZones;
     private List<HologramZone> P1HoloZones;
     private List<HologramZone> P2HoloZones;
