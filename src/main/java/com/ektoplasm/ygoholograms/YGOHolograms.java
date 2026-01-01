@@ -6,7 +6,7 @@ import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
 import com.ektoplasm.ygoholograms.entity.client.CardHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
-import com.ektoplasm.ygoholograms.item.custom.ModItems;
+import com.ektoplasm.ygoholograms.item.ModItems;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorScreen;
 import com.ektoplasm.ygoholograms.screen.ModMenuTypes;
