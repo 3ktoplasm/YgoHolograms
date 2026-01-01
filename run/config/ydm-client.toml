@@ -12,7 +12,7 @@
 		#Range: 16 ~ 256
 		cardMainImageSize = 64
 		#Make card items use their images instead of only the back side. Requires a lot more resources.
-		cardItemsUseImages = false
+		cardItemsUseImages = true
 		#The amount of "info" images that may be loaded at once (oldest ones get unloaded not to overstep this limit).
 		#Range: 1 ~ 256
 		maxInfoImages = 64
@@ -28,7 +28,7 @@
 		#Range: 16 ~ 256
 		setItemImageSize = 16
 		#Make set items use their images instead of the dummy texture. Requires more resources.
-		setItemsUseImages = false
+		setItemsUseImages = true
 
 	[client.duel]
 		#The chat size multiplier when in the dueling GUI.

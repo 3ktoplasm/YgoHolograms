@@ -1,7 +1,7 @@
 
 [common]
 	#Link to the db.json of the used cards and sets database.
-	dbSourceUrl = "https://raw.githubusercontent.com/CAS-ual-TY/YDM2-DB/main/db.json"
+	dbSourceUrl = "https://raw.githubusercontent.com/CAS-ual-TY/YDM2-DB/refs/heads/main/db.json"
 	#If set to true contents will be saved directly to item NBTs to avoid wipes when using mohist.
 	mohistWorkaround = false
 	#If set to true loading and saving from/to infinite binder files will be logged.
