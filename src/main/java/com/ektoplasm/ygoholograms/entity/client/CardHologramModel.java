@@ -7,24 +7,33 @@ import software.bernie.geckolib3.model.AnimatedGeoModel;
 
 public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
     private String name;
+    private boolean vertical;
 
-    public CardHologramModel(String name) {
+    public CardHologramModel(String name, boolean vertical) {
         super();
         this.name = name;
+        this.vertical = vertical;
     }
 
-    public String getName() {
-        return name;
+    public String getGeoName() {
+        if (vertical) {
+            return "vertical_card.geo.json";
+        } else {
+            return "card.geo.json";
+        }
+    }
+    public String getTextureName() {
+        return name + "_texture.png";
     }
 
     @Override
     public ResourceLocation getModelResource(CardHologramEntity object) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "geo/card/" + getName() + ".geo.json");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "geo/card/" + getGeoName());
     }
 
     @Override
     public ResourceLocation getTextureResource(CardHologramEntity object) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + getName() + "_texture.png");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + getTextureName());
     }
 
     @Override

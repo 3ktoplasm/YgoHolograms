@@ -3,6 +3,9 @@ package com.ektoplasm.ygoholograms.entity;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
@@ -38,19 +41,19 @@ public class ModEntityTypes {
     }
 
     public static RegistryObject<EntityType<CardHologramEntity>> newCard(String name) {
-        return ENTITY_TYPES.register(name,
+        return ENTITY_TYPES.register(name + "_card",
                 () -> EntityType.Builder.of((EntityType<CardHologramEntity> pEntityType, Level pLevel) ->
                                 new CardHologramEntity(pEntityType, pLevel), MobCategory.MISC)
                         .sized(DEFAULT_CARD_WIDTH, DEFAULT_CARD_HEIGHT)
-                        .build(fromNamespaceAndPath(YGOHolograms.MODID, name).toString()));
+                        .build(fromNamespaceAndPath(YGOHolograms.MODID, name + "_card").toString()));
     }
 
     public static RegistryObject<EntityType<CardHologramEntity>> newCardVertical(String name) {
-        return ENTITY_TYPES.register(name,
+        return ENTITY_TYPES.register(name + "_card_vertical",
                 () -> EntityType.Builder.of((EntityType<CardHologramEntity> pEntityType, Level pLevel) ->
                                 new CardHologramEntity(pEntityType, pLevel, true), MobCategory.MISC)
                         .sized(DEFAULT_VERTICAL_CARD_WIDTH, DEFAULT_VERTICAL_CARD_HEIGHT)
-                        .build(fromNamespaceAndPath(YGOHolograms.MODID, name).toString()));
+                        .build(fromNamespaceAndPath(YGOHolograms.MODID, name + "_card_vertical").toString()));
     }
 
     // MONSTERS
@@ -110,23 +113,36 @@ public class ModEntityTypes {
 //                    "7_colored_fish",
                     "the_immortal_of_thunder", "punished_eagle",
 //                    "insect_soldiers_of_the_sky",
-
-//                    "hoshiningen", "musician_king", "yado_karu", "cyber_saurus", "cannon_soldier",
-//                    "muka_muka", "the_bistro_butcher", "star_boy", "milus_radiant", "flame_cerebrus",
-//                    "niwatori", "dark_elf", "mushroom_man__2", "lava_battleguard", "witch_of_the_black_forest"
-//                    "little_chimera", "bladefly", "lady_of_faith", "twin_headed_thunder_dragon", "witch_s_apprentice",
-//                    "blue_winged_crown", "skull_knight", "gazelle_the_king_of_mythical_beasts", "garnecia_elefantis", "barrel_dragon",
-//                    "the_unhappy_maiden", "thousand_dragon",
+                    "hoshiningen", "musician_king",
+//                    "yado_karu",
+                    "cyber_saurus", "cannon_soldier",
+                    "muka_muka",
+//                    "the_bistro_butcher",
+                    "star_boy", "milus_radiant", "flame_cerebrus",
+                    "niwatori", "dark_elf", "mushroom_man__2", "lava_battleguard", "witch_of_the_black_forest",
+                    "little_chimera", "bladefly", "lady_of_faith", "twin_headed_thunder_dragon",
+//                    "witch_s_apprentice",
+                    "blue_winged_crown",
+//                    "skull_knight", "gazelle_the_king_of_mythical_beasts", "garnecia_elefantis",
+                    "barrel_dragon",
+                    "the_unhappy_maiden", "thousand_dragon",
             };
 
-    public static final String[] cardNames = {
-            "normal_monster_card", "effect_monster_card", "fusion_monster_card", "ritual_monster_card", "spell_card",
-            "trap_card", "card_back"
+
+
+    public static String[] cardNames
+            = {
+            "tri_horned_dragon", "blue_eyes_white_dragon", "hitotsu_me_giant", "flame_swordsman", "skull_servant", "dark_magician", "gaia_the_fierce_knight", "celtic_guardian", "basic_insect", "mammoth_graveyard", "silver_fang", "dark_gray", "trial_of_nightmare", "nemuriko", "the_13th_grave", "charubin_the_fire_knight", "flame_manipulator", "monster_egg", "firegrass", "darkfire_dragon", "dark_king_of_the_abyss", "fiend_reflection__2", "fusionist", "turtle_tiger", "petit_dragon", "petit_angel", "hinotama_soul", "aqua_madoor", "kagemusha_of_the_blue_flame", "flame_ghost", "two_mouth_darkruler", "dissolverock", "root_water", "the_furious_sea_king", "green_phantom_king", "ray___temperature", "king_fog", "mystical_sheep__2", "masaki_the_legendary_swordsman", "kurama", "legendary_sword", "beast_fangs", "violet_crystal", "book_of_secret_arts", "power_of_kaishin", "dragon_capture_jar", "forest", "wasteland", "mountain", "sogen", "umi", "yami", "dark_hole", "raigeki", "red_medicine", "sparks", "hinotama", "fissure", "trap_hole", "polymerization", "remove_trap", "two_pronged_attack", "mystical_elf", "tyhone", "beaver_warrior", "gravedigger_ghoul", "curse_of_dragon", "karbonala_warrior", "giant_soldier_of_stone", "uraby", "red_eyes_black_dragon", "reaper_of_the_cards", "witty_phantom", "larvas", "hard_armor", "man_eater", "m_warrior__1", "m_warrior__2", "spirit_of_the_harp", "armaill", "terra_the_terrible", "frenzied_panda", "kumootoko", "meda_bat", "enchanting_mermaid", "fireyarou", "dragoness_the_wicked_knight", "one_eyed_shield_dragon", "dark_energy", "laser_cannon_armor", "vile_germs", "silver_bow_and_arrow", "dragon_treasure", "electro_whip", "mystical_moon", "stop_defense", "machine_conversion_factory", "raise_body_heat", "follow_wind", "goblin_s_secret_remedy", "final_flame", "swords_of_revealing_light", "metal_dragon", "spike_seadra", "tripwire_beast", "skull_red_bird", "armed_ninja", "flower_wolf", "man_eater_bug", "sand_stone", "hane_hane", "misairuzame", "steel_ogre_grotto__1", "lesser_dragon", "darkworld_thorns", "drooling_lizard", "armored_starfish", "succubus_knight", "monster_reborn", "pot_of_greed", "right_leg_of_the_forbidden_one", "left_leg_of_the_forbidden_one", "right_arm_of_the_forbidden_one", "left_arm_of_the_forbidden_one", "exodia_the_forbidden_one", "gaia_the_dragon_champion",
+            // Dummy textures
+            "normal_monster_card", "effect_monster_card", "fusion_monster_card", "ritual_monster_card", "spell_card", "trap_card", "card_back",
+
     };
 
-    public static final String[] cardVerticalNames = {
-            "spell_card_vertical", "trap_card_vertical", "normal_monster_card_vertical"
-    };
+//    public static final String[] cardVerticalNames = {
+//            "tri_horned_dragon", "blue_eyes_white_dragon", "hitotsu_me_giant", "flame_swordsman", "skull_servant", "dark_magician", "gaia_the_fierce_knight", "celtic_guardian", "basic_insect", "mammoth_graveyard", "silver_fang", "dark_gray", "trial_of_nightmare", "nemuriko", "the_13th_grave", "charubin_the_fire_knight", "flame_manipulator", "monster_egg", "firegrass", "darkfire_dragon", "dark_king_of_the_abyss", "fiend_reflection__2", "fusionist", "turtle_tiger", "petit_dragon", "petit_angel", "hinotama_soul", "aqua_madoor", "kagemusha_of_the_blue_flame", "flame_ghost", "two_mouth_darkruler", "dissolverock", "root_water", "the_furious_sea_king", "green_phantom_king", "ray___temperature", "king_fog", "mystical_sheep__2", "masaki_the_legendary_swordsman", "kurama", "legendary_sword", "beast_fangs", "violet_crystal", "book_of_secret_arts", "power_of_kaishin", "dragon_capture_jar", "forest", "wasteland", "mountain", "sogen", "umi", "yami", "dark_hole", "raigeki", "red_medicine", "sparks", "hinotama", "fissure", "trap_hole", "polymerization", "remove_trap", "two_pronged_attack", "mystical_elf", "tyhone", "beaver_warrior", "gravedigger_ghoul", "curse_of_dragon", "karbonala_warrior", "giant_soldier_of_stone", "uraby", "red_eyes_black_dragon", "reaper_of_the_cards", "witty_phantom", "larvas", "hard_armor", "man_eater", "m_warrior__1", "m_warrior__2", "spirit_of_the_harp", "armaill", "terra_the_terrible", "frenzied_panda", "kumootoko", "meda_bat", "enchanting_mermaid", "fireyarou", "dragoness_the_wicked_knight", "one_eyed_shield_dragon", "dark_energy", "laser_cannon_armor", "vile_germs", "silver_bow_and_arrow", "dragon_treasure", "electro_whip", "mystical_moon", "stop_defense", "machine_conversion_factory", "raise_body_heat", "follow_wind", "goblin_s_secret_remedy", "final_flame", "swords_of_revealing_light", "metal_dragon", "spike_seadra", "tripwire_beast", "skull_red_bird", "armed_ninja", "flower_wolf", "man_eater_bug", "sand_stone", "hane_hane", "misairuzame", "steel_ogre_grotto__1", "lesser_dragon", "darkworld_thorns", "drooling_lizard", "armored_starfish", "succubus_knight", "monster_reborn", "pot_of_greed", "right_leg_of_the_forbidden_one", "left_leg_of_the_forbidden_one", "right_arm_of_the_forbidden_one", "left_arm_of_the_forbidden_one", "exodia_the_forbidden_one", "gaia_the_dragon_champion",
+//            // Dummy textures
+//            "spell_card", "trap_card", "normal_monster_card",
+//    };
 
     public static Map<String, RegistryObject<EntityType<MonsterHologramEntity>>> YGO_MONSTERS = new HashMap<>();
 
@@ -149,6 +165,38 @@ public class ModEntityTypes {
             YGO_MONSTERS.put(name, newMonster(name));
         }
 
+//        ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();
+//
+//        // Path is relative to assets/<modid>/
+//        String basePath = "assets/" + YGOHolograms.MODID + "/textures/entity/card";
+//
+//        Map<ResourceLocation, ?> resources =
+//                resourceManager.listResources(
+//                        basePath,
+//                        rl -> rl.getPath().endsWith(".png")
+//                );
+//
+//        List<String> names = new ArrayList<>();
+//
+//        System.out.println("Here are the paths");
+//        for (ResourceLocation rl : resources.keySet()) {
+//            /*
+//             * Example rl.getPath():
+//             * textures/entity/card/ace_of_spades.png
+//             */
+//            String path = rl.getPath();
+//            System.out.println(path);
+//            String fileName = path.substring(path.lastIndexOf('/') + 1, path.length() - 12);
+//
+//            names.add(fileName);
+//        }
+//
+//        cardNames = names.toArray(String[]::new);
+//        System.out.println("Here is the content of cardNames");
+//        for (String name : cardNames) {
+//            System.out.println(name);
+//        }
+
         for (int i = 0; i < cardNames.length; i++) {
             String name = cardNames[i];
             YGO_CARDS.put(name, newCard(name));
@@ -162,14 +210,14 @@ public class ModEntityTypes {
         TRAP_CARD = YGO_CARDS.get("trap_card");
         CARD_BACK = YGO_CARDS.get("card_back");
 
-        for (int i = 0; i < cardVerticalNames.length; i++) {
-            String name = cardVerticalNames[i];
+        for (int i = 0; i < cardNames.length; i++) {
+            String name = cardNames[i];
             YGO_CARDS_VERTICAL.put(name, newCardVertical(name));
         }
 
-        SPELL_CARD_VERTICAL = YGO_CARDS_VERTICAL.get("spell_card_vertical");
-        TRAP_CARD_VERTICAL = YGO_CARDS_VERTICAL.get("trap_card_vertical");
-        NORMAL_MONSTER_CARD_VERTICAL = YGO_CARDS_VERTICAL.get("normal_monster_card_vertical");
+        SPELL_CARD_VERTICAL = YGO_CARDS_VERTICAL.get("spell_card");
+        TRAP_CARD_VERTICAL = YGO_CARDS_VERTICAL.get("trap_card");
+        NORMAL_MONSTER_CARD_VERTICAL = YGO_CARDS_VERTICAL.get("normal_monster_card");
 
         ENTITY_TYPES.register(eventBus);
     }

@@ -59,7 +59,7 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
         super(ModBlockEntities.HOLOGRAM_PROJECTOR.get(), pPos, pBlockState);
         Direction facingDirection = pBlockState.getValue(FACING);
         Vec3i frontalDisplacement = facingDirection.getNormal().multiply(6); // Holograms spawn 6 blocks ahead of the hologram projector
-        Vec3i verticalDisplacement = Direction.DOWN.getNormal().multiply(6);
+        Vec3i verticalDisplacement = Direction.DOWN.getNormal().multiply(3);
         Vec3i lateralDisplacement;
         zones = new ArrayList<>(11);
         // Add Monster zones

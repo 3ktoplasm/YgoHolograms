@@ -7,6 +7,9 @@
 				"lower_body": {
 					"rotation": {
 						"vector": [15, 0, 0]
+					},
+					"position": {
+						"vector": [0, -3, 0]
 					}
 				},
 				"upper_body": {

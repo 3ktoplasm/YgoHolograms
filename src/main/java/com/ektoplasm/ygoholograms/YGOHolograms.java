@@ -143,10 +143,6 @@ public class YGOHolograms
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event)
         {
-            // Some client setup code
-            LOGGER.info("HELLO FROM CLIENT SETUP");
-            LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
-
             for (String name : monsterNames) {
                 EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
                         renderManager -> new MonsterHologramRenderer(name, renderManager));
@@ -155,13 +151,13 @@ public class YGOHolograms
             for (int i = 0 ; i < ModEntityTypes.cardNames.length; i++) {
                 String name = ModEntityTypes.cardNames[i];
                 EntityRenderers.register(ModEntityTypes.YGO_CARDS.get(name).get(),
-                        renderManager -> new CardHologramRenderer(name, renderManager));
+                        renderManager -> new CardHologramRenderer(name, false, renderManager));
             }
 
-            for (int i = 0 ; i < ModEntityTypes.cardVerticalNames.length; i++) {
-                String name = ModEntityTypes.cardVerticalNames[i];
+            for (int i = 0 ; i < ModEntityTypes.cardNames.length; i++) {
+                String name = ModEntityTypes.cardNames[i];
                 EntityRenderers.register(ModEntityTypes.YGO_CARDS_VERTICAL.get(name).get(),
-                        renderManager -> new CardHologramRenderer(name, renderManager));
+                        renderManager -> new CardHologramRenderer(name, true, renderManager));
             }
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);

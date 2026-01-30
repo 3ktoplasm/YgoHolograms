@@ -28,7 +28,28 @@ public abstract class HologramZone {
     protected UUID cardUUID = null;
     protected long cardHolderId;
 
+    // This function converts the original name of a card (with uppercase letters, spaces, and special symbols)
+    // into the corresponding name used in the texture/geo/animation files (which must be compliant with the
+    // restrictions on the naming of such resources i.e. only lowercase alphanumeric symbols and underscore).
+    public static String simplifyName(String name) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < name.length(); i++) {
+            int codePoint = name.codePointAt(i);
+            if (Character.isAlphabetic(codePoint) || Character.isDigit(codePoint)) {
+                sb.append(Character.toLowerCase(name.charAt(i)));
+            } else {
+                sb.append('_');
+            }
+        }
+        return sb.toString();
+    }
+
     protected static EntityType<CardHologramEntity> cardEntityTypeFromHolder(CardHolder holder) {
+        // If specific texture for this card exists, take it
+        String name = simplifyName(holder.getCard().getName());
+        if (YGO_CARDS.containsKey(name)) {
+            return YGO_CARDS.get(name).get();
+        }
         EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD.get();
         if (holder.getCard().getIsMonster() && holder.getCard() instanceof MonsterProperties properties) {
             if (properties.getMonsterType() == null && properties.hasEffect) {
@@ -49,6 +70,11 @@ public abstract class HologramZone {
     }
 
     protected static EntityType<CardHologramEntity> VerticalCardEntityTypeFromHolder(CardHolder holder) {
+        // If specific texture for this card exists, take it
+        String name = simplifyName(holder.getCard().getName());
+        if (YGO_CARDS_VERTICAL.containsKey(name)) {
+            return YGO_CARDS_VERTICAL.get(name).get();
+        }
         EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD_VERTICAL.get();
         if (holder.getCard().getIsSpell()) {
             cardEntityType = SPELL_CARD_VERTICAL.get();

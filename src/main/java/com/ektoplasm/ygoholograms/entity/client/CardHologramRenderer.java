@@ -14,19 +14,21 @@ import software.bernie.geckolib3.renderers.geo.GeoEntityRenderer;
 
 public class CardHologramRenderer extends GeoEntityRenderer<CardHologramEntity> {
     private String name;
+    private boolean vertical;
 
-    public CardHologramRenderer(String name, EntityRendererProvider.Context renderManager) {
-        super(renderManager, new CardHologramModel(name));
+    public CardHologramRenderer(String name, boolean vertical, EntityRendererProvider.Context renderManager) {
+        super(renderManager, new CardHologramModel(name, vertical));
         this.name = name;
+        this.vertical = vertical;
     }
 
-    public String getName() {
-        return name;
+    public String getTextureName() {
+        return name + "_texture.png";
     }
 
     @Override
     public ResourceLocation getTextureLocation(CardHologramEntity instance) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + getName() + "_texture.png");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + getTextureName());
     }
 
     @Override
