@@ -1,8 +1,10 @@
 package com.ektoplasm.ygoholograms.entity.custom;
 
+import com.ektoplasm.ygoholograms.block.entity.HologramZone;
+import com.ektoplasm.ygoholograms.entity.CardTextures;
 import de.cas_ual_ty.ydm.YdmDatabase;
 import de.cas_ual_ty.ydm.card.CardHolder;
-import de.cas_ual_ty.ydm.card.properties.Properties;
+import de.cas_ual_ty.ydm.card.properties.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -15,6 +17,8 @@ import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib3.core.IAnimatable;
 import software.bernie.geckolib3.core.PlayState;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+
+import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
 
 public class CardHologramEntity extends HologramEntity{
     private boolean isVertical;
@@ -40,8 +44,8 @@ public class CardHologramEntity extends HologramEntity{
     }
 
     public static void writeHolderToNBT(CardHolder holder, CompoundTag nbt) {
-        if (holder.card != Properties.DUMMY) {
-            nbt.putLong("card_id", holder.card.getId());
+        if (holder.getCard() != Properties.DUMMY) {
+            nbt.putLong("card_id", holder.getCard().getId());
         }
 
         nbt.putByte("image_index", holder.imageIndex);
@@ -99,5 +103,36 @@ public class CardHologramEntity extends HologramEntity{
 
     public CardHolder getHolder() {
         return readHolderFromNBT(getEntityData().get(holderNbtAccessor));
+    }
+
+    public String getTextureName() {
+        CardHolder holder = getHolder();
+        Properties card = holder.getCard();
+        if (card == null || card.getName() == "") {
+            return "card_back";
+        } else {
+            String name = HologramZone.simplifyName(card.getName());
+            if (CardTextures.hasTexture(name)) {
+                return name;
+            } else {
+                if (card.getIsMonster() && card instanceof MonsterProperties monsterCard) {
+                    if (monsterCard.getMonsterType() == null && !monsterCard.hasEffect) {
+                        return "normal_monster_card";
+                    } else if (monsterCard.getMonsterType() == null && monsterCard.hasEffect) {
+                        return "effect_monster_card";
+                    } else if (monsterCard.getMonsterType() == MonsterType.FUSION) {
+                        return "fusion_monster_card";
+                    } else if (monsterCard.getMonsterType() == MonsterType.RITUAL) {
+                        return "ritual_monster_card";
+                    } else
+                        return "normal_monster_card";
+                } else if (card.getIsSpell() && card instanceof SpellProperties) {
+                    return "spell_card";
+                } else if (card.getIsTrap() && card instanceof TrapProperties) {
+                    return "trap_card";
+                } else
+                    return "card_back";
+            }
+        }
     }
 }

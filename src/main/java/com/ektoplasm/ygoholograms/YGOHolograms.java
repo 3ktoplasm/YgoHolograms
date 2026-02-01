@@ -2,6 +2,7 @@ package com.ektoplasm.ygoholograms;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
+import com.ektoplasm.ygoholograms.entity.CardTextures;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
 import com.ektoplasm.ygoholograms.entity.client.CardHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
@@ -143,22 +144,29 @@ public class YGOHolograms
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event)
         {
+            event.enqueueWork(CardTextures::init);
+
             for (String name : monsterNames) {
                 EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
                         renderManager -> new MonsterHologramRenderer(name, renderManager));
             }
 
-            for (int i = 0 ; i < ModEntityTypes.cardNames.length; i++) {
-                String name = ModEntityTypes.cardNames[i];
-                EntityRenderers.register(ModEntityTypes.YGO_CARDS.get(name).get(),
-                        renderManager -> new CardHologramRenderer(name, false, renderManager));
-            }
+            EntityRenderers.register(ModEntityTypes.YGO_CARD.get(),
+                    renderManager -> new CardHologramRenderer( false, renderManager));
+            EntityRenderers.register(ModEntityTypes.YGO_CARD_VERTICAL.get(),
+                    renderManager -> new CardHologramRenderer(true, renderManager));
 
-            for (int i = 0 ; i < ModEntityTypes.cardNames.length; i++) {
-                String name = ModEntityTypes.cardNames[i];
-                EntityRenderers.register(ModEntityTypes.YGO_CARDS_VERTICAL.get(name).get(),
-                        renderManager -> new CardHologramRenderer(name, true, renderManager));
-            }
+//            for (int i = 0 ; i < ModEntityTypes.cardNames.length; i++) {
+//                String name = ModEntityTypes.cardNames[i];
+//                EntityRenderers.register(ModEntityTypes.YGO_CARDS.get(name).get(),
+//                        renderManager -> new CardHologramRenderer(name, false, renderManager));
+//            }
+
+//            for (int i = 0 ; i < ModEntityTypes.cardNames.length; i++) {
+//                String name = ModEntityTypes.cardNames[i];
+//                EntityRenderers.register(ModEntityTypes.YGO_CARDS_VERTICAL.get(name).get(),
+//                        renderManager -> new CardHologramRenderer(name, true, renderManager));
+//            }
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
             MenuScreens.<DuelContainer, DuelContainerScreen<DuelContainer>>register(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), DuelScreenBase::new);

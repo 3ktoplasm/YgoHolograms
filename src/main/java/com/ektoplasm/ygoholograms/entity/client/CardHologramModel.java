@@ -6,12 +6,10 @@ import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib3.model.AnimatedGeoModel;
 
 public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
-    private String name;
     private boolean vertical;
 
-    public CardHologramModel(String name, boolean vertical) {
+    public CardHologramModel(boolean vertical) {
         super();
-        this.name = name;
         this.vertical = vertical;
     }
 
@@ -22,9 +20,6 @@ public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
             return "card.geo.json";
         }
     }
-    public String getTextureName() {
-        return name + "_texture.png";
-    }
 
     @Override
     public ResourceLocation getModelResource(CardHologramEntity object) {
@@ -32,8 +27,8 @@ public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
     }
 
     @Override
-    public ResourceLocation getTextureResource(CardHologramEntity object) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + getTextureName());
+    public ResourceLocation getTextureResource(CardHologramEntity entity) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + entity.getTextureName() + "_texture.png");
     }
 
     @Override

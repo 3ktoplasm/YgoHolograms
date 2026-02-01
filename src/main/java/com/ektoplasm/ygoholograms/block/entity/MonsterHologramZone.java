@@ -96,7 +96,7 @@ public class MonsterHologramZone extends HologramZone {
 
     public void spawnEntities(ServerLevel level, CardHolder holder) {
         if (getCardPosition().isFaceUp) {
-            EntityType<CardHologramEntity> cardEntityType = cardEntityTypeFromHolder(holder);
+            EntityType<CardHologramEntity> cardEntityType = YGO_CARD.get();
             CardHologramEntity cardEntity = spawnHere(cardEntityType, level, getCardYRot(), 0.0f);
 
             // Save card information in the card entity and sync it with client
@@ -111,7 +111,7 @@ public class MonsterHologramZone extends HologramZone {
                 setMonsterSpawned(true);
             }
         } else {
-            setCardUUID(spawnHere(CARD_BACK.get(), level, getCardYRot(), 0.0f).getUUID());
+            setCardUUID(spawnHere(YGO_CARD.get(), level, getCardYRot(), 0.0f).getUUID());
         }
         setSummoned(true);
     }

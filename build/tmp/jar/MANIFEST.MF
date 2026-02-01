@@ -3,7 +3,7 @@ Specification-Title: ygoholograms
 Specification-Vendor: Ektoplasm
 Specification-Version: 1
 Implementation-Title: YGOHolograms
-Implementation-Version: 1.19.2-0.5
+Implementation-Version: 1.19.2-0.7
 Implementation-Vendor: Ektoplasm
-Implementation-Timestamp: 2025-12-31T11:09:02+1100
+Implementation-Timestamp: 2026-01-31T20:16:41+1100
 

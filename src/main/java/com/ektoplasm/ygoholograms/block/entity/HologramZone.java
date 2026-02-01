@@ -15,9 +15,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.*;
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.TRAP_CARD;
-
 public abstract class HologramZone {
     protected final byte zoneId;
     protected BlockPos pos;
@@ -44,45 +41,45 @@ public abstract class HologramZone {
         return sb.toString();
     }
 
-    protected static EntityType<CardHologramEntity> cardEntityTypeFromHolder(CardHolder holder) {
-        // If specific texture for this card exists, take it
-        String name = simplifyName(holder.getCard().getName());
-        if (YGO_CARDS.containsKey(name)) {
-            return YGO_CARDS.get(name).get();
-        }
-        EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD.get();
-        if (holder.getCard().getIsMonster() && holder.getCard() instanceof MonsterProperties properties) {
-            if (properties.getMonsterType() == null && properties.hasEffect) {
-                cardEntityType = EFFECT_MONSTER_CARD.get();
-            } else if (properties.getMonsterType() == MonsterType.FUSION) {
-                cardEntityType = FUSION_MONSTER_CARD.get();
-            } else if (properties.getMonsterType() == MonsterType.RITUAL) {
-                cardEntityType = RITUAL_MONSTER_CARD.get();
-            }
-        } else {
-            if (holder.getCard().getIsSpell()) {
-                cardEntityType = SPELL_CARD.get();
-            } else if (holder.getCard().getIsTrap()) {
-                cardEntityType = TRAP_CARD.get();
-            }
-        }
-        return cardEntityType;
-    }
-
-    protected static EntityType<CardHologramEntity> VerticalCardEntityTypeFromHolder(CardHolder holder) {
-        // If specific texture for this card exists, take it
-        String name = simplifyName(holder.getCard().getName());
-        if (YGO_CARDS_VERTICAL.containsKey(name)) {
-            return YGO_CARDS_VERTICAL.get(name).get();
-        }
-        EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD_VERTICAL.get();
-        if (holder.getCard().getIsSpell()) {
-            cardEntityType = SPELL_CARD_VERTICAL.get();
-        } else if (holder.getCard().getIsTrap()) {
-            cardEntityType = TRAP_CARD_VERTICAL.get();
-        }
-        return cardEntityType;
-    }
+//    protected static EntityType<CardHologramEntity> cardEntityTypeFromHolder(CardHolder holder) {
+//        // If specific texture for this card exists, take it
+//        String name = simplifyName(holder.getCard().getName());
+//        if (YGO_CARDS.containsKey(name)) {
+//            return YGO_CARDS.get(name).get();
+//        }
+//        EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD.get();
+//        if (holder.getCard().getIsMonster() && holder.getCard() instanceof MonsterProperties properties) {
+//            if (properties.getMonsterType() == null && properties.hasEffect) {
+//                cardEntityType = EFFECT_MONSTER_CARD.get();
+//            } else if (properties.getMonsterType() == MonsterType.FUSION) {
+//                cardEntityType = FUSION_MONSTER_CARD.get();
+//            } else if (properties.getMonsterType() == MonsterType.RITUAL) {
+//                cardEntityType = RITUAL_MONSTER_CARD.get();
+//            }
+//        } else {
+//            if (holder.getCard().getIsSpell()) {
+//                cardEntityType = SPELL_CARD.get();
+//            } else if (holder.getCard().getIsTrap()) {
+//                cardEntityType = TRAP_CARD.get();
+//            }
+//        }
+//        return cardEntityType;
+//    }
+//
+//    protected static EntityType<CardHologramEntity> VerticalCardEntityTypeFromHolder(CardHolder holder) {
+//        // If specific texture for this card exists, take it
+//        String name = simplifyName(holder.getCard().getName());
+//        if (YGO_CARDS_VERTICAL.containsKey(name)) {
+//            return YGO_CARDS_VERTICAL.get(name).get();
+//        }
+//        EntityType<CardHologramEntity> cardEntityType = NORMAL_MONSTER_CARD_VERTICAL.get();
+//        if (holder.getCard().getIsSpell()) {
+//            cardEntityType = SPELL_CARD_VERTICAL.get();
+//        } else if (holder.getCard().getIsTrap()) {
+//            cardEntityType = TRAP_CARD_VERTICAL.get();
+//        }
+//        return cardEntityType;
+//    }
 
     public HologramZone(byte zoneId, BlockPos pos, float yRot) {
         this.zoneId = zoneId;

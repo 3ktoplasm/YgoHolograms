@@ -37,12 +37,12 @@ public class SpellTrapHologramZone extends HologramZone {
     @Override
     public void spawnEntities(ServerLevel level, CardHolder holder) {
         if (getCardPosition().isFaceUp) {
-            EntityType<CardHologramEntity> cardEntityType = VerticalCardEntityTypeFromHolder(holder);
+            EntityType<CardHologramEntity> cardEntityType = YGO_CARD_VERTICAL.get();
             CardHologramEntity cardEntity = spawnHere(cardEntityType, level, yRot, 0.0f);
             cardEntity.setHolder(holder);
             setCardUUID(cardEntity.getUUID());
         } else {
-            setCardUUID(spawnHere(CARD_BACK.get(), level, yRot, 0.0f).getUUID());
+            setCardUUID(spawnHere(YGO_CARD.get(), level, yRot, 0.0f).getUUID());
         }
         setSummoned(true);
     }

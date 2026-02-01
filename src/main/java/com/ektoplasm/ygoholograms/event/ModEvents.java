@@ -2,6 +2,7 @@ package com.ektoplasm.ygoholograms.event;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
+import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -16,11 +17,8 @@ public class ModEvents {
             ModEntityTypes.YGO_MONSTERS.forEach((name, monster) ->
                     event.put(monster.get(), MonsterHologramEntity.setAttributes()));
 
-            ModEntityTypes.YGO_CARDS.forEach((name, card) ->
-                    event.put(card.get(), MonsterHologramEntity.setAttributes()));
-
-            ModEntityTypes.YGO_CARDS_VERTICAL.forEach((name, card) ->
-                    event.put(card.get(), MonsterHologramEntity.setAttributes()));
+            event.put(ModEntityTypes.YGO_CARD.get(), CardHologramEntity.setAttributes());
+            event.put(ModEntityTypes.YGO_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
         }
     }
 }
