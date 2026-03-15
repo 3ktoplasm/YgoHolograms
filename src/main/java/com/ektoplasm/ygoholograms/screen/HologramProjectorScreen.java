@@ -13,17 +13,17 @@ import net.minecraft.world.entity.player.Inventory;
 public class HologramProjectorScreen extends AbstractContainerScreen<HologramProjectorMenu> {
 
     private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/hologram_projector_gui.png");
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/gui/hologram_projector_gui.png");
     public static final ResourceLocation UP_ATK_ICON =
-            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/mon_up_atk_icon.png");
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/gui/mon_up_atk_icon.png");
     public static final ResourceLocation UP_DEF_ICON =
-            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/mon_up_def_icon.png");
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/gui/mon_up_def_icon.png");
     public static final ResourceLocation DOWN_ATK_ICON =
-            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/down_atk_icon.png");
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/gui/down_atk_icon.png");
     public static final ResourceLocation DOWN_DEF_ICON =
-            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/down_def_icon.png");
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/gui/down_def_icon.png");
     public static final ResourceLocation ST_UP_ICON =
-            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/gui/st_up_icon.png");
+            ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/gui/st_up_icon.png");
 
     public HologramProjectorScreen(HologramProjectorMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);

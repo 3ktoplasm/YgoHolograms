@@ -5,7 +5,6 @@ import com.ektoplasm.ygoholograms.block.custom.HoloDuelBlock;
 import com.ektoplasm.ygoholograms.block.custom.HologramProjector;
 import com.ektoplasm.ygoholograms.item.ModCreativeModeTab;
 import com.ektoplasm.ygoholograms.item.ModItems;
-import de.cas_ual_ty.ydm.YDM;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -24,7 +23,7 @@ import java.util.function.Supplier;
 
 public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, YGOHolograms.MODID);
+            DeferredRegister.create(ForgeRegistries.BLOCKS, YGOHolograms.MOD_ID);
 
     public static final RegistryObject<Block> HOLOGRAM_PROJECTOR = registerBlock("hologram_projector",
             () -> new HologramProjector(BlockBehaviour.Properties.of(Material.METAL)

@@ -3,9 +3,6 @@ package com.ektoplasm.ygoholograms.entity;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
@@ -14,10 +11,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-import java.io.File;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
@@ -31,13 +25,13 @@ public class ModEntityTypes {
     public static final float DEFAULT_VERTICAL_CARD_HEIGHT = 3.0f;
 
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, YGOHolograms.MODID);
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, YGOHolograms.MOD_ID);
 
     public static RegistryObject<EntityType<MonsterHologramEntity>> newMonster(String name) {
         return ENTITY_TYPES.register(name,
                 () -> EntityType.Builder.of(MonsterHologramEntity::new, MobCategory.MONSTER)
                         .sized(DEFAULT_MONSTER_WIDTH, DEFAULT_MONSTER_HEIGHT)
-                        .build(fromNamespaceAndPath(YGOHolograms.MODID, name).toString()));
+                        .build(fromNamespaceAndPath(YGOHolograms.MOD_ID, name).toString()));
     }
 
     // MONSTERS
@@ -120,14 +114,14 @@ public class ModEntityTypes {
                     () -> EntityType.Builder.of((EntityType<CardHologramEntity> pEntityType, Level pLevel) ->
                                     new CardHologramEntity(pEntityType, pLevel), MobCategory.MISC)
                             .sized(DEFAULT_CARD_WIDTH, DEFAULT_CARD_HEIGHT)
-                            .build(fromNamespaceAndPath(YGOHolograms.MODID, "ygo_card").toString()));
+                            .build(fromNamespaceAndPath(YGOHolograms.MOD_ID, "ygo_card").toString()));
 
     public static RegistryObject<EntityType<CardHologramEntity>> YGO_CARD_VERTICAL =
             ENTITY_TYPES.register("ygo_card_vertical",
                     () -> EntityType.Builder.of((EntityType<CardHologramEntity> pEntityType, Level pLevel) ->
                                     new CardHologramEntity(pEntityType, pLevel, true), MobCategory.MISC)
                             .sized(DEFAULT_VERTICAL_CARD_WIDTH, DEFAULT_VERTICAL_CARD_HEIGHT)
-                            .build(fromNamespaceAndPath(YGOHolograms.MODID, "ygo_card_vertical").toString()));
+                            .build(fromNamespaceAndPath(YGOHolograms.MOD_ID, "ygo_card_vertical").toString()));
 
     public static void register(IEventBus eventBus) {
         for (String name : monsterNames) {

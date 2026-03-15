@@ -2,8 +2,6 @@ package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.block.ModBlocks;
-import de.cas_ual_ty.ydm.YdmEntityTypes;
-import de.cas_ual_ty.ydm.YdmTileEntityTypes;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -12,7 +10,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, YGOHolograms.MODID);
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, YGOHolograms.MOD_ID);
 
     public static final RegistryObject<BlockEntityType<HologramProjectorEntity>> HOLOGRAM_PROJECTOR =
             BLOCK_ENTITIES.register("hologram_projector", () ->

@@ -2,8 +2,10 @@ package com.ektoplasm.ygoholograms;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
+import com.ektoplasm.ygoholograms.clientutil.CardTextureFiles;
 import com.ektoplasm.ygoholograms.entity.CardTextures;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
+import com.ektoplasm.ygoholograms.clientutil.YGOHResourcePackLoader;
 import com.ektoplasm.ygoholograms.entity.client.CardHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
@@ -40,16 +42,21 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import org.slf4j.Logger;
 import software.bernie.geckolib3.GeckoLib;
 
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.monsterNames;
 
 // The value here should match an entry in the META-INF/mods.toml file
-@Mod(YGOHolograms.MODID)
+@Mod(YGOHolograms.MOD_ID)
 public class YGOHolograms
 {
     // Define mod id in a common place for everything to reference
-    public static final String MODID = "ygoholograms";
+    public static final String MOD_ID = "ygoholograms";
     // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
     public static SimpleChannel channel;
@@ -91,15 +98,19 @@ public class YGOHolograms
 //        Config.items.forEach((item) -> LOGGER.info("ITEM >> {}", item.toString()));
     }
 
+    public static void log(String s)
+    {
+        LOGGER.info("[" + MOD_ID + "] " + s);
+    }
+
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event)
     {
         // Do something when the server starts
-        LOGGER.info("HELLO from server starting");
     }
 
-    @Mod.EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
+    @Mod.EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static class ClientTickHandler {
         @SubscribeEvent
         public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -138,13 +149,16 @@ public class YGOHolograms
 
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-    @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents
     {
         @SubscribeEvent
-        public static void onClientSetup(FMLClientSetupEvent event)
-        {
-            event.enqueueWork(CardTextures::init);
+        public static void onClientSetup(FMLClientSetupEvent event) throws IOException {
+            event.enqueueWork(CardTextureFiles::initFolders);
+            event.enqueueWork(CardTextureFiles::init);
+//            event.enqueueWork(CardTextures::init);
+            event.enqueueWork(YGOHResourcePackLoader::register);
+
 
             for (String name : monsterNames) {
                 EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
@@ -170,7 +184,6 @@ public class YGOHolograms
 
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
             MenuScreens.<DuelContainer, DuelContainerScreen<DuelContainer>>register(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), DuelScreenBase::new);
-
         }
     }
 }

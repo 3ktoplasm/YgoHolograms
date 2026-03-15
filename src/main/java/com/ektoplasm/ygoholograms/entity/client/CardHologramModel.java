@@ -23,12 +23,12 @@ public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
 
     @Override
     public ResourceLocation getModelResource(CardHologramEntity object) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "geo/card/" + getGeoName());
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "geo/card/" + getGeoName());
     }
 
     @Override
     public ResourceLocation getTextureResource(CardHologramEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + entity.getTextureName() + "_texture.png");
+        return entity.getTextureResource();
     }
 
     @Override

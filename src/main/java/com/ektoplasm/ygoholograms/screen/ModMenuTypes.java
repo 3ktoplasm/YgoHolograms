@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, YGOHolograms.MODID);
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, YGOHolograms.MOD_ID);
 
     public static final RegistryObject<MenuType<HologramProjectorMenu>> HOLOGRAM_PROJECTOR_MENU =
             registerMenuType("hologram_projector_menu", HologramProjectorMenu::new);

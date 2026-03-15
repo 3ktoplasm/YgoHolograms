@@ -1,5 +1,6 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
+import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
@@ -105,7 +106,7 @@ public class MonsterHologramZone extends HologramZone {
             setCardUUID(cardEntity.getUUID());
 
             // Spawn corresponding monster model
-            String name = simplifyName(holder.getCard().getName());
+            String name = Utils.simplifyName(holder.getCard().getName());
             if (YGO_MONSTERS.containsKey(name)) {
                 setMonsterUUID(spawnHere((YGO_MONSTERS.get(name)).get(), level, yRot, 0.0f).getUUID());
                 setMonsterSpawned(true);
