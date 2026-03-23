@@ -2,6 +2,7 @@ package com.ektoplasm.ygoholograms.block.entity;
 
 import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
+import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.core.BlockPos;
@@ -97,20 +98,22 @@ public class MonsterHologramZone extends HologramZone {
 
     public void spawnEntities(ServerLevel level, CardHolder holder) {
         if (getCardPosition().isFaceUp) {
-            EntityType<CardHologramEntity> cardEntityType = YGO_CARD.get();
-            CardHologramEntity cardEntity = spawnHere(cardEntityType, level, getCardYRot(), 0.0f);
-
-            // Save card information in the card entity and sync it with client
-            cardEntity.setHolder(holder);
-
+            // Spawn card
+            CardHologramEntity cardEntity = spawnHere(YGO_CARD.get(), level, getCardYRot(), 0.0f);
             setCardUUID(cardEntity.getUUID());
+            cardEntity.setHolder(holder); // Save card information in the card entity and sync it with client
 
-            // Spawn corresponding monster model
-            String name = Utils.simplifyName(holder.getCard().getName());
-            if (YGO_MONSTERS.containsKey(name)) {
-                setMonsterUUID(spawnHere((YGO_MONSTERS.get(name)).get(), level, yRot, 0.0f).getUUID());
+            // Spawn monster
+            if (Utils.monsterHasModel(holder.getCard().getName())) {
+                MonsterHologramEntity monsterEntity = spawnHere(YGO_MONSTER.get(), level, yRot, 0.0f);
+                setMonsterUUID(monsterEntity.getUUID());
+                monsterEntity.setHolder(holder);
                 setMonsterSpawned(true);
             }
+//            String name = Utils.simplifyName(holder.getCard().getName());
+//            if (YGO_MONSTERS.containsKey(name)) {
+//                setMonsterUUID(spawnHere((YGO_MONSTERS.get(name)).get(), level, yRot, 0.0f).getUUID());
+//            }
         } else {
             setCardUUID(spawnHere(YGO_CARD.get(), level, getCardYRot(), 0.0f).getUUID());
         }

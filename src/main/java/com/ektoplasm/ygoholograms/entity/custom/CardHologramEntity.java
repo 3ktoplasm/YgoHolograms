@@ -24,64 +24,12 @@ import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 public class CardHologramEntity extends HologramEntity{
     private boolean isVertical;
 
-    public static final EntityDataAccessor<CompoundTag> holderNbtAccessor = SynchedEntityData.defineId(CardHologramEntity.class, EntityDataSerializers.COMPOUND_TAG);
-
     public CardHologramEntity(EntityType<? extends Mob> pEntityType, Level pLevel, boolean isVertical) {
         super(pEntityType, pLevel);
         this.isVertical = isVertical;
     }
     public CardHologramEntity(EntityType<? extends Mob> pEntityType, Level pLevel) {
         this(pEntityType, pLevel, false);
-    }
-
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(holderNbtAccessor, new CompoundTag());
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag pCompound) {
-        super.addAdditionalSaveData(pCompound);
-        pCompound.merge(entityData.get(holderNbtAccessor));
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) {
-        super.readAdditionalSaveData(pCompound);
-        entityData.set(holderNbtAccessor, pCompound);
-    }
-
-    public static CardHolder readHolderFromNBT(CompoundTag nbt) {
-        Properties card = YdmDatabase.PROPERTIES_LIST.get(nbt.getLong("card_id"));
-        if (card == null) {
-            card = Properties.DUMMY;
-        }
-
-        byte imageIndex = nbt.getByte("image_index");
-        String rarity = nbt.getString("rarity");
-        String code = nbt.getString("code");
-        return new CardHolder(card, imageIndex, rarity, code);
-    }
-
-    public static void writeHolderToNBT(CardHolder holder, CompoundTag nbt) {
-        if (holder.getCard() != Properties.DUMMY) {
-            nbt.putLong("card_id", holder.getCard().getId());
-        }
-
-        nbt.putByte("image_index", holder.imageIndex);
-        nbt.putString("rarity", holder.rarity);
-        nbt.putString("code", holder.code);
-    }
-
-    public void setHolder(CardHolder holder) {
-        CompoundTag holderNbt = new CompoundTag();
-        writeHolderToNBT(holder, holderNbt);
-        entityData.set(CardHologramEntity.holderNbtAccessor, holderNbt);
-    }
-
-    public CardHolder getHolder() {
-        return readHolderFromNBT(getEntityData().get(holderNbtAccessor));
     }
 
     @Override
@@ -113,7 +61,7 @@ public class CardHologramEntity extends HologramEntity{
         if (card == null || card.getName() == "") {
             textureName = "card_back";
         } else {
-            ResourceLocation resource = ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, YGOHResourcePack.PATH_RELATIVE + holder.getImageName() + ".png");
+            ResourceLocation resource = ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, YGOHResourcePack.CARD_ASSETS_DIR + holder.getImageName() + ".png");
             ResourceManager manager = Minecraft.getInstance().getResourceManager();
             if (manager.getResource(resource).isPresent()) {
                 return resource;

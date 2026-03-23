@@ -1,5 +1,9 @@
 package com.ektoplasm.ygoholograms;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+
 public class Utils {
 
     // This function converts the original name of a card (with uppercase letters, spaces, and special symbols)
@@ -16,5 +20,24 @@ public class Utils {
             }
         }
         return sb.toString();
+    }
+
+    public static ResourceLocation getMonsterTextureFromName(String name) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"textures/entity/monster/" + simplifyName(name) + ".png");
+    }
+
+    public static ResourceLocation getMonsterGeoFromName(String name) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"geo/monster/" + simplifyName(name) + ".geo.json");
+    }
+
+    public static ResourceLocation getMonsterAnimationFromName(String name) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"animations/monster/" + simplifyName(name) + ".animation.json");
+    }
+
+    public static boolean monsterHasModel(String name) {
+        ResourceManager manager = Minecraft.getInstance().getResourceManager();
+        return manager.getResource(getMonsterTextureFromName(name)).isPresent() &&
+                manager.getResource(getMonsterGeoFromName(name)).isPresent() &&
+                manager.getResource(getMonsterAnimationFromName(name)).isPresent();
     }
 }

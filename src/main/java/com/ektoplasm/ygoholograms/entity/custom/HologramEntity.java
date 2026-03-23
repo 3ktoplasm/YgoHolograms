@@ -1,5 +1,12 @@
 package com.ektoplasm.ygoholograms.entity.custom;
 
+import de.cas_ual_ty.ydm.YdmDatabase;
+import de.cas_ual_ty.ydm.card.CardHolder;
+import de.cas_ual_ty.ydm.card.properties.Properties;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -20,8 +27,60 @@ import software.bernie.geckolib3.util.GeckoLibUtil;
 abstract public class HologramEntity extends Mob implements IAnimatable {
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
 
+    public static final EntityDataAccessor<CompoundTag> holderNbtAccessor = SynchedEntityData.defineId(HologramEntity.class, EntityDataSerializers.COMPOUND_TAG);
+
     public HologramEntity(EntityType<? extends Mob> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(holderNbtAccessor, new CompoundTag());
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+        pCompound.merge(entityData.get(holderNbtAccessor));
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        entityData.set(holderNbtAccessor, pCompound);
+    }
+
+    public static CardHolder readHolderFromNBT(CompoundTag nbt) {
+        Properties card = YdmDatabase.PROPERTIES_LIST.get(nbt.getLong("card_id"));
+        if (card == null) {
+            card = Properties.DUMMY;
+        }
+
+        byte imageIndex = nbt.getByte("image_index");
+        String rarity = nbt.getString("rarity");
+        String code = nbt.getString("code");
+        return new CardHolder(card, imageIndex, rarity, code);
+    }
+
+    public static void writeHolderToNBT(CardHolder holder, CompoundTag nbt) {
+        if (holder.getCard() != Properties.DUMMY) {
+            nbt.putLong("card_id", holder.getCard().getId());
+        }
+
+        nbt.putByte("image_index", holder.imageIndex);
+        nbt.putString("rarity", holder.rarity);
+        nbt.putString("code", holder.code);
+    }
+
+    public void setHolder(CardHolder holder) {
+        CompoundTag holderNbt = new CompoundTag();
+        writeHolderToNBT(holder, holderNbt);
+        entityData.set(CardHologramEntity.holderNbtAccessor, holderNbt);
+    }
+
+    public CardHolder getHolder() {
+        return readHolderFromNBT(getEntityData().get(holderNbtAccessor));
     }
 
     public static AttributeSupplier setAttributes() {

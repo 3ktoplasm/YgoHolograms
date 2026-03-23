@@ -1,0 +1,117 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.DrollBird",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [0, 13, 2],
+					"cubes": [
+						{"origin": [-6, 7, -8], "size": [12, 12, 20], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "wing",
+					"parent": "body",
+					"pivot": [6, 19, -5],
+					"cubes": [
+						{"origin": [6, 19, -7], "size": [16, 0, 10], "uv": [0, 32]}
+					]
+				},
+				{
+					"name": "wing2",
+					"parent": "body",
+					"pivot": [-6, 19, -5],
+					"cubes": [
+						{"origin": [-22, 19, -7], "size": [16, 0, 10], "uv": [0, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "tail",
+					"parent": "body",
+					"pivot": [0, 19, 12],
+					"cubes": [
+						{"origin": [-3, 19, 12], "size": [6, 0, 11], "uv": [33, 0]}
+					]
+				},
+				{
+					"name": "leg",
+					"parent": "body",
+					"pivot": [6.5, 11, 6],
+					"cubes": [
+						{"origin": [5, 6, 3], "size": [3, 6, 6], "uv": [0, 51]},
+						{"origin": [5.5, 4, 4], "size": [2, 2, 4], "uv": [0, 12]}
+					]
+				},
+				{
+					"name": "lower_leg",
+					"parent": "leg",
+					"pivot": [6.5, 3.95, 5.75],
+					"cubes": [
+						{"origin": [6, 0, 5.5], "size": [1, 4, 1], "uv": [0, 0]},
+						{"origin": [4, -0.1, 1.5], "size": [5, 0, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "leg2",
+					"parent": "body",
+					"pivot": [-6.5, 11, 6],
+					"cubes": [
+						{"origin": [-8, 6, 3], "size": [3, 6, 6], "uv": [0, 51]},
+						{"origin": [-7.5, 4, 4], "size": [2, 2, 4], "uv": [0, 12]}
+					]
+				},
+				{
+					"name": "lower_leg2",
+					"parent": "leg2",
+					"pivot": [-6.5, 3.95, 5.75],
+					"cubes": [
+						{"origin": [-7, 0, 5.5], "size": [1, 4, 1], "uv": [0, 0]},
+						{"origin": [-9, -0.1, 1.5], "size": [5, 0, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "neck",
+					"parent": "body",
+					"pivot": [0, 18.5, -7],
+					"cubes": [
+						{"origin": [-1.5, 18, -9], "size": [3, 7, 4], "uv": [32, 51]}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "neck",
+					"pivot": [0, 25, -7.5],
+					"cubes": [
+						{"origin": [-3, 25, -10.75], "size": [6, 4, 5], "uv": [44, 11]},
+						{"origin": [-3, 26, -18.75], "size": [6, 1, 8], "uv": [0, 42]}
+					]
+				},
+				{
+					"name": "hair",
+					"parent": "head",
+					"pivot": [0, 29, -5.75],
+					"cubes": [
+						{"origin": [-5, 29, -5.75], "size": [10, 5, 0], "uv": [12, 51]}
+					]
+				},
+				{
+					"name": "beak",
+					"parent": "head",
+					"pivot": [0, 25.5, -10.75],
+					"cubes": [
+						{"origin": [-3, 25, -18.75], "size": [6, 1, 8], "uv": [28, 42]}
+					]
+				}
+			]
+		}
+	]
+}

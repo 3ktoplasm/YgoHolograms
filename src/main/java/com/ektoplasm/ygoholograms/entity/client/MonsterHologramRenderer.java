@@ -12,20 +12,20 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib3.renderers.geo.GeoEntityRenderer;
 
 public class MonsterHologramRenderer extends GeoEntityRenderer<MonsterHologramEntity> {
-    private String name;
+//    private String name;
 
-    public MonsterHologramRenderer(String name, EntityRendererProvider.Context renderManager) {
-        super(renderManager, new MonsterHologramModel(name));
-        this.name = name;
+    public MonsterHologramRenderer(EntityRendererProvider.Context renderManager) {
+        super(renderManager, new MonsterHologramModel());
+//        this.name = name;
     }
 
-    public String getName() {
-        return name;
-    }
+//    public String getName() {
+//        return name;
+//    }
 
     @Override
-    public ResourceLocation getTextureLocation(MonsterHologramEntity instance) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/entity/monster/" + getName() + "_texture.png");
+    public ResourceLocation getTextureLocation(MonsterHologramEntity entity) {
+        return modelProvider.getTextureResource(entity);
     }
 
     @Override

@@ -14,9 +14,9 @@ public class ModEvents {
     public static class ModEventBusEvents {
         @SubscribeEvent
         public static void entityAttributeEvent(EntityAttributeCreationEvent event) {
-            ModEntityTypes.YGO_MONSTERS.forEach((name, monster) ->
-                    event.put(monster.get(), MonsterHologramEntity.setAttributes()));
-
+//            ModEntityTypes.YGO_MONSTERS.forEach((name, monster) ->
+//                    event.put(monster.get(), MonsterHologramEntity.setAttributes()));
+            event.put(ModEntityTypes.YGO_MONSTER.get(), MonsterHologramEntity.setAttributes());
             event.put(ModEntityTypes.YGO_CARD.get(), CardHologramEntity.setAttributes());
             event.put(ModEntityTypes.YGO_CARD_VERTICAL.get(), CardHologramEntity.setAttributes());
         }

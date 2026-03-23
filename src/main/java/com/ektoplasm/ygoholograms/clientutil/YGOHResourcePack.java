@@ -4,6 +4,7 @@ import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.google.common.base.CharMatcher;
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonObject;
+import de.cas_ual_ty.ydm.YDM;
 import net.minecraft.Util;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.FilePackResources;
@@ -24,8 +25,10 @@ import java.util.function.Predicate;
 
 public class YGOHResourcePack extends FilePackResources
 {
-    public static final String PATH_RELATIVE = "textures/entity/card/";
-    public static final String PATH_PREFIX = "assets/" + YGOHolograms.MOD_ID + "/" + PATH_RELATIVE;
+    public static final String CARD_ASSETS_DIR = "card_textures/";
+    public static final String CARD_ASSETS_PATH = "assets/" + YGOHolograms.MOD_ID + "/" + CARD_ASSETS_DIR;
+    public static final String MONSTER_ASSETS_DIR = "monster_models/";
+    public static final String MONSTER_ASSETS_PATH = "assets/" + YGOHolograms.MOD_ID + "/" + MONSTER_ASSETS_DIR;
 
     private static final boolean OS_WINDOWS = Util.getPlatform() == Util.OS.WINDOWS;
     private static final CharMatcher BACKSLASH_MATCHER = CharMatcher.is('\\');
@@ -62,7 +65,7 @@ public class YGOHResourcePack extends FilePackResources
 
         if(image == null)
         {
-            throw new ResourcePackFileNotFoundException(CardTextureFiles.mainFolder, resourcePath);
+            throw new ResourcePackFileNotFoundException(LocalResourceFiles.mainFolder, resourcePath);
         }
         else
         {
@@ -79,31 +82,33 @@ public class YGOHResourcePack extends FilePackResources
     @Nullable
     private File getFile(String filename)
     {
-        if(!filename.endsWith(".png"))
-        {
+//        if(!filename.endsWith(".png"))
+//        {
+//            return null;
+//        }
+
+        File file;
+
+        // We only look for assets with the following paths as prefix
+        if(filename.startsWith(YGOHResourcePack.CARD_ASSETS_PATH)) {
+            filename = filename.substring(YGOHResourcePack.CARD_ASSETS_PATH.length()); // We remove that prefix part
+            file = new File(LocalResourceFiles.cardTexturesFolder, filename); // Get the file
+        } else if (filename.startsWith(YGOHResourcePack.MONSTER_ASSETS_PATH)) {
+            filename = filename.substring(YGOHResourcePack.MONSTER_ASSETS_PATH.length());
+            file = new File(LocalResourceFiles.monsterModelsFolder, filename);
+        } else {
             return null;
         }
 
-        // We only look for assets with this path as prefix (so eg. no models)
-        if(!filename.startsWith(YGOHResourcePack.PATH_PREFIX))
+        if(file.exists())
         {
-            return null;
-        }
-
-        // We remove that prefix part
-        filename = filename.substring(YGOHResourcePack.PATH_PREFIX.length());
-
-        // Get the file
-        File image = new File(CardTextureFiles.mainFolder, filename);
-
-        if(image.exists())
-        {
-            return image;
+            return file;
         }
         else
         {
             return null;
         }
+
     }
 
     @Override

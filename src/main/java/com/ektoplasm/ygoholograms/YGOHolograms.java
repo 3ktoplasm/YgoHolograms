@@ -2,10 +2,9 @@ package com.ektoplasm.ygoholograms;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
-import com.ektoplasm.ygoholograms.clientutil.CardTextureFiles;
-import com.ektoplasm.ygoholograms.entity.CardTextures;
+import com.ektoplasm.ygoholograms.clientutil.LocalResourceFiles;
+import com.ektoplasm.ygoholograms.clientutil.YGOHResourcePackFinder;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
-import com.ektoplasm.ygoholograms.clientutil.YGOHResourcePackLoader;
 import com.ektoplasm.ygoholograms.entity.client.CardHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
@@ -23,11 +22,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.RepositorySource;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -42,14 +44,8 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import org.slf4j.Logger;
 import software.bernie.geckolib3.GeckoLib;
 
-import javax.imageio.ImageIO;
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.util.List;
 
-import static com.ektoplasm.ygoholograms.entity.ModEntityTypes.monsterNames;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(YGOHolograms.MOD_ID)
@@ -147,23 +143,38 @@ public class YGOHolograms
         }
     }
 
+    @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
+    public class RuntimePackRegistration {
+
+        @SubscribeEvent
+        public static void addPackFinders(AddPackFindersEvent event) {
+            if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
+
+            RepositorySource source = new YGOHResourcePackFinder();
+
+            event.addRepositorySource(source);
+        }
+    }
+
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents
     {
         @SubscribeEvent
-        public static void onClientSetup(FMLClientSetupEvent event) throws IOException {
-            event.enqueueWork(CardTextureFiles::initFolders);
-            event.enqueueWork(CardTextureFiles::init);
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(LocalResourceFiles::initFolders);
+            event.enqueueWork(LocalResourceFiles::init);
 //            event.enqueueWork(CardTextures::init);
-            event.enqueueWork(YGOHResourcePackLoader::register);
+//            event.enqueueWork(YGOHResourcePackLoader::register);
 
 
-            for (String name : monsterNames) {
-                EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
-                        renderManager -> new MonsterHologramRenderer(name, renderManager));
-            }
+//            for (String name : monsterNames) {
+//                EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
+//                        renderManager -> new MonsterHologramRenderer(name, renderManager));
+//            }
+
+            EntityRenderers.register(ModEntityTypes.YGO_MONSTER.get(), MonsterHologramRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.YGO_CARD.get(),
                     renderManager -> new CardHologramRenderer( false, renderManager));
