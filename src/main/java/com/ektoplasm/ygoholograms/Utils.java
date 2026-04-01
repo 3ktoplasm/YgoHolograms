@@ -3,6 +3,7 @@ package com.ektoplasm.ygoholograms;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
+import software.bernie.geckolib3.resource.GeckoLibCache;
 
 public class Utils {
 
@@ -22,22 +23,41 @@ public class Utils {
         return sb.toString();
     }
 
-    public static ResourceLocation getMonsterTextureFromName(String name) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"textures/entity/monster/" + simplifyName(name) + ".png");
+    public static ResourceLocation getMonsterTexture(String name) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"textures/" + simplifyName(name) + ".png");
     }
 
-    public static ResourceLocation getMonsterGeoFromName(String name) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"geo/monster/" + simplifyName(name) + ".geo.json");
+    public static ResourceLocation getMonsterGeo(String name) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"geo/" + simplifyName(name) + ".geo.json");
     }
 
-    public static ResourceLocation getMonsterAnimationFromName(String name) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"animations/monster/" + simplifyName(name) + ".animation.json");
+    public static ResourceLocation getMonsterAnimation(String name) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"animations/" + simplifyName(name) + ".animation.json");
+    }
+
+    public static boolean monsterHasTexture(String name) {
+        return Minecraft.getInstance().getResourceManager().getResource(getMonsterTexture(name)).isPresent();
+    }
+
+    public static boolean monsterHasGeo(String name) {
+        return Minecraft.getInstance().getResourceManager().getResource(getMonsterGeo(name)).isPresent() &&
+                GeckoLibCache.getInstance().getGeoModels().containsKey(getMonsterGeo(name));
+    }
+
+    public static boolean monsterHasAnimation(String name) {
+        return Minecraft.getInstance().getResourceManager().getResource(getMonsterAnimation(name)).isPresent() &&
+                GeckoLibCache.getInstance().getAnimations().containsKey(getMonsterAnimation(name));
     }
 
     public static boolean monsterHasModel(String name) {
-        ResourceManager manager = Minecraft.getInstance().getResourceManager();
-        return manager.getResource(getMonsterTextureFromName(name)).isPresent() &&
-                manager.getResource(getMonsterGeoFromName(name)).isPresent() &&
-                manager.getResource(getMonsterAnimationFromName(name)).isPresent();
+        return monsterHasTexture(name) && monsterHasGeo(name) && monsterHasAnimation(name);
+    }
+
+    public static ResourceLocation getCardTexture(String name) {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "card_textures/" + name + ".png");
+    }
+
+    public static boolean cardHasTexture(String name) {
+        return Minecraft.getInstance().getResourceManager().getResource(getCardTexture(name)).isPresent();
     }
 }

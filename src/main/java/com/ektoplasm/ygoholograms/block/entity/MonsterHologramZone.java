@@ -104,12 +104,12 @@ public class MonsterHologramZone extends HologramZone {
             cardEntity.setHolder(holder); // Save card information in the card entity and sync it with client
 
             // Spawn monster
-            if (Utils.monsterHasModel(holder.getCard().getName())) {
-                MonsterHologramEntity monsterEntity = spawnHere(YGO_MONSTER.get(), level, yRot, 0.0f);
-                setMonsterUUID(monsterEntity.getUUID());
-                monsterEntity.setHolder(holder);
-                setMonsterSpawned(true);
-            }
+//            if (Utils.monsterHasModel(holder.getCard().getName())) {
+            MonsterHologramEntity monsterEntity = spawnHere(YGO_MONSTER.get(), level, yRot, 0.0f);
+            setMonsterUUID(monsterEntity.getUUID());
+            monsterEntity.setHolder(holder);
+            setMonsterSpawned(true);
+//            }
 //            String name = Utils.simplifyName(holder.getCard().getName());
 //            if (YGO_MONSTERS.containsKey(name)) {
 //                setMonsterUUID(spawnHere((YGO_MONSTERS.get(name)).get(), level, yRot, 0.0f).getUUID());

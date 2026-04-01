@@ -1,15 +1,10 @@
 package com.ektoplasm.ygoholograms.entity.custom;
 
+import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.clientutil.YGOHResourcePack;
-import de.cas_ual_ty.ydm.YdmDatabase;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.properties.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.EntityType;
@@ -61,13 +56,8 @@ public class CardHologramEntity extends HologramEntity{
         if (card == null || card.getName() == "") {
             textureName = "card_back";
         } else {
-            ResourceLocation resource = ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, YGOHResourcePack.CARD_ASSETS_DIR + holder.getImageName() + ".png");
-            ResourceManager manager = Minecraft.getInstance().getResourceManager();
-            if (manager.getResource(resource).isPresent()) {
-                return resource;
-//            String name = Utils.simplifyName(card.getName());
-//            if (CardTextures.hasTexture(name)) {
-//                return name;
+            if (Utils.cardHasTexture(holder.getImageName())) {
+                return Utils.getCardTexture(holder.getImageName());
             } else {
                 if (card.getIsMonster() && card instanceof MonsterProperties monsterCard) {
                     if (monsterCard.isPendulum) {
@@ -113,6 +103,6 @@ public class CardHologramEntity extends HologramEntity{
                     textureName = "card_back";
             }
         }
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/entity/card/layout/" + textureName + ".png");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/card/layout/" + textureName + ".png");
     }
 }

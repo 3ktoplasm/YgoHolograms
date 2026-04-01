@@ -1,5 +1,6 @@
 package com.ektoplasm.ygoholograms.block.entity;
 
+import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorMenu;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.CardItem;
@@ -31,10 +32,15 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 import static com.ektoplasm.ygoholograms.block.custom.HologramProjector.FACING;
 
 public class HologramProjectorEntity extends BlockEntity implements MenuProvider {
+
+    private ArrayList<HologramZone> zones;
+    private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
+    public int lifePoints = 8000;
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(11) {
         @Override
@@ -46,10 +52,6 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     public ItemStackHandler getItemHandler() {
         return itemHandler;
     }
-
-    private ArrayList<HologramZone> zones;
-
-    private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
 
     public ArrayList<HologramZone> getZones() {
         return zones;
@@ -114,6 +116,7 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     protected void saveAdditional(CompoundTag pTag) {
         pTag.put("inventory", itemHandler.serializeNBT());
         zones.forEach(zone -> zone.saveAdditional(pTag));
+        pTag.putInt("LifePoints", lifePoints);
         super.saveAdditional(pTag);
     }
 
@@ -122,6 +125,7 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     public void load(@NotNull CompoundTag pTag) {
         itemHandler.deserializeNBT(pTag.getCompound("inventory"));
         zones.forEach(zone -> zone.load(pTag));
+        lifePoints = pTag.getInt("LifePoints");
         super.load(pTag);
     }
 
@@ -134,6 +138,11 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     @Override
     public @NotNull CompoundTag getUpdateTag() {
         return saveWithoutMetadata();
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        load(tag);
     }
 
     public void drops() {
@@ -157,6 +166,9 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
             blockEntity.zones.forEach(zone -> {
                 CardHolder holder = blockEntity.getCardHolderFromZoneId(zone.getZoneId());
                 if (zone.updateEntities((ServerLevel) level, holder)) {
+                    Random r = new Random();
+                    blockEntity.lifePoints = r.nextInt(8001);
+                    level.sendBlockUpdated(pos, state, state, 3);
                     blockEntity.setChanged();
                 }
             });

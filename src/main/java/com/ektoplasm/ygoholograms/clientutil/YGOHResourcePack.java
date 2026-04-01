@@ -12,6 +12,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.ResourcePackFileNotFoundException;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
 import net.minecraft.util.GsonHelper;
+import net.minecraftforge.resource.PathPackResources;
 
 import javax.annotation.Nullable;
 import java.io.File;
@@ -27,8 +28,6 @@ public class YGOHResourcePack extends FilePackResources
 {
     public static final String CARD_ASSETS_DIR = "card_textures/";
     public static final String CARD_ASSETS_PATH = "assets/" + YGOHolograms.MOD_ID + "/" + CARD_ASSETS_DIR;
-    public static final String MONSTER_ASSETS_DIR = "monster_models/";
-    public static final String MONSTER_ASSETS_PATH = "assets/" + YGOHolograms.MOD_ID + "/" + MONSTER_ASSETS_DIR;
 
     private static final boolean OS_WINDOWS = Util.getPlatform() == Util.OS.WINDOWS;
     private static final CharMatcher BACKSLASH_MATCHER = CharMatcher.is('\\');
@@ -93,9 +92,6 @@ public class YGOHResourcePack extends FilePackResources
         if(filename.startsWith(YGOHResourcePack.CARD_ASSETS_PATH)) {
             filename = filename.substring(YGOHResourcePack.CARD_ASSETS_PATH.length()); // We remove that prefix part
             file = new File(LocalResourceFiles.cardTexturesFolder, filename); // Get the file
-        } else if (filename.startsWith(YGOHResourcePack.MONSTER_ASSETS_PATH)) {
-            filename = filename.substring(YGOHResourcePack.MONSTER_ASSETS_PATH.length());
-            file = new File(LocalResourceFiles.monsterModelsFolder, filename);
         } else {
             return null;
         }

@@ -1,9 +1,10 @@
 package com.ektoplasm.ygoholograms;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
+import com.ektoplasm.ygoholograms.block.entity.HologramProjectorRenderer;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
 import com.ektoplasm.ygoholograms.clientutil.LocalResourceFiles;
-import com.ektoplasm.ygoholograms.clientutil.YGOHResourcePackFinder;
+import com.ektoplasm.ygoholograms.clientutil.RuntimePackSource;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
 import com.ektoplasm.ygoholograms.entity.client.CardHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
@@ -20,10 +21,10 @@ import de.cas_ual_ty.ydm.duel.screen.DuelContainerScreen;
 import de.cas_ual_ty.ydm.duel.screen.DuelScreenBase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.RepositorySource;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
@@ -43,7 +44,10 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 import org.slf4j.Logger;
 import software.bernie.geckolib3.GeckoLib;
+import software.bernie.geckolib3.resource.GeckoLibCache;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 
@@ -127,6 +131,14 @@ public class YGOHolograms
                 }
             }
             isLookingAtCard = maxLook > 1.0D;
+
+//            YGOHolograms.log("=========== RESOURCE MANAGER ===============");
+//            Minecraft.getInstance()
+//                    .getResourceManager()
+//                    .listResources("geo", rl -> true)
+//                    .forEach((rl, res) -> System.out.println("FOUND: " + rl));
+//            YGOHolograms.log("=========== GECKOLIB ===============");
+//            GeckoLibCache.getInstance().getGeoModels().keySet().forEach(rl -> System.out.println("FOUND: " + rl));
         }
 
         @SubscribeEvent
@@ -150,9 +162,11 @@ public class YGOHolograms
         public static void addPackFinders(AddPackFindersEvent event) {
             if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
 
-            RepositorySource source = new YGOHResourcePackFinder();
+//            RepositorySource source = new YGOHResourcePackFinder();
+//            event.addRepositorySource(source);
 
-            event.addRepositorySource(source);
+            Path runtimePath = Paths.get("ygoh_resources");
+            event.addRepositorySource(new RuntimePackSource(runtimePath));
         }
     }
 
@@ -163,7 +177,7 @@ public class YGOHolograms
     {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            event.enqueueWork(LocalResourceFiles::initFolders);
+//            event.enqueueWork(LocalResourceFiles::initFolders);
             event.enqueueWork(LocalResourceFiles::init);
 //            event.enqueueWork(CardTextures::init);
 //            event.enqueueWork(YGOHResourcePackLoader::register);
@@ -173,6 +187,7 @@ public class YGOHolograms
 //                EntityRenderers.register(ModEntityTypes.YGO_MONSTERS.get(name).get(),
 //                        renderManager -> new MonsterHologramRenderer(name, renderManager));
 //            }
+            BlockEntityRenderers.register(ModBlockEntities.HOLOGRAM_PROJECTOR.get(), HologramProjectorRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.YGO_MONSTER.get(), MonsterHologramRenderer::new);
 
