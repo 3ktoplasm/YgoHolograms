@@ -27,13 +27,6 @@ public class ModEntityTypes {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, YGOHolograms.MOD_ID);
 
-//    public static RegistryObject<EntityType<MonsterHologramEntity>> newMonster(String name) {
-//        return ENTITY_TYPES.register(name,
-//                () -> EntityType.Builder.of(MonsterHologramEntity::new, MobCategory.MONSTER)
-//                        .sized(DEFAULT_MONSTER_WIDTH, DEFAULT_MONSTER_HEIGHT)
-//                        .build(fromNamespaceAndPath(YGOHolograms.MOD_ID, name).toString()));
-//    }
-
     // MONSTERS
 //    public static String[] monsterNames =
 //            {
@@ -112,8 +105,6 @@ public class ModEntityTypes {
 //            };
 
 
-//    public static Map<String, RegistryObject<EntityType<MonsterHologramEntity>>> YGO_MONSTERS = new HashMap<>();
-
     public static RegistryObject<EntityType<CardHologramEntity>> YGO_CARD =
             ENTITY_TYPES.register("ygo_card",
                     () -> EntityType.Builder.of((EntityType<CardHologramEntity> pEntityType, Level pLevel) ->
@@ -135,10 +126,6 @@ public class ModEntityTypes {
                             .build(fromNamespaceAndPath(YGOHolograms.MOD_ID, "ygo_monster").toString()));
 
     public static void register(IEventBus eventBus) {
-//        for (String name : monsterNames) {
-//            YGO_MONSTERS.put(name, newMonster(name));
-//        }
-
         ENTITY_TYPES.register(eventBus);
     }
 }

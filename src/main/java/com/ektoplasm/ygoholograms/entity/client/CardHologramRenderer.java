@@ -23,7 +23,6 @@ public class CardHologramRenderer extends GeoEntityRenderer<CardHologramEntity> 
     @Override
     public ResourceLocation getTextureLocation(CardHologramEntity entity) {
         return modelProvider.getTextureResource(entity);
-//        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MODID, "textures/entity/card/" + entity.getTextureName() + "_texture.png");
     }
 
     @Override

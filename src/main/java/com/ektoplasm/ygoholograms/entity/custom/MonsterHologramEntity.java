@@ -4,9 +4,7 @@ import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.properties.Properties;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
@@ -30,8 +28,6 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-//            ResourceLocation resource = ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,
-//                    YGOHResourcePack.MONSTER_ASSETS_DIR + "textures/" + Utils.simplifyName(card.getName()) + ".png");
             if (Utils.monsterHasTexture(card.getName())) {
                 return Utils.getMonsterTexture(card.getName());
             }
@@ -43,8 +39,6 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-//            ResourceLocation resource = ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,
-//                    YGOHResourcePack.MONSTER_ASSETS_DIR + "geo/" + Utils.simplifyName(card.getName()) + ".geo.json");
             if (Utils.monsterHasGeo(card.getName())) {
                 return Utils.getMonsterGeo(card.getName());
             }
@@ -56,8 +50,6 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-//            ResourceLocation resource = ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,
-//                    YGOHResourcePack.MONSTER_ASSETS_DIR + "animations/" + Utils.simplifyName(card.getName()) + ".animation.json");
             if (Utils.monsterHasAnimation(card.getName())) {
                 return Utils.getMonsterAnimation(card.getName());
             }

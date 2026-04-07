@@ -1,6 +1,5 @@
 package com.ektoplasm.ygoholograms.clientutil;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -12,11 +11,11 @@ import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public class RuntimePackSource implements RepositorySource {
+public class YGOHPackSource implements RepositorySource {
 
     private final Path root;
 
-    public RuntimePackSource(Path root) {
+    public YGOHPackSource(Path root) {
         this.root = root;
     }
 

@@ -16,8 +16,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 
 import javax.imageio.ImageIO;
-import javax.json.Json;
-import javax.json.JsonObject;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -36,7 +34,6 @@ public class LocalResourceFiles {
     public static File rootFolder;
     public static File mainFolder;
     public static File cardTexturesFolder;
-    public static File monsterFolder;
     public static File monsterAnimationsFolder;
     public static File monsterGeoFolder;
     public static File monsterTexturesFolder;
@@ -48,11 +45,10 @@ public class LocalResourceFiles {
     public static void initFolders() {
         rootFolder = new File("ygoh_resources");
         YdmIOUtil.createDirIfNonExistant(rootFolder);
-        mainFolder = new File(rootFolder, "assets/ygoholograms");
+        File assetsFolder = new File(rootFolder, "assets");
+        YdmIOUtil.createDirIfNonExistant(assetsFolder);
+        mainFolder = new File(assetsFolder, "ygoholograms");
         YdmIOUtil.createDirIfNonExistant(mainFolder);
-
-//        monsterFolder = new File(mainFolder, "monster");
-//        YdmIOUtil.createDirIfNonExistant(monsterFolder);
 
         cardTexturesFolder = new File(mainFolder, "card_textures");
         YdmIOUtil.createDirIfNonExistant(cardTexturesFolder);
@@ -69,11 +65,11 @@ public class LocalResourceFiles {
             try {
                 if (metaFile.createNewFile()) {
                     FileWriter fw = new FileWriter(metaFile);
-                    JsonObject packJson = Json.createObjectBuilder()
-                            .add("pack", Json.createObjectBuilder()
-                                    .add("pack_format", 9)
-                                    .add("description", "Runtime resources"))
-                            .build();
+                    JsonObject jsonInfos = new JsonObject();
+                    jsonInfos.addProperty("pack_format", 9);
+                    jsonInfos.addProperty("description", "Runtime resources for YGO Holograms");
+                    JsonObject packJson = new JsonObject();
+                    packJson.add("pack", jsonInfos);
                     fw.write(packJson.toString());
                     fw.flush();
                     fw.close();
@@ -87,18 +83,6 @@ public class LocalResourceFiles {
         }
 
         initialisedFolders = true;
-    }
-
-    public static File getCardTextureFile(CardHolder holder) {
-        return new File(cardTexturesFolder, holder.getImageName() + ".png");
-    }
-
-    public static File getCardTextureFile(Properties card, byte imageIndex) {
-        return new File(cardTexturesFolder, card.getImageName(imageIndex) + ".png");
-    }
-
-    public static ResourceLocation getEmptyTextureLocation() {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/card/layout/empty_card.png");
     }
 
     public static String getRepoTreeJson() throws Exception {
@@ -122,13 +106,13 @@ public class LocalResourceFiles {
     public static List<String> getMissingMonsterFiles() {
         try {
             String json = getRepoTreeJson();
-            com.google.gson.JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
             JsonArray tree = root.getAsJsonArray("tree");
 
             List<String> paths = new ArrayList<>();
 
-            for (com.google.gson.JsonElement el : tree) {
-                com.google.gson.JsonObject obj = el.getAsJsonObject();
+            for (JsonElement el : tree) {
+                JsonObject obj = el.getAsJsonObject();
 
                 if (!"blob".equals(obj.get("type").getAsString()))
                     continue;
@@ -198,6 +182,18 @@ public class LocalResourceFiles {
         }
     }
 
+    public static File getCardTextureFile(CardHolder holder) {
+        return new File(cardTexturesFolder, holder.getImageName() + ".png");
+    }
+
+    public static File getCardTextureFile(Properties card, byte imageIndex) {
+        return new File(cardTexturesFolder, card.getImageName(imageIndex) + ".png");
+    }
+
+    public static ResourceLocation getEmptyTextureLocation() {
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/card/layout/empty_card.png");
+    }
+
     public static List<CardHolder> getMissingCardTextures() {
         List<CardHolder> list = new LinkedList<>();
 
@@ -214,7 +210,7 @@ public class LocalResourceFiles {
 
     public static void setExistingRawImagesToFinished() {
         YdmDatabase.forAllCardVariants((card, imageIndex) -> {
-            if (ImageHandler.getCardImageFile(card.getItemImageName(imageIndex)).exists()) {
+            if (ImageHandler.getRawCardImageFile(card.getImageName(imageIndex)).exists()) {
                 ImageHandler.RAW_IMAGE_LIST.setImmediateFinished(card.getImageName(imageIndex));
             }
         });
@@ -286,21 +282,21 @@ public class LocalResourceFiles {
             initFolders();
         }
         try {
-            List<String> paths = getMissingMonsterFiles();
-            List<CardHolder> list = getMissingCardTextures();
+            List<String> missingMonsterFiles = getMissingMonsterFiles();
+            List<CardHolder> missingCardTextures = getMissingCardTextures();
             setExistingRawImagesToFinished(); // Elements of ImageHandler.RAW_IMAGE_LIST are not set to Finished if everything had already been downloaded
 
-            if (paths.isEmpty()) {
+            if (missingMonsterFiles.isEmpty()) {
                 YGOHolograms.log("No missing monster models!");
             } else {
-                YGOHolograms.log("Still missing " + paths.size() + " files for monster models. Downloading in progress...");
-                downloadMonsterFiles(paths);
+                YGOHolograms.log("Still missing " + missingMonsterFiles.size() + " files for monster models. Downloading in progress...");
+                downloadMonsterFiles(missingMonsterFiles);
             }
-            if (list.isEmpty()) {
+            if (missingCardTextures.isEmpty()) {
                 YGOHolograms.log("No missing card textures!");
             } else {
-                YGOHolograms.log("Still missing " + list.size() + " card textures. Generation in progress...");
-                generateCardTextures(list);
+                YGOHolograms.log("Still missing " + missingCardTextures.size() + " card textures. Generation in progress...");
+                generateCardTextures(missingCardTextures);
             }
         } catch (Exception e) {
             YGOHolograms.log("Failed checking missing card textures!");
