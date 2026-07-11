@@ -31,6 +31,7 @@ abstract public class HologramEntity extends Mob implements IAnimatable {
 
     public HologramEntity(EntityType<? extends Mob> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
+        setPersistenceRequired();
     }
 
     @Override

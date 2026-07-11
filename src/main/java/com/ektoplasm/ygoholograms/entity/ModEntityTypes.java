@@ -18,10 +18,10 @@ import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
 
 public class ModEntityTypes {
     public static final float DEFAULT_MONSTER_WIDTH = 1.5f;
-    public static final float DEFAULT_MONSTER_HEIGHT = 6.0f;
-    public static final float DEFAULT_CARD_WIDTH = 1.5f;
+    public static final float DEFAULT_MONSTER_HEIGHT = 2.0f;
+    public static final float DEFAULT_CARD_WIDTH = 2.0f;
     public static final float DEFAULT_CARD_HEIGHT = 0.2f;
-    public static final float DEFAULT_VERTICAL_CARD_WIDTH = 1.5f;
+    public static final float DEFAULT_VERTICAL_CARD_WIDTH = 1.0f;
     public static final float DEFAULT_VERTICAL_CARD_HEIGHT = 3.0f;
 
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =

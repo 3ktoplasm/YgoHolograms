@@ -3,6 +3,7 @@ package com.ektoplasm.ygoholograms.clientutil;
 import com.ektoplasm.ygoholograms.Config;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.google.gson.*;
+import de.cas_ual_ty.ydm.YDM;
 import de.cas_ual_ty.ydm.YdmDatabase;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.properties.Properties;
@@ -18,9 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.net.URI;
 import java.net.URL;
 import java.net.http.HttpClient;
@@ -39,6 +38,24 @@ public class LocalResourceFiles {
     public static File monsterTexturesFolder;
     public static ImageHandler.ImageList CARD_TEXTURES_LIST = new ImageHandler.ImageList();
     public static ImageHandler.ImageList MONSTER_FILES_LIST = new ImageHandler.ImageList();
+
+    public static String modelsDbUrl;
+
+    public static JsonObject localYdmDbInfo = null;
+    public static int localYdmVersionIteration = Integer.MIN_VALUE;
+    public static String localYdmVersionId = null;
+
+    public static JsonObject localCardsDbInfo = null;
+    public static int localCardsVersionIteration = Integer.MIN_VALUE;
+    public static String localCardsVersionId = null;
+
+    public static JsonObject localModelsDbInfo = null;
+    public static int localModelsVersionIteration = Integer.MIN_VALUE;
+    public static String localModelsVersionId = null;
+
+    public static JsonObject remoteModelsDbInfo = null;
+    public static int remoteModelsVersionIteration = Integer.MIN_VALUE;
+    public static String remoteModelsVersionId = null;
 
     public static boolean initialisedFolders = false;
 
@@ -156,8 +173,7 @@ public class LocalResourceFiles {
         {
             try
             {
-                URL url = new URL("https://raw.githubusercontent.com/"
-                        + Config.modelsDbRepo + "/" + Config.modelsDbBranch + "/" + path);
+                URL url = new URL(modelsDbUrl + path);
                 YdmIOUtil.downloadFile(url, targetFile);
                 MONSTER_FILES_LIST.setFinished(path);
             }
@@ -276,10 +292,153 @@ public class LocalResourceFiles {
             }
         }
     }
+    private static boolean readLocalYdmVersion() {
+        try {
+            File version = new File(YDM.mainFolder, "db.json");
+            if (!version.exists()) {
+                YDM.log("Local db.json file does not exist: " + version.getAbsolutePath());
+                return false;
+            }
+
+            YDM.log("Reading local db.json file: " + version.getAbsolutePath());
+            localYdmDbInfo = YdmIOUtil.parseJsonFile(version).getAsJsonObject();
+            localYdmVersionIteration = localYdmDbInfo.get("version_iteration").getAsInt();
+            localYdmVersionId = localYdmDbInfo.get("id").getAsString();
+            return true;
+        } catch (IOException e) {
+            YDM.log("Cannot read local db.json file.");
+            e.printStackTrace();
+        } catch (JsonParseException e) {
+            YDM.log("Cannot parse local db.json file.");
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    private static boolean readLocalCardsVersion() {
+        try {
+            File version = new File(rootFolder, "cards_db.json");
+            if (!version.exists()) {
+                YGOHolograms.log("Local cards_db.json file does not exist: " + version.getAbsolutePath());
+                return false;
+            }
+
+            YGOHolograms.log("Reading local cards_db.json file: " + version.getAbsolutePath());
+            localCardsDbInfo = YdmIOUtil.parseJsonFile(version).getAsJsonObject();
+            localCardsVersionIteration = localCardsDbInfo.get("version_iteration").getAsInt();
+            localCardsVersionId = localCardsDbInfo.get("id").getAsString();
+            return true;
+        } catch (IOException e) {
+            YGOHolograms.log("Cannot read local cards_db.json file.");
+            e.printStackTrace();
+        } catch (JsonParseException e) {
+            YGOHolograms.log("Cannot parse local cards_db.json file.");
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    private static boolean readLocalModelsVersion() {
+        try {
+            File version = new File(rootFolder, "models_db.json");
+            if (!version.exists()) {
+                YGOHolograms.log("Local models_db.json file does not exist: " + version.getAbsolutePath());
+                return false;
+            }
+
+            YGOHolograms.log("Reading local models_db.json file: " + version.getAbsolutePath());
+            localModelsDbInfo = YdmIOUtil.parseJsonFile(version).getAsJsonObject();
+            localModelsVersionIteration = localModelsDbInfo.get("version_iteration").getAsInt();
+            localModelsVersionId = localModelsDbInfo.get("id").getAsString();
+            return true;
+        } catch (IOException e) {
+            YGOHolograms.log("Cannot read local models_db.json file.");
+            e.printStackTrace();
+        } catch (JsonParseException e) {
+            YGOHolograms.log("Cannot parse local models_db.json file.");
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    private static boolean readRemoteModelsVersion() {
+        try {
+            YGOHolograms.log("Reading remote models_db.json file");
+            URL url = new URL(modelsDbUrl + "models_db.json");
+
+            try (InputStream in = YdmIOUtil.urlInputStream(url)) {
+                remoteModelsDbInfo = YdmIOUtil.parseJsonFile(new InputStreamReader(in)).getAsJsonObject();
+                remoteModelsVersionIteration = remoteModelsDbInfo.get("version_iteration").getAsInt();
+                remoteModelsVersionId = remoteModelsDbInfo.get("id").getAsString();
+            }
+
+            return true;
+        } catch (IOException e) {
+            YDM.log("Cannot read remote models_db.json file. Staying on current database...");
+            e.printStackTrace();
+        } catch (NullPointerException | JsonParseException e) {
+            YDM.log("Cannot parse remote models_db.json file. Staying on current database...");
+            ((RuntimeException)e).printStackTrace();
+        }
+
+        return false;
+    }
 
     public static void init() {
         if (!initialisedFolders) {
             initFolders();
+        }
+        modelsDbUrl = "https://raw.githubusercontent.com/" + Config.modelsDbRepo + "/" + Config.modelsDbBranch + "/";
+//        // Check if card_textures is up to date
+//        boolean readYdm = readLocalYdmVersion();
+//        boolean readCards = readLocalCardsVersion();
+//        if (!(readYdm && readCards && localCardsVersionIteration >= localYdmVersionIteration && localCardsVersionId.equals(localYdmVersionId))) {
+//            // Remove all existing card textures
+//            YdmIOUtil.deleteRecursively(cardTexturesFolder);
+//            YdmIOUtil.createDirIfNonExistant(cardTexturesFolder);
+//            // Update cards_db.json
+//            if (readYdm) {
+//                File cardsDbFile = new File(rootFolder, "cards_db.json");
+//                try {
+//                    if (cardsDbFile.exists() || (!cardsDbFile.exists() && cardsDbFile.createNewFile())) {
+//                        FileWriter fw = new FileWriter(cardsDbFile);
+//                        fw.write(localYdmDbInfo.toString());
+//                        fw.flush();
+//                        fw.close();
+//                    }
+//                } catch (IOException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            }
+//        }
+        // Check if models are up to date
+        boolean readModels = readLocalModelsVersion();
+        boolean readRemoteModels = readRemoteModelsVersion();
+        if (!(readModels && readRemoteModels && localModelsVersionIteration >= remoteModelsVersionIteration && localModelsVersionId.equals(remoteModelsVersionId))) {
+            // Remove all existing models
+            YdmIOUtil.deleteRecursively(monsterTexturesFolder);
+            YdmIOUtil.createDirIfNonExistant(monsterTexturesFolder);
+            YdmIOUtil.deleteRecursively(monsterGeoFolder);
+            YdmIOUtil.createDirIfNonExistant(monsterGeoFolder);
+            YdmIOUtil.deleteRecursively(monsterAnimationsFolder);
+            YdmIOUtil.createDirIfNonExistant(monsterAnimationsFolder);
+            // Update models_db.json
+            if (readRemoteModels) {
+                File modelsDbFile = new File(rootFolder, "models_db.json");
+                try {
+                    if (modelsDbFile.exists() || (!modelsDbFile.exists() && modelsDbFile.createNewFile())) {
+                        FileWriter fw = new FileWriter(modelsDbFile);
+                        fw.write(remoteModelsDbInfo.toString());
+                        fw.flush();
+                        fw.close();
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
         }
         try {
             List<String> missingMonsterFiles = getMissingMonsterFiles();

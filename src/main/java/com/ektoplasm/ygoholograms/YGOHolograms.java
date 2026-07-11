@@ -2,7 +2,6 @@ package com.ektoplasm.ygoholograms;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
 import com.ektoplasm.ygoholograms.block.entity.HoloDuelTileRenderer;
-import com.ektoplasm.ygoholograms.block.entity.HologramProjectorRenderer;
 import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
 import com.ektoplasm.ygoholograms.clientutil.LocalResourceFiles;
 import com.ektoplasm.ygoholograms.clientutil.YGOHPackSource;
@@ -176,7 +175,6 @@ public class YGOHolograms
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(LocalResourceFiles::init);
 
-            BlockEntityRenderers.register(ModBlockEntities.HOLOGRAM_PROJECTOR.get(), HologramProjectorRenderer::new);
             BlockEntityRenderers.register(ModBlockEntities.HOLO_DUEL.get(), HoloDuelTileRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.YGO_MONSTER.get(), MonsterHologramRenderer::new);

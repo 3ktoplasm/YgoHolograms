@@ -279,8 +279,22 @@ public class HoloDuelTileEntity extends DuelTileEntity {
                             }
                             blockEntity.extraMonsterHoloZoneLeft.killEntities(serverLevel);
                             blockEntity.extraMonsterHoloZoneLeft.setPos(getHZPos((byte) 3, blockEntity.getBlockPos(), facingDirection, 0, P1Side));
+                            byte zoneLeftPfId = blockEntity.getZonePfIds().get(blockEntity.extraMonsterLeftZoneId);
+                            ZoneOwner zoneLeftOwner = blockEntity.duelManager.getPlayField().getZones().get(zoneLeftPfId).getOwner();
+                            if (zoneLeftOwner == blockEntity.getSidePlayer()) {
+                                blockEntity.extraMonsterHoloZoneLeft.setyRot(facingDirection.toYRot());
+                            } else {
+                                blockEntity.extraMonsterHoloZoneLeft.setyRot(facingDirection.getOpposite().toYRot());
+                            }
                             blockEntity.extraMonsterHoloZoneRight.killEntities(serverLevel);
                             blockEntity.extraMonsterHoloZoneRight.setPos(getHZPos((byte) 1, blockEntity.getBlockPos(), facingDirection, 0, P1Side));
+                            byte zoneRightPfId = blockEntity.getZonePfIds().get(blockEntity.extraMonsterRightZoneId);
+                            ZoneOwner zoneRightOwner = blockEntity.duelManager.getPlayField().getZones().get(zoneRightPfId).getOwner();
+                            if (zoneRightOwner == blockEntity.getSidePlayer()) {
+                                blockEntity.extraMonsterHoloZoneRight.setyRot(facingDirection.toYRot());
+                            } else {
+                                blockEntity.extraMonsterHoloZoneRight.setyRot(facingDirection.getOpposite().toYRot());
+                            }
                         }
                     }
 

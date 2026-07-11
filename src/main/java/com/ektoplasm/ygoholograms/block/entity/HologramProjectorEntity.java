@@ -40,7 +40,6 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
 
     private ArrayList<HologramZone> zones;
     private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
-    public int lifePoints = 8000;
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(11) {
         @Override
@@ -116,7 +115,6 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     protected void saveAdditional(CompoundTag pTag) {
         pTag.put("inventory", itemHandler.serializeNBT());
         zones.forEach(zone -> zone.saveAdditional(pTag));
-        pTag.putInt("LifePoints", lifePoints);
         super.saveAdditional(pTag);
     }
 
@@ -125,7 +123,6 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
     public void load(@NotNull CompoundTag pTag) {
         itemHandler.deserializeNBT(pTag.getCompound("inventory"));
         zones.forEach(zone -> zone.load(pTag));
-        lifePoints = pTag.getInt("LifePoints");
         super.load(pTag);
     }
 
@@ -166,9 +163,6 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
             blockEntity.zones.forEach(zone -> {
                 CardHolder holder = blockEntity.getCardHolderFromZoneId(zone.getZoneId());
                 if (zone.updateEntities((ServerLevel) level, holder)) {
-                    Random r = new Random();
-                    blockEntity.lifePoints = r.nextInt(8001);
-                    level.sendBlockUpdated(pos, state, state, 3);
                     blockEntity.setChanged();
                 }
             });
