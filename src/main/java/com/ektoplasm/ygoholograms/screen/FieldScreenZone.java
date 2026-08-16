@@ -1,6 +1,6 @@
 package com.ektoplasm.ygoholograms.screen;
 
-import com.ektoplasm.ygoholograms.block.entity.FieldHologramZone;
+import com.ektoplasm.ygoholograms.blockentity.FieldHologramZone;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.BlockPos;
 

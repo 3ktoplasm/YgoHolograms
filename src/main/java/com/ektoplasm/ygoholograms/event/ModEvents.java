@@ -2,8 +2,8 @@ package com.ektoplasm.ygoholograms.event;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
-import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
-import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
+import com.ektoplasm.ygoholograms.entity.CardHologramEntity;
+import com.ektoplasm.ygoholograms.entity.MonsterHologramEntity;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;

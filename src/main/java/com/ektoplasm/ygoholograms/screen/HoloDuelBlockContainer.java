@@ -1,8 +1,6 @@
 package com.ektoplasm.ygoholograms.screen;
 
-import com.ektoplasm.ygoholograms.block.entity.HoloDuelTileEntity;
 import de.cas_ual_ty.ydm.duel.block.DuelBlockContainer;
-import de.cas_ual_ty.ydm.duel.block.DuelTileEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;

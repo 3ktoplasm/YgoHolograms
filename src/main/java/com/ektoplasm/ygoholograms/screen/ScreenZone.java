@@ -1,7 +1,7 @@
 package com.ektoplasm.ygoholograms.screen;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.block.entity.HologramZone;
+import com.ektoplasm.ygoholograms.blockentity.HologramZone;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.client.gui.components.Button;

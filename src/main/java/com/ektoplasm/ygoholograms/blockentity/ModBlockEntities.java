@@ -1,4 +1,4 @@
-package com.ektoplasm.ygoholograms.block.entity;
+package com.ektoplasm.ygoholograms.blockentity;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import com.ektoplasm.ygoholograms.block.ModBlocks;

@@ -1,6 +1,6 @@
 package com.ektoplasm.ygoholograms.network;
 
-import com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity;
+import com.ektoplasm.ygoholograms.blockentity.HologramProjectorEntity;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;

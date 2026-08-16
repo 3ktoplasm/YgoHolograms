@@ -1,6 +1,6 @@
 package com.ektoplasm.ygoholograms.screen;
 
-import com.ektoplasm.ygoholograms.block.entity.SpellTrapHologramZone;
+import com.ektoplasm.ygoholograms.blockentity.SpellTrapHologramZone;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;

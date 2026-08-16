@@ -1,11 +1,10 @@
-package com.ektoplasm.ygoholograms.block.entity;
+package com.ektoplasm.ygoholograms.blockentity;
 
-import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
 import de.cas_ual_ty.ydm.card.CardHolder;
-import de.cas_ual_ty.ydm.card.properties.MonsterProperties;
-import de.cas_ual_ty.ydm.card.properties.MonsterType;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -17,18 +16,29 @@ import java.util.UUID;
 
 public abstract class HologramZone {
     protected final byte zoneId;
-    protected BlockPos pos;
-    protected float yRot;
+    protected int row;
+    protected int column;
+    protected BlockPos masterPos;
+    protected Direction masterDirection;
+    protected boolean onMasterSide = true;
+    protected boolean ownedByMasterPlayer = true;
 
+    protected byte pfId;
+
+    protected float yRot;
+    protected BlockPos pos;
     protected boolean isSummoned = false;
     protected CardPosition cardPosition;
     protected UUID cardUUID = null;
     protected long cardHolderId;
 
-    public HologramZone(byte zoneId, BlockPos pos, float yRot) {
+    public HologramZone(byte zoneId, int row, int column, BlockPos masterPos, Direction masterDirection) {
         this.zoneId = zoneId;
-        this.pos = pos;
-        this.yRot = yRot;
+        this.row = row;
+        this.column = column;
+        this.masterPos = masterPos;
+        this.masterDirection = masterDirection;
+        updatePosAndYRot();
     }
 
     public CardPosition getCardPosition() {
@@ -73,6 +83,31 @@ public abstract class HologramZone {
 
     public void setyRot(float yRot) {
         this.yRot = yRot;
+    }
+
+    public boolean isOnMasterSide() { return onMasterSide; }
+
+    public void setOnMasterSide(boolean onMasterSide) { this.onMasterSide = onMasterSide; }
+
+    public boolean isOwnedByMasterPlayer() { return ownedByMasterPlayer; }
+
+    public void setOwnedByMasterPlayer(boolean ownedByMasterPlayer) { this.ownedByMasterPlayer = ownedByMasterPlayer; }
+
+    public byte getPfId() { return pfId; }
+
+    public void setPfId(byte pfId) { this.pfId = pfId; }
+
+    private BlockPos computePos() {
+        int delta = 3 * (isOnMasterSide() ? -1: 1);
+        Vec3i frontalDisplacement = masterDirection.getNormal().multiply(9 + row * delta);
+        Vec3i lateralDisplacement = masterDirection.getCounterClockWise().getNormal().multiply(- delta * (column - 2));
+        Vec3i verticalDisplacement = Direction.DOWN.getNormal().multiply(3);
+        return masterPos.offset(frontalDisplacement).offset(lateralDisplacement).offset(verticalDisplacement);
+    }
+
+    public void updatePosAndYRot() {
+        setPos(computePos());
+        setyRot(isOwnedByMasterPlayer()? masterDirection.toYRot() : masterDirection.getOpposite().toYRot());
     }
 
     public void saveAdditional(@NotNull CompoundTag pTag) {

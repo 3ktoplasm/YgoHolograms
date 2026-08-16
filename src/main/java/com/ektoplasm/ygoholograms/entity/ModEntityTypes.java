@@ -1,8 +1,6 @@
 package com.ektoplasm.ygoholograms.entity;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
-import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
@@ -10,9 +8,6 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import static net.minecraft.resources.ResourceLocation.fromNamespaceAndPath;
 

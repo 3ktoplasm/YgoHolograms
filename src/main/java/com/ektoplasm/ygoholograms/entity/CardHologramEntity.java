@@ -1,12 +1,10 @@
-package com.ektoplasm.ygoholograms.entity.custom;
+package com.ektoplasm.ygoholograms.entity;
 
 import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.properties.*;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;

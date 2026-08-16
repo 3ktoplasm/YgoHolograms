@@ -1,4 +1,4 @@
-package com.ektoplasm.ygoholograms.block.entity;
+package com.ektoplasm.ygoholograms.blockentity;
 
 import de.cas_ual_ty.ydm.duel.DuelManager;
 import de.cas_ual_ty.ydm.duel.DuelState;

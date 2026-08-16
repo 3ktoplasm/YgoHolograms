@@ -1,7 +1,5 @@
-package com.ektoplasm.ygoholograms.entity.client;
+package com.ektoplasm.ygoholograms.entity;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;

@@ -1,14 +1,14 @@
 package com.ektoplasm.ygoholograms;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
-import com.ektoplasm.ygoholograms.block.entity.HoloDuelTileRenderer;
-import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
+import com.ektoplasm.ygoholograms.blockentity.HoloDuelTileRenderer;
+import com.ektoplasm.ygoholograms.blockentity.ModBlockEntities;
 import com.ektoplasm.ygoholograms.clientutil.LocalResourceFiles;
 import com.ektoplasm.ygoholograms.clientutil.YGOHPackSource;
 import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
-import com.ektoplasm.ygoholograms.entity.client.CardHologramRenderer;
-import com.ektoplasm.ygoholograms.entity.client.MonsterHologramRenderer;
-import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
+import com.ektoplasm.ygoholograms.entity.CardHologramRenderer;
+import com.ektoplasm.ygoholograms.entity.MonsterHologramRenderer;
+import com.ektoplasm.ygoholograms.entity.CardHologramEntity;
 import com.ektoplasm.ygoholograms.item.ModItems;
 import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
 import com.ektoplasm.ygoholograms.screen.HologramProjectorScreen;

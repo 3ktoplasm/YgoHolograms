@@ -1,4 +1,4 @@
-package com.ektoplasm.ygoholograms.entity.custom;
+package com.ektoplasm.ygoholograms.entity;
 
 import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.YGOHolograms;

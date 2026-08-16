@@ -1,7 +1,5 @@
-package com.ektoplasm.ygoholograms.entity.client;
+package com.ektoplasm.ygoholograms.entity;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib3.model.AnimatedGeoModel;
 

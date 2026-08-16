@@ -1,7 +1,7 @@
-package com.ektoplasm.ygoholograms.block.custom;
+package com.ektoplasm.ygoholograms.block;
 
-import com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity;
-import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
+import com.ektoplasm.ygoholograms.blockentity.HologramProjectorEntity;
+import com.ektoplasm.ygoholograms.blockentity.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

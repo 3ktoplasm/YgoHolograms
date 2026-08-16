@@ -1,10 +1,10 @@
 package com.ektoplasm.ygoholograms.screen;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
-import com.ektoplasm.ygoholograms.block.entity.FieldHologramZone;
-import com.ektoplasm.ygoholograms.block.entity.HologramProjectorEntity;
-import com.ektoplasm.ygoholograms.block.entity.MonsterHologramZone;
-import com.ektoplasm.ygoholograms.block.entity.SpellTrapHologramZone;
+import com.ektoplasm.ygoholograms.blockentity.FieldHologramZone;
+import com.ektoplasm.ygoholograms.blockentity.HologramProjectorEntity;
+import com.ektoplasm.ygoholograms.blockentity.MonsterHologramZone;
+import com.ektoplasm.ygoholograms.blockentity.SpellTrapHologramZone;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;

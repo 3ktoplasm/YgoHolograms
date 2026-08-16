@@ -1,7 +1,7 @@
-package com.ektoplasm.ygoholograms.block.custom;
+package com.ektoplasm.ygoholograms.block;
 
-import com.ektoplasm.ygoholograms.block.entity.HoloDuelTileEntity;
-import com.ektoplasm.ygoholograms.block.entity.ModBlockEntities;
+import com.ektoplasm.ygoholograms.blockentity.HoloDuelTileEntity;
+import com.ektoplasm.ygoholograms.blockentity.ModBlockEntities;
 import de.cas_ual_ty.ydm.duel.block.DuelBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

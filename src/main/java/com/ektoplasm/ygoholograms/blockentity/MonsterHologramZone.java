@@ -1,15 +1,14 @@
-package com.ektoplasm.ygoholograms.block.entity;
+package com.ektoplasm.ygoholograms.blockentity;
 
-import com.ektoplasm.ygoholograms.Utils;
-import com.ektoplasm.ygoholograms.entity.custom.CardHologramEntity;
-import com.ektoplasm.ygoholograms.entity.custom.MonsterHologramEntity;
+import com.ektoplasm.ygoholograms.entity.CardHologramEntity;
+import com.ektoplasm.ygoholograms.entity.MonsterHologramEntity;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -21,10 +20,19 @@ public class MonsterHologramZone extends HologramZone {
     private boolean isMonsterSpawned = false;
     private UUID monsterUUID = null;
 
-    public MonsterHologramZone(byte zoneId, BlockPos pos, float yRot) {
-        super(zoneId, pos, yRot);
+    public MonsterHologramZone(byte zoneId, int row, int column, BlockPos masterPos, Direction masterDirection) {
+        super(zoneId, row, column, masterPos, masterDirection);
         this.setCardPosition(CardPosition.SET);
     }
+
+    public MonsterHologramZone(byte zoneId, int column, BlockPos masterPos, Direction masterDirection) {
+        this(zoneId, 1, column, masterPos, masterDirection);
+    }
+
+//    public MonsterHologramZone(byte zoneId, BlockPos pos, float yRot) {
+//        super(zoneId, pos, yRot);
+//        this.setCardPosition(CardPosition.SET);
+//    }
 
     public void setSummoned(boolean summoned) {
         super.setSummoned(summoned);
