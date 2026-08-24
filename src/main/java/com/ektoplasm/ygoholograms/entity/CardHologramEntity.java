@@ -1,5 +1,6 @@
 package com.ektoplasm.ygoholograms.entity;
 
+import com.ektoplasm.ygoholograms.Config;
 import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import de.cas_ual_ty.ydm.card.CardHolder;
@@ -54,7 +55,7 @@ public class CardHologramEntity extends HologramEntity{
         if (card == null || card.getName() == "") {
             textureName = "card_back";
         } else {
-            if (Utils.cardHasTexture(holder.getImageName())) {
+            if (Utils.cardHasTexture(holder.getImageName()) && Config.useSpecCardTextures) {
                 return Utils.getCardTexture(holder.getImageName());
             } else {
                 if (card.getIsMonster() && card instanceof MonsterProperties monsterCard) {

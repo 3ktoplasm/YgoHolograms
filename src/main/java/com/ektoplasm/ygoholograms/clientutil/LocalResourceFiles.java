@@ -391,7 +391,6 @@ public class LocalResourceFiles {
         if (!initialisedFolders) {
             initFolders();
         }
-        modelsDbUrl = "https://raw.githubusercontent.com/" + Config.modelsDbRepo + "/" + Config.modelsDbBranch + "/";
 //        // Check if card_textures is up to date
 //        boolean readYdm = readLocalYdmVersion();
 //        boolean readCards = readLocalCardsVersion();
@@ -414,52 +413,62 @@ public class LocalResourceFiles {
 //                }
 //            }
 //        }
-        // Check if models are up to date
-        boolean readModels = readLocalModelsVersion();
-        boolean readRemoteModels = readRemoteModelsVersion();
-        if (!(readModels && readRemoteModels && localModelsVersionIteration >= remoteModelsVersionIteration && localModelsVersionId.equals(remoteModelsVersionId))) {
-            // Remove all existing models
-            YdmIOUtil.deleteRecursively(monsterTexturesFolder);
-            YdmIOUtil.createDirIfNonExistant(monsterTexturesFolder);
-            YdmIOUtil.deleteRecursively(monsterGeoFolder);
-            YdmIOUtil.createDirIfNonExistant(monsterGeoFolder);
-            YdmIOUtil.deleteRecursively(monsterAnimationsFolder);
-            YdmIOUtil.createDirIfNonExistant(monsterAnimationsFolder);
-            // Update models_db.json
-            if (readRemoteModels) {
-                File modelsDbFile = new File(rootFolder, "models_db.json");
-                try {
-                    if (modelsDbFile.exists() || (!modelsDbFile.exists() && modelsDbFile.createNewFile())) {
-                        FileWriter fw = new FileWriter(modelsDbFile);
-                        fw.write(remoteModelsDbInfo.toString());
-                        fw.flush();
-                        fw.close();
+        if (Config.useMonsterModels) {
+            // Check if models are up to date
+            modelsDbUrl = "https://raw.githubusercontent.com/" + Config.modelsDbRepo + "/" + Config.modelsDbBranch + "/";
+            boolean readModels = readLocalModelsVersion();
+            boolean readRemoteModels = readRemoteModelsVersion();
+            if (!(readModels && readRemoteModels && localModelsVersionIteration >= remoteModelsVersionIteration && localModelsVersionId.equals(remoteModelsVersionId))) {
+                // Remove all existing models
+                YdmIOUtil.deleteRecursively(monsterTexturesFolder);
+                YdmIOUtil.createDirIfNonExistant(monsterTexturesFolder);
+                YdmIOUtil.deleteRecursively(monsterGeoFolder);
+                YdmIOUtil.createDirIfNonExistant(monsterGeoFolder);
+                YdmIOUtil.deleteRecursively(monsterAnimationsFolder);
+                YdmIOUtil.createDirIfNonExistant(monsterAnimationsFolder);
+                // Update models_db.json
+                if (readRemoteModels) {
+                    File modelsDbFile = new File(rootFolder, "models_db.json");
+                    try {
+                        if (modelsDbFile.exists() || (!modelsDbFile.exists() && modelsDbFile.createNewFile())) {
+                            FileWriter fw = new FileWriter(modelsDbFile);
+                            fw.write(remoteModelsDbInfo.toString());
+                            fw.flush();
+                            fw.close();
+                        }
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
                     }
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
                 }
             }
+            try {
+                List<String> missingMonsterFiles = getMissingMonsterFiles();
+                if (missingMonsterFiles.isEmpty()) {
+                    YGOHolograms.log("No missing monster models!");
+                } else {
+                    YGOHolograms.log("Still missing " + missingMonsterFiles.size() + " files for monster models. Downloading in progress...");
+                    downloadMonsterFiles(missingMonsterFiles);
+                }
+            } catch (Exception e) {
+                YGOHolograms.log("Failed checking missing monster models!");
+                e.printStackTrace();
+            }
         }
-        try {
-            List<String> missingMonsterFiles = getMissingMonsterFiles();
-            List<CardHolder> missingCardTextures = getMissingCardTextures();
-            setExistingRawImagesToFinished(); // Elements of ImageHandler.RAW_IMAGE_LIST are not set to Finished if everything had already been downloaded
 
-            if (missingMonsterFiles.isEmpty()) {
-                YGOHolograms.log("No missing monster models!");
-            } else {
-                YGOHolograms.log("Still missing " + missingMonsterFiles.size() + " files for monster models. Downloading in progress...");
-                downloadMonsterFiles(missingMonsterFiles);
+        if (Config.useSpecCardTextures) {
+            try {
+                List<CardHolder> missingCardTextures = getMissingCardTextures();
+                setExistingRawImagesToFinished(); // Elements of ImageHandler.RAW_IMAGE_LIST are not set to Finished if everything had already been downloaded
+                if (missingCardTextures.isEmpty()) {
+                    YGOHolograms.log("No missing card textures!");
+                } else {
+                    YGOHolograms.log("Still missing " + missingCardTextures.size() + " card textures. Generation in progress...");
+                    generateCardTextures(missingCardTextures);
+                }
+            } catch (Exception e) {
+                YGOHolograms.log("Failed checking missing card textures!");
+                e.printStackTrace();
             }
-            if (missingCardTextures.isEmpty()) {
-                YGOHolograms.log("No missing card textures!");
-            } else {
-                YGOHolograms.log("Still missing " + missingCardTextures.size() + " card textures. Generation in progress...");
-                generateCardTextures(missingCardTextures);
-            }
-        } catch (Exception e) {
-            YGOHolograms.log("Failed checking missing card textures!");
-            e.printStackTrace();
         }
     }
 }

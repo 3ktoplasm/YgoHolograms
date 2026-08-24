@@ -1,5 +1,6 @@
 package com.ektoplasm.ygoholograms.entity;
 
+import com.ektoplasm.ygoholograms.Config;
 import com.ektoplasm.ygoholograms.Utils;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import de.cas_ual_ty.ydm.card.CardHolder;
@@ -36,7 +37,7 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-            if (Utils.monsterHasTexture(card.getName())) {
+            if (Utils.monsterHasTexture(card.getName()) && Config.useMonsterModels) {
                 return Utils.getMonsterTexture(card.getName());
             }
         }
@@ -47,7 +48,7 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-            if (Utils.monsterHasGeo(card.getName())) {
+            if (Utils.monsterHasGeo(card.getName()) && Config.useMonsterModels) {
                 return Utils.getMonsterGeo(card.getName());
             }
         }
@@ -58,7 +59,7 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-            if (Utils.monsterHasAnimation(card.getName())) {
+            if (Utils.monsterHasAnimation(card.getName()) && Config.useMonsterModels) {
                 return Utils.getMonsterAnimation(card.getName());
             }
         }
