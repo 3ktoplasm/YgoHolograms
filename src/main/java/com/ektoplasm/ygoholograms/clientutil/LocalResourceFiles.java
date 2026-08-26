@@ -29,6 +29,10 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * Class that manages local files for hologram models.
+ */
+
 public class LocalResourceFiles {
     public static File rootFolder;
     public static File mainFolder;

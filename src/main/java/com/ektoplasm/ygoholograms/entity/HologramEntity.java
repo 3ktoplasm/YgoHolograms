@@ -23,6 +23,11 @@ import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.util.GeckoLibUtil;
 
+/**
+ * Generic class for hologram entities.
+ * They are basically statues that are not pushable, are killable in one hit, and are immune to everything else.
+ */
+
 abstract public class HologramEntity extends Mob implements IAnimatable {
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
 
@@ -108,7 +113,7 @@ abstract public class HologramEntity extends Mob implements IAnimatable {
     public boolean isPushable() { return false; }
 //    @Override
 //    public boolean attackable() { return false; }
-//    @Override
+    @Override
     public boolean isInvulnerableTo(DamageSource pSource) {
         return (pSource == DamageSource.FALL);
     }

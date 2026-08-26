@@ -14,13 +14,40 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
+/**
+ * Class that manages the holograms (entities) to spawn in a specific field zone in the 3D world.
+ */
+
 public abstract class HologramZone {
     protected final byte zoneId;
+
+    // A zone's position in the 3D world is determined by its row and column in the playfield,
+    // the position and direction of the "master" block i.e. the block that controls the whole duel (typically the HoloDuelBlock),
+    // and which player's side the zone is on.
+    // We only refer to the "master player" i.e. the player that is on the side that the master block is on.
+
+    // Row numbering starts from the extra monster zones:
+    // 0 -> extra monster zones, 1 -> monster and field zones, 2 -> spell&trap zones
+    // Column numbering starts from the rightmost part of the playfield from the point of view of the player whose side the zone is on.
+    // This follows the order in which zones occur in the default PlayField object.
+    //   5   4   3   2   1   0
+    //         ┏━━━┓   ┏━━━┓
+    //         ┃   ┃   ┃   ┃      0
+    // ┏━━━┳━━━╋━━━╋━━━╋━━━╋━━━┓
+    // ┃   ┃   ┃   ┃   ┃   ┃   ┃  1
+    // ┗━━━╋━━━╋━━━╋━━━╋━━━╋━━━┫
+    //     ┃   ┃   ┃   ┃   ┃   ┃  2
+    //     ┗━━━┻━━━┻━━━┻━━━┻━━━┛
     protected int row;
     protected int column;
-    protected BlockPos masterPos;
-    protected Direction masterDirection;
+    protected BlockPos masterPos; // Position of the master block
+    protected Direction masterDirection; // Direction that the master block faces
+    // Player x's monster, spell&trap, and field zones are treated as "on player x's side" and by convention,
+    // extra monster zones are treated as "on player 1's side".
     protected boolean onMasterSide = true;
+    // Player x's monster, spell&trap, and field zones are also treated as "owned by player x" but now,
+    // an extra monster zone is owned by the player who currently controls a monster in that zone.
+    // This information only controls the orientation of the hologram(s) in the zone.
     protected boolean ownedByMasterPlayer = true;
 
     protected byte pfId;

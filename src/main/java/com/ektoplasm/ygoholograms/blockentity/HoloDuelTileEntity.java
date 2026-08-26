@@ -220,7 +220,7 @@ public class HoloDuelTileEntity extends DuelTileEntity {
                 serverLevel.sendBlockUpdated(pos, state, state, 3);
 
                 if (blockEntity.duelManager != null) {
-                    // Switch holograms' side if it changed depending on where the players are in the 3d world
+                    // Switch holograms' side if it changed depending on where the players are in the 3D world
                     if (blockEntity.duelManager.player1 != null && blockEntity.duelManager.player2 != null) {
                         double P1Dist = pos.distSqr(blockEntity.duelManager.player1.getOnPos().above());
                         double P2Dist = pos.distSqr(blockEntity.duelManager.player2.getOnPos().above());
