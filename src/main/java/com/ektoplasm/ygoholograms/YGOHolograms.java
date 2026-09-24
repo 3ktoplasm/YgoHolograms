@@ -1,18 +1,14 @@
 package com.ektoplasm.ygoholograms;
 
 import com.ektoplasm.ygoholograms.block.ModBlocks;
-import com.ektoplasm.ygoholograms.blockentity.HoloDuelTileRenderer;
-import com.ektoplasm.ygoholograms.blockentity.ModBlockEntities;
-import com.ektoplasm.ygoholograms.clientutil.LocalResourceFiles;
-import com.ektoplasm.ygoholograms.clientutil.YGOHPackSource;
-import com.ektoplasm.ygoholograms.entity.ModEntityTypes;
+import com.ektoplasm.ygoholograms.block.holoduelblock.HoloDuelTileRenderer;
+import com.ektoplasm.ygoholograms.block.hologramprojector.HologramProjectorMessages;
+import com.ektoplasm.ygoholograms.resources.LocalResourceFiles;
+import com.ektoplasm.ygoholograms.resources.HologramPackSource;
 import com.ektoplasm.ygoholograms.entity.CardHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.MonsterHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.CardHologramEntity;
-import com.ektoplasm.ygoholograms.item.ModItems;
-import com.ektoplasm.ygoholograms.network.HologramProjectorMessages;
-import com.ektoplasm.ygoholograms.screen.HologramProjectorScreen;
-import com.ektoplasm.ygoholograms.screen.ModMenuTypes;
+import com.ektoplasm.ygoholograms.block.hologramprojector.HologramProjectorScreen;
 import com.mojang.logging.LogUtils;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.clientutil.CardRenderUtil;
@@ -162,7 +158,7 @@ public class YGOHolograms
             if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
 
             Path runtimePath = Paths.get("ygoh_resources");
-            event.addRepositorySource(new YGOHPackSource(runtimePath));
+            event.addRepositorySource(new HologramPackSource(runtimePath));
         }
     }
 

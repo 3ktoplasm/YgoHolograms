@@ -1,7 +1,7 @@
 package com.ektoplasm.ygoholograms.entity;
 
 import com.ektoplasm.ygoholograms.Config;
-import com.ektoplasm.ygoholograms.Utils;
+import com.ektoplasm.ygoholograms.resources.ResourceProvider;
 import com.ektoplasm.ygoholograms.YGOHolograms;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.properties.Properties;
@@ -37,8 +37,8 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-            if (Utils.monsterHasTexture(card.getName()) && Config.useMonsterModels) {
-                return Utils.getMonsterTexture(card.getName());
+            if (ResourceProvider.monsterHasTexture(card.getName()) && Config.useMonsterModels) {
+                return ResourceProvider.getMonsterTexture(card.getName());
             }
         }
         return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/empty.png");
@@ -48,8 +48,8 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-            if (Utils.monsterHasGeo(card.getName()) && Config.useMonsterModels) {
-                return Utils.getMonsterGeo(card.getName());
+            if (ResourceProvider.monsterHasGeo(card.getName()) && Config.useMonsterModels) {
+                return ResourceProvider.getMonsterGeo(card.getName());
             }
         }
         return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "geo/empty.geo.json");
@@ -59,8 +59,8 @@ public class MonsterHologramEntity extends HologramEntity{
         CardHolder holder = getHolder();
         Properties card = holder.getCard();
         if (card != null && card.getName() != "") {
-            if (Utils.monsterHasAnimation(card.getName()) && Config.useMonsterModels) {
-                return Utils.getMonsterAnimation(card.getName());
+            if (ResourceProvider.monsterHasAnimation(card.getName()) && Config.useMonsterModels) {
+                return ResourceProvider.getMonsterAnimation(card.getName());
             }
         }
         return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "animations/empty.animation.json");

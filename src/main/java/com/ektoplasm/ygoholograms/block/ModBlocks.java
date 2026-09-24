@@ -1,8 +1,10 @@
 package com.ektoplasm.ygoholograms.block;
 
 import com.ektoplasm.ygoholograms.YGOHolograms;
-import com.ektoplasm.ygoholograms.item.ModCreativeModeTab;
-import com.ektoplasm.ygoholograms.item.ModItems;
+import com.ektoplasm.ygoholograms.block.holoduelblock.HoloDuelBlock;
+import com.ektoplasm.ygoholograms.block.hologramprojector.HologramProjector;
+import com.ektoplasm.ygoholograms.ModCreativeModeTab;
+import com.ektoplasm.ygoholograms.ModItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
