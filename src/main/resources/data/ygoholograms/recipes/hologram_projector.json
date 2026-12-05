@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "GPG",
+        " L "
+    ],
+    "key": {
+        "G": {
+            "item": "minecraft:green_concrete"
+        },
+        "P": {
+            "item": "ydm:duel_playmat"
+        },
+        "L": {
+            "item": "minecraft:light_gray_concrete"
+        }
+    },
+    "result": {
+        "item": "ygoholograms:hologram_projector",
+        "count": 1
+    }
+}

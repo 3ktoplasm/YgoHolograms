@@ -1,19 +1,19 @@
 {
   "variants":{
     "facing=north": {
+      "model": "ygoholograms:block/hologram_projector"
+    },
+    "facing=south": {
       "model": "ygoholograms:block/hologram_projector",
       "y": 180
     },
-    "facing=south": {
-      "model": "ygoholograms:block/hologram_projector"
-    },
     "facing=west": {
       "model": "ygoholograms:block/hologram_projector",
-      "y": 90
+      "y": 270
     },
     "facing=east": {
       "model": "ygoholograms:block/hologram_projector",
-      "y": 270
+      "y": 90
     }
   }
 }
