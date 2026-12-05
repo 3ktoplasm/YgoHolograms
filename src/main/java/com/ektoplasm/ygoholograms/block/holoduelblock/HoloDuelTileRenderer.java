@@ -18,12 +18,8 @@ public class HoloDuelTileRenderer implements BlockEntityRenderer<HoloDuelTileEnt
     public HoloDuelTileRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
-    public void render(HoloDuelTileEntity be,
-                       float partialTick,
-                       PoseStack poseStack,
-                       MultiBufferSource buffer,
-                       int packedLight,
-                       int packedOverlay) {
+    public void render(HoloDuelTileEntity be, float partialTick, PoseStack poseStack, MultiBufferSource buffer,
+                       int packedLight, int packedOverlay) {
 
         Component lifePoints = Component.literal(String.valueOf(be.getMyLP()));
 
@@ -38,18 +34,9 @@ public class HoloDuelTileRenderer implements BlockEntityRenderer<HoloDuelTileEnt
         poseStack.mulPose(Vector3f.XP.rotationDegrees(camera.getXRot()));
         poseStack.scale(-scale, -scale, scale);
 
-        font.drawInBatch(
-                lifePoints,
-                - font.width(lifePoints) / 2f,
-                0f,
-                0xFFFFFFFF,
-                false,
-                poseStack.last().pose(),
-                buffer,
-                false,
-                0,
-                packedLight
-        );
+        font.drawInBatch(lifePoints, - font.width(lifePoints) / 2f, 0f, 0xFFFFFFFF, false,
+                poseStack.last().pose(), buffer, false, 0, packedLight);
+
 
         poseStack.popPose();
     }
