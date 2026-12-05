@@ -32,12 +32,14 @@ public class CardHologramEntity extends HologramEntity{
     }
 
     public static double isLookingAtMe(CardHologramEntity cardEntity, Player player, double yOffset) {
-        Vec3 vec31 = new Vec3(cardEntity.getX() - player.getX(), cardEntity.getY() + yOffset - player.getEyeY(), cardEntity.getZ() - player.getZ());
-        Vec3 vec3 = player.getViewVector(1.0F).normalize();
-        double d0 = vec31.length();
-        vec31 = vec31.normalize();
-        double d1 = vec3.dot(vec31);
-        return player.hasLineOfSight(cardEntity) ? d1 + 0.02D / d0 : 0.0D;
+        Vec3 diff = new Vec3(cardEntity.getX() - player.getX(),
+                (cardEntity.getY() + 0.125D + yOffset) - player.getEyeY(),
+                cardEntity.getZ() - player.getZ());
+        double distance = diff.length();
+        Vec3 view = player.getViewVector(1.0F).normalize();
+        double similarity = view.dot(diff.normalize());
+        double border = distance / Math.sqrt(distance*distance + 1);
+        return player.hasLineOfSight(cardEntity) ? similarity / border : 0.0D;
     }
 
     public double isLookingAtMe(Player player) {
@@ -102,6 +104,6 @@ public class CardHologramEntity extends HologramEntity{
                     textureName = "card_back";
             }
         }
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/card/layout/" + textureName + ".png");
+        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/card_layout/" + textureName + ".png");
     }
 }

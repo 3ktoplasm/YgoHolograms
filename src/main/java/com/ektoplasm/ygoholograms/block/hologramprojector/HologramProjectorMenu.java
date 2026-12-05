@@ -59,7 +59,7 @@ public class HologramProjectorMenu extends AbstractContainerMenu {
         this.blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
             // Add slots for monster zones and spell&trap zones
             screenZones.forEach(screenZone -> {
-                this.addSlot(new SlotItemHandler(handler, screenZone.getZone().getZoneId(), screenZone.xSlot, screenZone.ySlot));
+                this.addSlot(new CardSlot(handler, screenZone.getZone().getZoneId(), screenZone.xSlot, screenZone.ySlot));
             });
         });
     }
