@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -124,12 +125,25 @@ public abstract class HologramZone {
 
     public void setPfId(byte pfId) { this.pfId = pfId; }
 
+    public static BlockPos toGroundLevel(Level world, BlockPos pos) {
+        if (world.getBlockState(pos).getMaterial().blocksMotion()) {
+            while (pos.getY() < world.getMaxBuildHeight() && world.getBlockState(pos).getMaterial().blocksMotion()) {
+                pos = pos.above();
+            }
+            return pos;
+        } else {
+            while (pos.getY() > world.getMinBuildHeight() && !world.getBlockState(pos).getMaterial().blocksMotion()) {
+                pos = pos.below();
+            }
+            return pos.above();
+        }
+    }
+
     private BlockPos computePos() {
         int delta = 3 * (isOnMasterSide() ? -1: 1);
         Vec3i frontalDisplacement = masterDirection.getNormal().multiply(9 + row * delta);
         Vec3i lateralDisplacement = masterDirection.getCounterClockWise().getNormal().multiply(- delta * (column - 2));
-        Vec3i verticalDisplacement = Direction.DOWN.getNormal().multiply(3);
-        return masterPos.offset(frontalDisplacement).offset(lateralDisplacement).offset(verticalDisplacement);
+        return masterPos.offset(frontalDisplacement).offset(lateralDisplacement);
     }
 
     public void updatePosAndYRot() {
@@ -193,7 +207,7 @@ public abstract class HologramZone {
     public <T extends Entity> T spawnHere(EntityType<T> entityType, ServerLevel level, float yRot, float xRot) {
         T entity = entityType.create(level);
         if (entity != null) {
-            entity.moveTo(getPos(), yRot, xRot);
+            entity.moveTo(toGroundLevel(level, getPos()), yRot, xRot);
             if (entity instanceof Mob mob) {
                 mob.yHeadRot = mob.getYRot();
                 mob.yBodyRot = mob.getYRot();

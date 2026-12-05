@@ -29,11 +29,6 @@ public class MonsterHologramZone extends HologramZone {
         this(zoneId, 1, column, masterPos, masterDirection);
     }
 
-//    public MonsterHologramZone(byte zoneId, BlockPos pos, float yRot) {
-//        super(zoneId, pos, yRot);
-//        this.setCardPosition(CardPosition.SET);
-//    }
-
     public void setSummoned(boolean summoned) {
         super.setSummoned(summoned);
         if (!summoned) setMonsterSpawned(false);

@@ -115,7 +115,8 @@ abstract public class HologramEntity extends Mob implements IAnimatable {
 //    public boolean attackable() { return false; }
     @Override
     public boolean isInvulnerableTo(DamageSource pSource) {
-        return (pSource == DamageSource.FALL);
+        return (pSource == DamageSource.FALL || pSource == DamageSource.DROWN || pSource == DamageSource.LAVA || pSource == DamageSource.IN_FIRE);
+//                && !pSource.getMsgId().equals("player"));
     }
     @Override
     public boolean isPushedByFluid(FluidType type) { return false; }

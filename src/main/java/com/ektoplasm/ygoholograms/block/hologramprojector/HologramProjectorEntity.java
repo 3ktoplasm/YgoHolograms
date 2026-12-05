@@ -57,17 +57,17 @@ public class HologramProjectorEntity extends BlockEntity implements MenuProvider
 
     public HologramProjectorEntity(BlockPos pPos, BlockState pBlockState) {
         super(ModBlockEntities.HOLOGRAM_PROJECTOR.get(), pPos, pBlockState);
-        Direction facingDirection = pBlockState.getValue(FACING);
+        Direction facingDirection = getBlockState().getValue(FACING);
         zones = new ArrayList<>(11);
         // Add Monster zones
         for (byte i = 0; i < 5; i++) {
-            zones.add(i, new MonsterHologramZone(i, 4-i, pPos, facingDirection));
+            zones.add(i, new MonsterHologramZone(i, 4-i, getBlockPos(), facingDirection));
         }
         // Add Spell&Trap zones
         for (byte i = 5; i < 10; i++) {
-            zones.add(i, new SpellTrapHologramZone(i, 4-(i-5), pPos, facingDirection));
+            zones.add(i, new SpellTrapHologramZone(i, 4-(i-5), getBlockPos(), facingDirection));
         }
-        zones.add(10, new FieldHologramZone((byte) 10, 5, pPos, facingDirection));
+        zones.add(10, new FieldHologramZone((byte) 10, 5, getBlockPos(), facingDirection));
     }
 
     @Override

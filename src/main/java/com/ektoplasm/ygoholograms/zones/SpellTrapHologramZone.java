@@ -14,7 +14,6 @@ import static com.ektoplasm.ygoholograms.ModEntityTypes.*;
 
 public class SpellTrapHologramZone extends HologramZone {
 
-
     public SpellTrapHologramZone(byte zoneId, int row, int column, BlockPos masterPos, Direction masterDirection) {
         super(zoneId, row, column, masterPos, masterDirection);
         this.setCardPosition(CardPosition.FD);
