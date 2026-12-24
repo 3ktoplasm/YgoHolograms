@@ -1,4 +1,4 @@
-package com.ektoplasm.ygoholograms.block.holoduelblock;
+package com.ektoplasm.ygoholograms.block.hologramduelblock;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
@@ -13,12 +13,12 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class HoloDuelTileRenderer implements BlockEntityRenderer<HoloDuelTileEntity> {
+public class HologramDuelTileRenderer implements BlockEntityRenderer<HologramDuelTileEntity> {
 
-    public HoloDuelTileRenderer(BlockEntityRendererProvider.Context context) {}
+    public HologramDuelTileRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
-    public void render(HoloDuelTileEntity be, float partialTick, PoseStack poseStack, MultiBufferSource buffer,
+    public void render(HologramDuelTileEntity be, float partialTick, PoseStack poseStack, MultiBufferSource buffer,
                        int packedLight, int packedOverlay) {
 
         Component lifePoints = Component.literal(String.valueOf(be.getMyLP()));

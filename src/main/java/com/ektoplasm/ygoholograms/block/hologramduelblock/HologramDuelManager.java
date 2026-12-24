@@ -1,4 +1,4 @@
-package com.ektoplasm.ygoholograms.block.holoduelblock;
+package com.ektoplasm.ygoholograms.block.hologramduelblock;
 
 import de.cas_ual_ty.ydm.duel.DuelManager;
 import de.cas_ual_ty.ydm.duel.DuelState;
@@ -6,8 +6,8 @@ import de.cas_ual_ty.ydm.duel.network.DuelMessageHeader;
 
 import java.util.function.Supplier;
 
-public class HoloDuelManager extends DuelManager {
-    public HoloDuelManager(boolean isRemote, Supplier<DuelMessageHeader> header) {
+public class HologramDuelManager extends DuelManager {
+    public HologramDuelManager(boolean isRemote, Supplier<DuelMessageHeader> header) {
         super(isRemote, header);
     }
 

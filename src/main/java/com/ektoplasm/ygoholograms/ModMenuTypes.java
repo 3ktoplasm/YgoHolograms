@@ -1,6 +1,6 @@
 package com.ektoplasm.ygoholograms;
 
-import com.ektoplasm.ygoholograms.block.holoduelblock.HoloDuelBlockContainer;
+import com.ektoplasm.ygoholograms.block.hologramduelblock.HologramDuelBlockContainer;
 import com.ektoplasm.ygoholograms.block.hologramprojector.HologramProjectorMenu;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -13,14 +13,14 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, YGOHolograms.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, YgoHolograms.MOD_ID);
+
+    public static final RegistryObject<MenuType<HologramDuelBlockContainer>> HOLOGRAM_DUEL_BLOCK_CONTAINER =
+            MENUS.register("hologram_duel_block_container", () -> new MenuType<>((IContainerFactory<HologramDuelBlockContainer>) (id, playerInv, extraData) ->
+                    new HologramDuelBlockContainer(ModMenuTypes.HOLOGRAM_DUEL_BLOCK_CONTAINER.get(), id, playerInv, extraData)));
 
     public static final RegistryObject<MenuType<HologramProjectorMenu>> HOLOGRAM_PROJECTOR_MENU =
             registerMenuType("hologram_projector_menu", HologramProjectorMenu::new);
-
-    public static final RegistryObject<MenuType<HoloDuelBlockContainer>> HOLO_DUEL_BLOCK_CONTAINER =
-            MENUS.register("holo_duel_block_container", () -> new MenuType<>((IContainerFactory<HoloDuelBlockContainer>) (id, playerInv, extraData) ->
-                    new HoloDuelBlockContainer(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), id, playerInv, extraData)));
 
 
     private static <T extends AbstractContainerMenu> RegistryObject<MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory) {

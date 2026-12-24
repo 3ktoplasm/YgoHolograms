@@ -1,4 +1,4 @@
-package com.ektoplasm.ygoholograms.block.holoduelblock;
+package com.ektoplasm.ygoholograms.block.hologramduelblock;
 
 import de.cas_ual_ty.ydm.duel.block.DuelBlockContainer;
 import net.minecraft.core.BlockPos;
@@ -7,12 +7,12 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 
-public class HoloDuelBlockContainer extends DuelBlockContainer {
-    public HoloDuelBlockContainer(MenuType<?> type, int id, Inventory playerInventory, FriendlyByteBuf extraData) {
+public class HologramDuelBlockContainer extends DuelBlockContainer {
+    public HologramDuelBlockContainer(MenuType<?> type, int id, Inventory playerInventory, FriendlyByteBuf extraData) {
         super(type, id, playerInventory, extraData);
     }
 
-    public HoloDuelBlockContainer(MenuType<?> type, int id, Inventory playerInventory, BlockPos blockPos) {
+    public HologramDuelBlockContainer(MenuType<?> type, int id, Inventory playerInventory, BlockPos blockPos) {
         super(type, id, playerInventory, blockPos);
     }
 

@@ -1,4 +1,4 @@
-package com.ektoplasm.ygoholograms.block.holoduelblock;
+package com.ektoplasm.ygoholograms.block.hologramduelblock;
 
 import com.ektoplasm.ygoholograms.ModMenuTypes;
 import com.ektoplasm.ygoholograms.zones.*;
@@ -28,14 +28,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HoloDuelTileEntity extends DuelTileEntity {
+public class HologramDuelTileEntity extends DuelTileEntity {
     private List<HologramZone> holoZones;
-    private List<HologramZone> P1HoloZones;
-    private List<HologramZone> P2HoloZones;
-
-    private ExtraMonsterHologramZone extraMonsterHoloZoneLeft;
-    private ExtraMonsterHologramZone extraMonsterHoloZoneRight;
-
     private ZoneOwner sidePlayer = ZoneOwner.NONE;
 
     private int myLP;
@@ -43,7 +37,7 @@ public class HoloDuelTileEntity extends DuelTileEntity {
 
     private boolean isActive = false;
 
-    public HoloDuelTileEntity(BlockEntityType<? extends HoloDuelTileEntity> tileEntityType, BlockPos pos, BlockState state)
+    public HologramDuelTileEntity(BlockEntityType<? extends HologramDuelTileEntity> tileEntityType, BlockPos pos, BlockState state)
     {
         super(tileEntityType, pos, state);
         duelManager = null;
@@ -85,7 +79,7 @@ public class HoloDuelTileEntity extends DuelTileEntity {
 
     @Override
     public DuelManager createDuelManager() {
-        return new HoloDuelManager(this.level.isClientSide, this::createHeader);
+        return new HologramDuelManager(this.level.isClientSide, this::createHeader);
     }
 
     @Override
@@ -101,8 +95,6 @@ public class HoloDuelTileEntity extends DuelTileEntity {
         // Create hologram zones
         int NUMBER_OF_ZONES = 12;
         holoZones = new ArrayList<>(NUMBER_OF_ZONES * 2);
-        P1HoloZones = new ArrayList<>(NUMBER_OF_ZONES);
-        P2HoloZones = new ArrayList<>(NUMBER_OF_ZONES);
         Direction facingDirection = getBlockState().getValue(HorizontalDirectionalBlock.FACING).getOpposite();
         byte zoneId = 0;
         byte stI1 = 0;
@@ -110,50 +102,33 @@ public class HoloDuelTileEntity extends DuelTileEntity {
         byte stI2 = 0;
         byte mI2 = 0;
         for (Zone zone : duelManager.getPlayField().getZones()) {
-            if (zone.getOwner() == ZoneOwner.PLAYER1) {
-                if (zone.getType() == ZoneTypes.SPELL_TRAP.get()) {
-                    SpellTrapHologramZone holoZone = new SpellTrapHologramZone(zoneId++, stI1++, getBlockPos(), facingDirection);
-                    holoZones.add(holoZone);
-                    P1HoloZones.add(holoZone);
-                    holoZone.setPfId(zone.index);
-                } else if (zone.getType() == ZoneTypes.MONSTER.get()) {
-                    MonsterHologramZone holoZone = new MonsterHologramZone(zoneId++, mI1++, getBlockPos(), facingDirection);
-                    holoZones.add(holoZone);
-                    P1HoloZones.add(holoZone);
-                    holoZone.setPfId(zone.index);
-                } else if (zone.getType() == ZoneTypes.FIELD_SPELL.get()) {
-                    FieldHologramZone holoZone = new FieldHologramZone(zoneId++, (byte)5, getBlockPos(), facingDirection);
-                    holoZones.add(holoZone);
-                    P1HoloZones.add(holoZone);
-                    holoZone.setPfId(zone.index);
-                }
-            } else if (zone.getOwner() == ZoneOwner.PLAYER2) {
-                if (zone.getType() == ZoneTypes.SPELL_TRAP.get()) {
-                    SpellTrapHologramZone holoZone = new SpellTrapHologramZone(zoneId++, stI2++, getBlockPos(), facingDirection);
-                    holoZones.add(holoZone);
-                    P2HoloZones.add(holoZone);
-                    holoZone.setPfId(zone.index);
-                } else if (zone.getType() == ZoneTypes.MONSTER.get()) {
-                    MonsterHologramZone holoZone = new MonsterHologramZone(zoneId++, mI2++, getBlockPos(), facingDirection);
-                    holoZones.add(holoZone);
-                    P2HoloZones.add(holoZone);
-                    holoZone.setPfId(zone.index);
-                } else if (zone.getType() == ZoneTypes.FIELD_SPELL.get()) {
-                    FieldHologramZone holoZone = new FieldHologramZone(zoneId++, (byte)5, getBlockPos(), facingDirection);
-                    holoZones.add(holoZone);
-                    P2HoloZones.add(holoZone);
-                    holoZone.setPfId(zone.index);
-                }
-            } else {
-                if (zone.getType() == ZoneTypes.EXTRA_MONSTER_LEFT.get()) {
-                    extraMonsterHoloZoneLeft = new ExtraMonsterHologramZone(zoneId++, (byte)3, getBlockPos(), facingDirection);
-                    holoZones.add(extraMonsterHoloZoneLeft);
-                    extraMonsterHoloZoneLeft.setPfId(zone.index);
-                } else if (zone.getType() == ZoneTypes.EXTRA_MONSTER_RIGHT.get()) {
-                    extraMonsterHoloZoneRight = new ExtraMonsterHologramZone(zoneId++, (byte)1, getBlockPos(), facingDirection);
-                    holoZones.add(extraMonsterHoloZoneRight);
-                    extraMonsterHoloZoneRight.setPfId(zone.index);
-                }
+            if (zone.getType() == ZoneTypes.SPELL_TRAP.get()) {
+                int i = zone.getOwner() == ZoneOwner.PLAYER1? stI1++ : stI2++;
+                SpellTrapHologramZone holoZone = new SpellTrapHologramZone(zoneId++, i, getBlockPos(), facingDirection);
+                holoZone.setPlayerSide(zone.getOwner());
+                holoZone.setPfId(zone.index);
+                holoZones.add(holoZone);
+            } else if (zone.getType() == ZoneTypes.MONSTER.get()) {
+                int i = zone.getOwner() == ZoneOwner.PLAYER1? mI1++ : mI2++;
+                MonsterHologramZone holoZone = new MonsterHologramZone(zoneId++, i, getBlockPos(), facingDirection);
+                holoZone.setPlayerSide(zone.getOwner());
+                holoZone.setPfId(zone.index);
+                holoZones.add(holoZone);
+            } else if (zone.getType() == ZoneTypes.FIELD_SPELL.get()) {
+                FieldHologramZone holoZone = new FieldHologramZone(zoneId++, (byte) 5, getBlockPos(), facingDirection);
+                holoZone.setPlayerSide(zone.getOwner());
+                holoZone.setPfId(zone.index);
+                holoZones.add(holoZone);
+            } else if (zone.getType() == ZoneTypes.EXTRA_MONSTER_LEFT.get()) {
+                ExtraMonsterHologramZone holoZone = new ExtraMonsterHologramZone(zoneId++, (byte) 3, getBlockPos(), facingDirection);
+                holoZone.setPlayerSide(ZoneOwner.PLAYER1);
+                holoZone.setPfId(zone.index);
+                holoZones.add(holoZone);
+            } else if (zone.getType() == ZoneTypes.EXTRA_MONSTER_RIGHT.get()) {
+                ExtraMonsterHologramZone holoZone = new ExtraMonsterHologramZone(zoneId++, (byte) 1, getBlockPos(), facingDirection);
+                holoZone.setPlayerSide(ZoneOwner.PLAYER1);
+                holoZone.setPfId(zone.index);
+                holoZones.add(holoZone);
             }
         }
     }
@@ -171,7 +146,7 @@ public class HoloDuelTileEntity extends DuelTileEntity {
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory playerInv, Player player) {
-        return new HoloDuelBlockContainer(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), id, playerInv, this.worldPosition);
+        return new HologramDuelBlockContainer(ModMenuTypes.HOLOGRAM_DUEL_BLOCK_CONTAINER.get(), id, playerInv, this.worldPosition);
     }
 
     // Save data for when you leave the world
@@ -204,7 +179,7 @@ public class HoloDuelTileEntity extends DuelTileEntity {
         load(tag);
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, HoloDuelTileEntity blockEntity) {
+    public static void tick(Level level, BlockPos pos, BlockState state, HologramDuelTileEntity blockEntity) {
         if (!level.isClientSide()) {
             ServerLevel serverLevel = (ServerLevel) level;
 
@@ -224,48 +199,38 @@ public class HoloDuelTileEntity extends DuelTileEntity {
                     if (blockEntity.duelManager.player1 != null && blockEntity.duelManager.player2 != null) {
                         double P1Dist = pos.distSqr(blockEntity.duelManager.player1.getOnPos().above());
                         double P2Dist = pos.distSqr(blockEntity.duelManager.player2.getOnPos().above());
-                        if ((P1Dist < P2Dist && blockEntity.getSidePlayer() != ZoneOwner.PLAYER1) || (P1Dist > P2Dist && blockEntity.getSidePlayer() != ZoneOwner.PLAYER2)) {
+                        if ((P1Dist < P2Dist && blockEntity.getSidePlayer() != ZoneOwner.PLAYER1) ||
+                                (P1Dist > P2Dist && blockEntity.getSidePlayer() != ZoneOwner.PLAYER2) ||
+                                blockEntity.getSidePlayer() == ZoneOwner.NONE) {
+                            // Note that the body of this "if" is always executed on the first encounter because
+                            // sidePlayer is set to ZoneOwner.None
                             boolean P1Side = P1Dist < P2Dist;
                             blockEntity.setSidePlayer(P1Side ? ZoneOwner.PLAYER1 : ZoneOwner.PLAYER2);
-                            for (HologramZone holoZone : blockEntity.P1HoloZones) {
+                            for (HologramZone holoZone : blockEntity.holoZones) {
                                 holoZone.killEntities(serverLevel);
-                                holoZone.setOnMasterSide(P1Side);
-                                holoZone.setOwnedByMasterPlayer(P1Side);
+                                holoZone.setOnMasterSide(P1Side == (holoZone.getPlayerSide() == ZoneOwner.PLAYER1));
+                                if (holoZone instanceof ExtraMonsterHologramZone) {
+                                    ZoneOwner owner = blockEntity.duelManager.getPlayField().getZones().get(holoZone.getPfId()).getOwner();
+                                    holoZone.setOwnedByMasterPlayer(owner == blockEntity.getSidePlayer());
+                                } else {
+                                    holoZone.setOwnedByMasterPlayer(P1Side == (holoZone.getPlayerSide() == ZoneOwner.PLAYER1));
+                                }
                                 holoZone.updatePosAndYRot();
                             }
-                            for (HologramZone holoZone : blockEntity.P2HoloZones) {
-                                holoZone.killEntities(serverLevel);
-                                holoZone.setOnMasterSide(!P1Side);
-                                holoZone.setOwnedByMasterPlayer(!P1Side);
-                                holoZone.updatePosAndYRot();
-                            }
-                            blockEntity.extraMonsterHoloZoneLeft.killEntities(serverLevel);
-                            blockEntity.extraMonsterHoloZoneLeft.setOnMasterSide(P1Side);
-                            ZoneOwner zoneLeftOwner = blockEntity.duelManager.getPlayField().getZones().get(blockEntity.extraMonsterHoloZoneLeft.getPfId()).getOwner();
-                            blockEntity.extraMonsterHoloZoneLeft.setOwnedByMasterPlayer(zoneLeftOwner == blockEntity.getSidePlayer());
-                            blockEntity.extraMonsterHoloZoneLeft.updatePosAndYRot();
-
-                            blockEntity.extraMonsterHoloZoneRight.killEntities(serverLevel);
-                            blockEntity.extraMonsterHoloZoneRight.setOnMasterSide(P1Side);
-                            ZoneOwner zoneRightOwner = blockEntity.duelManager.getPlayField().getZones().get(blockEntity.extraMonsterHoloZoneRight.getPfId()).getOwner();
-                            blockEntity.extraMonsterHoloZoneRight.setOwnedByMasterPlayer(zoneRightOwner == blockEntity.getSidePlayer());
-                            blockEntity.extraMonsterHoloZoneRight.updatePosAndYRot();
                         }
                     }
 
                     // If there is a card placed on an extra monster zone, make sure to orient the hologram
                     // in the correct direction to reflect the owner of the card
-                    ZoneOwner zoneLeftOwner = blockEntity.duelManager.getPlayField().getZones().get(blockEntity.extraMonsterHoloZoneLeft.getPfId()).getOwner();
-                    if (zoneLeftOwner != ZoneOwner.NONE && ((zoneLeftOwner == blockEntity.getSidePlayer()) != blockEntity.extraMonsterHoloZoneLeft.isOwnedByMasterPlayer())){
-                        blockEntity.extraMonsterHoloZoneLeft.killEntities(serverLevel);
-                        blockEntity.extraMonsterHoloZoneLeft.setOwnedByMasterPlayer(zoneLeftOwner == blockEntity.getSidePlayer());
-                        blockEntity.extraMonsterHoloZoneLeft.updatePosAndYRot();
-                    }
-                    ZoneOwner zoneRightOwner = blockEntity.duelManager.getPlayField().getZones().get(blockEntity.extraMonsterHoloZoneRight.getPfId()).getOwner();
-                    if (zoneRightOwner != ZoneOwner.NONE && ((zoneRightOwner == blockEntity.getSidePlayer()) != blockEntity.extraMonsterHoloZoneRight.isOwnedByMasterPlayer())) {
-                        blockEntity.extraMonsterHoloZoneRight.killEntities(serverLevel);
-                        blockEntity.extraMonsterHoloZoneRight.setOwnedByMasterPlayer(zoneRightOwner == blockEntity.getSidePlayer());
-                        blockEntity.extraMonsterHoloZoneRight.updatePosAndYRot();
+                    for (HologramZone holoZone : blockEntity.holoZones) {
+                        if (holoZone instanceof ExtraMonsterHologramZone) {
+                            ZoneOwner owner = blockEntity.duelManager.getPlayField().getZones().get(holoZone.getPfId()).getOwner();
+                            if (owner != ZoneOwner.NONE && ((owner == blockEntity.getSidePlayer()) != holoZone.isOwnedByMasterPlayer())){
+                                holoZone.killEntities(serverLevel);
+                                holoZone.setOwnedByMasterPlayer(owner == blockEntity.getSidePlayer());
+                                holoZone.updatePosAndYRot();
+                            }
+                        }
                     }
 
                     // Update hologram entities
@@ -288,7 +253,7 @@ public class HoloDuelTileEntity extends DuelTileEntity {
             } else {
                 // The inactive holo duel table just retrieves the oppLP variable from the active one so as to display it
                 BlockEntity remoteBlockEntity = serverLevel.getBlockEntity(blockEntity.getLinkPos());
-                if (remoteBlockEntity instanceof HoloDuelTileEntity linkBlockEntity) {
+                if (remoteBlockEntity instanceof HologramDuelTileEntity linkBlockEntity) {
                     blockEntity.myLP = linkBlockEntity.getOppLP();
                     serverLevel.sendBlockUpdated(pos, state, state, 3);
                 }
