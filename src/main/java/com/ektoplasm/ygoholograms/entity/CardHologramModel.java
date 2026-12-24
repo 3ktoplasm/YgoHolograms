@@ -1,6 +1,6 @@
 package com.ektoplasm.ygoholograms.entity;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
+import com.ektoplasm.ygoholograms.YgoHolograms;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib3.model.AnimatedGeoModel;
 
@@ -22,7 +22,7 @@ public class CardHologramModel extends AnimatedGeoModel<CardHologramEntity> {
 
     @Override
     public ResourceLocation getModelResource(CardHologramEntity object) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "geo/card/" + getGeoName());
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID, "geo/card/" + getGeoName());
     }
 
     @Override

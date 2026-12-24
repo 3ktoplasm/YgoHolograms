@@ -22,8 +22,8 @@ public class HologramPackSource implements RepositorySource {
     @Override
     public void loadPacks(Consumer<Pack> consumer, Pack.PackConstructor constructor) {
 
-        if (!LocalResourceFiles.initialisedFolders) {
-            LocalResourceFiles.initFolders();
+        if (!LocalHologramFiles.initialisedFolders) {
+            LocalHologramFiles.initFolders();
         }
 
         // Ensure folder exists
@@ -32,7 +32,7 @@ public class HologramPackSource implements RepositorySource {
             return;
         }
 
-        String packId = "YGOH resources";
+        String packId = "YH resources";
 
         Supplier<PackResources> supplier =
                 () -> new PathPackResources(packId, root);

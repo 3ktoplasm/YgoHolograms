@@ -20,13 +20,13 @@ license="${mod_license}"
 # The modid of the mod
 modId="ygoholograms" #mandatory
 # The version number of the mod
-version="1.19.2-0.9" #mandatory
+version="1.19.2-1.0" #mandatory
 # A display name for the mod
-displayName="YGO Holograms" #mandatory
+displayName="Ygo Holograms" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification https://docs.minecraftforge.net/en/latest/misc/updatechecker/
 #updateJSONURL="https://change.me.example.invalid/updates.json" #optional
 # A URL for the "homepage" for this mod, displayed in the mod UI
-#displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
+displayURL="https://github.com/3ktoplasm/YgoHolograms/" #optional
 # A file name (in the root of the mod JAR) containing a logo for display
 #logoFile="examplemod.png" #optional
 # A text field displayed in the mod UI
@@ -64,4 +64,17 @@ mandatory=true
 # This version range declares a minimum of the current minecraft version up to but not including the next major version
 versionRange="${minecraft_version_range}"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.ygoholograms]]
+modId="geckolib3"
+mandatory=true
+versionRange="[3.1.40,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.ygoholograms]]
+modId="ydm"
+mandatory=true
+versionRange="[1.19.2-2.14.6.56,)"
+ordering="AFTER"
 side="BOTH"

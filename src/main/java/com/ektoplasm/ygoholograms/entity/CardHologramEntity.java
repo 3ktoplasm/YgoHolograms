@@ -2,7 +2,7 @@ package com.ektoplasm.ygoholograms.entity;
 
 import com.ektoplasm.ygoholograms.Config;
 import com.ektoplasm.ygoholograms.resources.ResourceProvider;
-import com.ektoplasm.ygoholograms.YGOHolograms;
+import com.ektoplasm.ygoholograms.YgoHolograms;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.properties.*;
 import net.minecraft.resources.ResourceLocation;
@@ -104,6 +104,6 @@ public class CardHologramEntity extends HologramEntity{
                     textureName = "card_back";
             }
         }
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/card_layout/" + textureName + ".png");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID, "textures/card_layout/" + textureName + ".png");
     }
 }

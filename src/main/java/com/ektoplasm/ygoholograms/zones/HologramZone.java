@@ -2,6 +2,7 @@ package com.ektoplasm.ygoholograms.zones;
 
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
+import de.cas_ual_ty.ydm.duel.playfield.ZoneOwner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -51,7 +52,8 @@ public abstract class HologramZone {
     // This information only controls the orientation of the hologram(s) in the zone.
     protected boolean ownedByMasterPlayer = true;
 
-    protected byte pfId;
+    public ZoneOwner playerSide = ZoneOwner.NONE; // Player's side the zone is on.
+    protected byte pfId; // Corresponding PlayField id when there is such an object.
 
     protected float yRot;
     protected BlockPos pos;
@@ -124,6 +126,14 @@ public abstract class HologramZone {
     public byte getPfId() { return pfId; }
 
     public void setPfId(byte pfId) { this.pfId = pfId; }
+
+    public ZoneOwner getPlayerSide() {
+        return playerSide;
+    }
+
+    public void setPlayerSide(ZoneOwner playerSide) {
+        this.playerSide = playerSide;
+    }
 
     public static BlockPos toGroundLevel(Level world, BlockPos pos) {
         if (world.getBlockState(pos).getMaterial().blocksMotion()) {

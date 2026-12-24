@@ -1,6 +1,6 @@
 package com.ektoplasm.ygoholograms.resources;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
+import com.ektoplasm.ygoholograms.YgoHolograms;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib3.resource.GeckoLibCache;
@@ -24,15 +24,15 @@ public class ResourceProvider {
     }
 
     public static ResourceLocation getMonsterTexture(String name) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"textures/" + simplifyName(name) + ".png");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID,"textures/" + simplifyName(name) + ".png");
     }
 
     public static ResourceLocation getMonsterGeo(String name) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"geo/" + simplifyName(name) + ".geo.json");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID,"geo/" + simplifyName(name) + ".geo.json");
     }
 
     public static ResourceLocation getMonsterAnimation(String name) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID,"animations/" + simplifyName(name) + ".animation.json");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID,"animations/" + simplifyName(name) + ".animation.json");
     }
 
     public static boolean monsterHasTexture(String name) {
@@ -54,7 +54,7 @@ public class ResourceProvider {
     }
 
     public static ResourceLocation getCardTexture(String name) {
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "card_textures/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID, "card_textures/" + name + ".png");
     }
 
     public static boolean cardHasTexture(String name) {

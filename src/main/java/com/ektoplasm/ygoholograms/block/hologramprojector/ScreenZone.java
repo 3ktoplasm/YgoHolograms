@@ -1,6 +1,6 @@
 package com.ektoplasm.ygoholograms.block.hologramprojector;
 
-import com.ektoplasm.ygoholograms.YGOHolograms;
+import com.ektoplasm.ygoholograms.YgoHolograms;
 import com.ektoplasm.ygoholograms.zones.HologramZone;
 import de.cas_ual_ty.ydm.duel.playfield.CardPosition;
 import net.minecraft.client.gui.components.Button;
@@ -21,7 +21,7 @@ public abstract class ScreenZone {
     }
 
     protected void syncBattlePosition(CardPosition cardPosition) {
-        YGOHolograms.channel.send(PacketDistributor.SERVER.noArg(),
+        YgoHolograms.channel.send(PacketDistributor.SERVER.noArg(),
                 new HologramProjectorMessages.ChangeBattlePosition(blockEntityPos, zone.getZoneId(), cardPosition));
     }
 

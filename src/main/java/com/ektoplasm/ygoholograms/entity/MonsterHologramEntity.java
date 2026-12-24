@@ -1,8 +1,8 @@
 package com.ektoplasm.ygoholograms.entity;
 
 import com.ektoplasm.ygoholograms.Config;
+import com.ektoplasm.ygoholograms.YgoHolograms;
 import com.ektoplasm.ygoholograms.resources.ResourceProvider;
-import com.ektoplasm.ygoholograms.YGOHolograms;
 import de.cas_ual_ty.ydm.card.CardHolder;
 import de.cas_ual_ty.ydm.card.properties.Properties;
 import net.minecraft.resources.ResourceLocation;
@@ -41,7 +41,7 @@ public class MonsterHologramEntity extends HologramEntity{
                 return ResourceProvider.getMonsterTexture(card.getName());
             }
         }
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "textures/empty.png");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID, "textures/empty.png");
     }
 
     public ResourceLocation getGeoResource() {
@@ -52,7 +52,7 @@ public class MonsterHologramEntity extends HologramEntity{
                 return ResourceProvider.getMonsterGeo(card.getName());
             }
         }
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "geo/empty.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID, "geo/empty.geo.json");
     }
 
     public ResourceLocation getAnimationResource() {
@@ -63,6 +63,6 @@ public class MonsterHologramEntity extends HologramEntity{
                 return ResourceProvider.getMonsterAnimation(card.getName());
             }
         }
-        return ResourceLocation.fromNamespaceAndPath(YGOHolograms.MOD_ID, "animations/empty.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(YgoHolograms.MOD_ID, "animations/empty.animation.json");
     }
 }

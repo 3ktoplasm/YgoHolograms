@@ -2,8 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/YGOHolograms.main.iml" filepath="$PROJECT_DIR$/.idea/modules/YGOHolograms.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/YGOHolograms.test.iml" filepath="$PROJECT_DIR$/.idea/modules/YGOHolograms.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/YgoHolograms.main.iml" filepath="$PROJECT_DIR$/.idea/modules/YgoHolograms.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/YgoHolograms.test.iml" filepath="$PROJECT_DIR$/.idea/modules/YgoHolograms.test.iml" />
     </modules>
   </component>
 </project>

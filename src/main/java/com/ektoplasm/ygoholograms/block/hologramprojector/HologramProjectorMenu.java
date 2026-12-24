@@ -1,7 +1,7 @@
 package com.ektoplasm.ygoholograms.block.hologramprojector;
 
 import com.ektoplasm.ygoholograms.ModMenuTypes;
-import com.ektoplasm.ygoholograms.block.ModBlocks;
+import com.ektoplasm.ygoholograms.ModBlocks;
 import com.ektoplasm.ygoholograms.zones.FieldHologramZone;
 import com.ektoplasm.ygoholograms.zones.MonsterHologramZone;
 import com.ektoplasm.ygoholograms.zones.SpellTrapHologramZone;
@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.SlotItemHandler;
 
 import java.util.ArrayList;
 

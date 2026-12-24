@@ -1,9 +1,8 @@
 package com.ektoplasm.ygoholograms;
 
-import com.ektoplasm.ygoholograms.block.ModBlocks;
-import com.ektoplasm.ygoholograms.block.holoduelblock.HoloDuelTileRenderer;
+import com.ektoplasm.ygoholograms.block.hologramduelblock.HologramDuelTileRenderer;
 import com.ektoplasm.ygoholograms.block.hologramprojector.HologramProjectorMessages;
-import com.ektoplasm.ygoholograms.resources.LocalResourceFiles;
+import com.ektoplasm.ygoholograms.resources.LocalHologramFiles;
 import com.ektoplasm.ygoholograms.resources.HologramPackSource;
 import com.ektoplasm.ygoholograms.entity.CardHologramRenderer;
 import com.ektoplasm.ygoholograms.entity.MonsterHologramRenderer;
@@ -47,8 +46,8 @@ import java.util.List;
 
 
 // The value here should match an entry in the META-INF/mods.toml file
-@Mod(YGOHolograms.MOD_ID)
-public class YGOHolograms
+@Mod(YgoHolograms.MOD_ID)
+public class YgoHolograms
 {
     // Define mod id in a common place for everything to reference
     public static final String MOD_ID = "ygoholograms";
@@ -59,7 +58,7 @@ public class YGOHolograms
     public static boolean isLookingAtCard = false;
     public static CardHolder holderLookedAt = CardHolder.DUMMY;
 
-    public YGOHolograms(FMLJavaModLoadingContext context)
+    public YgoHolograms(FMLJavaModLoadingContext context)
     {
         IEventBus modEventBus = context.getModEventBus();
 
@@ -126,14 +125,6 @@ public class YGOHolograms
                 }
             }
             isLookingAtCard = maxLook > 1.0D;
-
-//            YGOHolograms.log("=========== RESOURCE MANAGER ===============");
-//            Minecraft.getInstance()
-//                    .getResourceManager()
-//                    .listResources("geo", rl -> true)
-//                    .forEach((rl, res) -> System.out.println("FOUND: " + rl));
-//            YGOHolograms.log("=========== GECKOLIB ===============");
-//            GeckoLibCache.getInstance().getGeoModels().keySet().forEach(rl -> System.out.println("FOUND: " + rl));
         }
 
         @SubscribeEvent
@@ -157,7 +148,7 @@ public class YGOHolograms
         public static void addPackFinders(AddPackFindersEvent event) {
             if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
 
-            Path runtimePath = Paths.get("ygoh_resources");
+            Path runtimePath = Paths.get("yh_resources");
             event.addRepositorySource(new HologramPackSource(runtimePath));
         }
     }
@@ -169,9 +160,9 @@ public class YGOHolograms
     {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            event.enqueueWork(LocalResourceFiles::init);
+            event.enqueueWork(LocalHologramFiles::init);
 
-            BlockEntityRenderers.register(ModBlockEntities.HOLO_DUEL.get(), HoloDuelTileRenderer::new);
+            BlockEntityRenderers.register(ModBlockEntities.HOLOGRAM_DUEL.get(), HologramDuelTileRenderer::new);
 
             EntityRenderers.register(ModEntityTypes.YGO_MONSTER.get(), MonsterHologramRenderer::new);
             EntityRenderers.register(ModEntityTypes.YGO_CARD.get(),
@@ -179,8 +170,8 @@ public class YGOHolograms
             EntityRenderers.register(ModEntityTypes.YGO_CARD_VERTICAL.get(),
                     renderManager -> new CardHologramRenderer(true, renderManager));
 
+            MenuScreens.<DuelContainer, DuelContainerScreen<DuelContainer>>register(ModMenuTypes.HOLOGRAM_DUEL_BLOCK_CONTAINER.get(), DuelScreenBase::new);
             MenuScreens.register(ModMenuTypes.HOLOGRAM_PROJECTOR_MENU.get(), HologramProjectorScreen::new);
-            MenuScreens.<DuelContainer, DuelContainerScreen<DuelContainer>>register(ModMenuTypes.HOLO_DUEL_BLOCK_CONTAINER.get(), DuelScreenBase::new);
         }
     }
 }
