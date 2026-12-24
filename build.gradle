@@ -7,7 +7,7 @@ plugins {
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
 }
 
-version = '1.19.2-0.9'
+version = '1.19.2-1.0.0'
 group = 'com.ektoplasm.ygoholograms'
 
 base {
@@ -152,7 +152,6 @@ dependencies {
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"
-//     implementation fg.deobf("blank:ydm-1.19.2:2.14.5.55")
 
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
