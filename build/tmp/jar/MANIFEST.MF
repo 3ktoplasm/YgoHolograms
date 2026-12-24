@@ -2,8 +2,8 @@ Manifest-Version: 1.0
 Specification-Title: ygoholograms
 Specification-Vendor: Ektoplasm
 Specification-Version: 1
-Implementation-Title: YGOHolograms
-Implementation-Version: 1.19.2-0.9
+Implementation-Title: YgoHolograms
+Implementation-Version: 1.19.2-1.0.0
 Implementation-Vendor: Ektoplasm
-Implementation-Timestamp: 2026-04-26T08:57:46+0200
+Implementation-Timestamp: 2026-12-24T21:14:03+1100
 
