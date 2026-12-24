@@ -1,8 +1,8 @@
 # Ygo Holograms
 **Ygo Holograms** is a Minecraft Forge mod that extends CAS_ual_TY's <a href=https://github.com/CAS-ual-TY/YgoDuelingMod>Ygo Dueling Mod (YDM)</a> by bringing Yu-Gi-Oh duels into Minecraft's 3D world through holographic projections of cards and monsters as depicted in the manga. <a href=https://github.com/3ktoplasm/YH-Models>Default models</a> for monster holograms were made by <a href=https://github.com/iconmaster5326/YGOMCModels>iconmaster</a> and total 600+ monsters. They are not directly included in the mod: they are downloaded when Minecraft is launched. Note that most Yu-Gi-Oh monsters do not have a corresponding model and thus do not induce the appearance of a hologram (apart from the hologram of the card itself) when played.
 
-## Requirements
-Ygo Holograms currently only works for Minecraft 1.19.2 and requires two other mods: GeckoLib and Ygo Dueling Mod.
+## Download
+Get the latest version <a href=https://github.com/3ktoplasm/YgoHolograms/releases/download/1.0.0/ygoholograms-1.19.2-1.0.0.jar>here</a>. It currently only works for Minecraft 1.19.2 and requires two other mods: GeckoLib and Ygo Dueling Mod.
 
 ## How to duel with holograms
 The main feature is the addition of a new block called **hologram duel table**. It is a copy of YDM's **duel table** that was modified to cast holograms of the cards and monsters as they are played throughout the duel.
