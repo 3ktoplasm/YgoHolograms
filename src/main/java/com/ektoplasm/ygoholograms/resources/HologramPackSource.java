@@ -1,5 +1,6 @@
 package com.ektoplasm.ygoholograms.resources;
 
+import com.ektoplasm.ygoholograms.YgoHolograms;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -28,7 +29,7 @@ public class HologramPackSource implements RepositorySource {
 
         // Ensure folder exists
         if (!Files.exists(root.resolve("pack.mcmeta"))) {
-            System.err.println("Missing pack.mcmeta at " + root);
+            YgoHolograms.log("Missing pack.mcmeta at " + root);
             return;
         }
 
@@ -48,9 +49,9 @@ public class HologramPackSource implements RepositorySource {
 
         if (pack != null) {
             consumer.accept(pack);
-            System.out.println("Registered: " + root);
+            YgoHolograms.log("Registered: " + root);
         } else {
-            System.err.println("Failed to create pack");
+            YgoHolograms.log("Failed to create pack");
         }
     }
 }
